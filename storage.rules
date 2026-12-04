@@ -1,0 +1,68 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isDoctor() {
+      return isSignedIn() && (
+        request.auth.token.phone_number in [
+          '+919999999999', '+919840011111', '+918888888888', '+919840022222'
+        ] ||
+        firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'doctor'
+      );
+    }
+
+    function isReceptionist() {
+      return isSignedIn() && (
+        request.auth.token.phone_number in ['+919876543210'] ||
+        firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'receptionist'
+      );
+    }
+
+    function isStaff() {
+      return isDoctor() || isReceptionist();
+    }
+
+    function isValidDocType() {
+      return request.resource.contentType.matches('application/pdf')
+        || request.resource.contentType.matches('image/.*');
+    }
+
+    function isUnderMaxSize(maxMB) {
+      return request.resource.size < maxMB * 1024 * 1024;
+    }
+
+    // 1. Patient Medical Reports
+    match /reports/{patientUid}/{fileName} {
+      allow read: if isStaff() || (isSignedIn() && request.auth.uid == patientUid);
+      allow write: if isSignedIn()
+        && request.auth.uid == patientUid
+        && isValidDocType()
+        && isUnderMaxSize(25);
+      allow delete: if isStaff() || (isSignedIn() && request.auth.uid == patientUid);
+    }
+
+    // 2. Doctor Prescription PDFs
+    match /prescriptions/{prescriptionId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isStaff() && isUnderMaxSize(10);
+      allow delete: if isDoctor();
+    }
+
+    // 3. Doctor Photos & Signatures
+    match /docphotos/{photoName} {
+      allow read: if true;
+      allow write: if isStaff() && isUnderMaxSize(5);
+    }
+
+    match /signatures/{sigName} {
+      allow read: if isSignedIn();
+      allow write: if isStaff() && isUnderMaxSize(5);
+    }
+  }
+}
+

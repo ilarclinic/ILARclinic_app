@@ -1,0 +1,32 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "storage": {
+    "rules": "storage.rules"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "ilarclinicapp",
+          "appId": "1:551005293753:android:50cb83f973e15445bddf68",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "ilarclinicapp",
+          "configurations": {
+            "android": "1:551005293753:android:50cb83f973e15445bddf68",
+            "ios": "1:551005293753:ios:2194af164f201fc0bddf68",
+            "macos": "1:551005293753:ios:2194af164f201fc0bddf68",
+            "web": "1:551005293753:web:8fd14e6ec7f2c6ffbddf68",
+            "windows": "1:551005293753:web:e586b895526343dbbddf68"
+          }
+        }
+      }
+    }
+  }
+}

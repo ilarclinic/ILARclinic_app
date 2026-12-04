@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "551005293753",
+    "project_id": "ilarclinicapp",
+    "storage_bucket": "ilarclinicapp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:551005293753:android:50cb83f973e15445bddf68",
+        "android_client_info": {
+          "package_name": "com.example.ilarclinic"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDHy6qt1lQ4CSkTcmNuF6FC5nXCn2f1KtE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

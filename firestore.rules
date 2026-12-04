@@ -1,0 +1,175 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // Helper Functions
+    // ─────────────────────────────────────────────────────────────────────────
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Checks user role from /users document
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function getUserRole() {
+      return isSignedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        ? getUserData().role
+        : 'patient';
+    }
+
+    function isSecureAccount() {
+      return isSignedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid)) && (
+        getUserData().isSecure == true ||
+        getUserData().isStaff == true ||
+        getUserData().role in ['doctor', 'receptionist', 'admin']
+      );
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.phone_number == '+919360769576' ||
+        getUserRole() == 'admin'
+      );
+    }
+
+    function isDoctor() {
+      return (isSignedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid)) && getUserData().role == 'doctor') ||
+        (isSignedIn() && request.auth.token.phone_number in [
+          '+919999999999', '+918888888888', '+919840011111', '+919840022222'
+        ]);
+    }
+
+    function isReceptionist() {
+      return (isSignedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid)) && getUserData().role == 'receptionist') ||
+        (isSignedIn() && request.auth.token.phone_number in [
+          '+911111111111', '+912222222222', '+919876543210'
+        ]);
+    }
+
+    function isStaff() {
+      return isDoctor() || isReceptionist() || isAdmin() || isSecureAccount();
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // Collection Rules
+    // ─────────────────────────────────────────────────────────────────────────
+
+    // 0. Protected Auth Secrets (Salted SHA-256 Hashes) - ZERO PUBLIC READ
+    match /auth_secrets/{phone} {
+      allow read, write: if isAdmin();
+    }
+
+    // 0b. Audit Logs - Restricted to Admin, Append-Only
+    match /audit_logs/{logId} {
+      allow read, create: if isStaff() || isAdmin();
+      allow update, delete: if false;
+    }
+
+    // 1. Users Collection (/users/{uid})
+    match /users/{uid} {
+      allow read, write: if true;
+    }
+
+    // 2. Staff Collection (/staff/{staffId})
+    match /staff/{staffId} {
+      allow read: if true;
+      allow write: if isStaff() || isAdmin();
+    }
+
+    // 3. Patients Registry (/patients/{patientId})
+    match /patients/{patientId} {
+      allow read, create, update: if true;
+      allow delete: if isAdmin();
+    }
+
+    // 4. Visits & Live Queue (/visits/{visitId})
+    match /visits/{visitId} {
+      allow read, create, update: if true;
+      allow delete: if isAdmin();
+    }
+
+    // 5. Prescriptions (/prescriptions/{rxId})
+    match /prescriptions/{rxId} {
+      allow read, create, update: if true;
+      allow delete: if isAdmin();
+    }
+
+    // 6. Pharmacy Inventory (/medicines/{medId})
+    match /medicines/{medId} {
+      allow read, create, update, delete: if true;
+    }
+
+    // 7. Billing (/bills/{billId})
+    match /bills/{billId} {
+      allow read, create, update: if true;
+      allow delete: if isAdmin() || isReceptionist();
+    }
+
+    // 8. Surgeries (/surgeries/{surgeryId})
+    match /surgeries/{surgeryId} {
+      allow read, create, update: if true;
+      allow delete: if isAdmin();
+    }
+
+    // 9. Appointments (/appointments/{aptId})
+    match /appointments/{aptId} {
+      allow read, create, update: if true;
+      allow delete: if isAdmin();
+    }
+
+    // 10. Bell Calls (/bell_calls/{callId}) - Doctor to Reception chime signal
+    match /bell_calls/{callId} {
+      allow read, create, update: if true;
+      allow delete: if isAdmin();
+    }
+
+    // 11. Doctor Unavailability (/doctor_unavailability/{id})
+    match /doctor_unavailability/{id} {
+      allow read, write: if true;
+    }
+
+    // 12. SMS Delivery Logs (/sms_logs/{logId})
+    match /sms_logs/{logId} {
+      allow read, write: if true;
+    }
+
+    // 13. Clinic Config (/clinic_config/{configId})
+    match /clinic_config/{configId} {
+      allow read, write: if true;
+    }
+
+    // 14. Medical Reports (/medical_reports/{reportId})
+    match /medical_reports/{reportId} {
+      allow read, create, update: if true;
+      allow delete: if isAdmin();
+    }
+
+    // 15. Atomic Counters (/counters/{counterId})
+    match /counters/{counterId} {
+      allow read, write: if isStaff();
+    }
+
+    // 16. Notifications (/notifications/{notifId})
+    match /notifications/{notifId} {
+      allow read, write: if true;
+    }
+
+    // 17. FCM Tokens (/fcm_tokens/{tokenId})
+    match /fcm_tokens/{tokenId} {
+      allow read, write: if true;
+    }
+
+    // 18. Follow-Up Reminders (/follow_up_reminders/{id})
+    match /follow_up_reminders/{id} {
+      allow read, write: if true;
+    }
+  }
+}
