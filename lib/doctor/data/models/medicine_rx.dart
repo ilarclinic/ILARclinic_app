@@ -17,7 +17,7 @@ class MedicineRx {
   int get quantityInStock => _quantityInStock ?? 120;
 
   final int? _lowStockThreshold;
-  int get lowStockThreshold => _lowStockThreshold ?? 20;
+  int get lowStockThreshold => _lowStockThreshold ?? 5;
 
   final DateTime? expiryDate;
 
@@ -52,7 +52,7 @@ class MedicineRx {
     int? tabletsPerStrip,
     this.addedOn,
   })  : _quantityInStock = quantityInStock ?? 120,
-        _lowStockThreshold = lowStockThreshold ?? 20,
+        _lowStockThreshold = lowStockThreshold ?? 5,
         _pricePerUnit = pricePerUnit ?? 12.0,
         _tabletsPerStrip = tabletsPerStrip ?? 10;
 

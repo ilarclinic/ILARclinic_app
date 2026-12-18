@@ -12,7 +12,14 @@ import '../../providers/doctor_providers.dart';
 import '../../providers/doctor_session_provider.dart';
 
 class PharmacyScreen extends ConsumerStatefulWidget {
-  const PharmacyScreen({super.key});
+  final String addDrugRoute;
+  final bool isPharmacistPortal;
+
+  const PharmacyScreen({
+    super.key,
+    this.addDrugRoute = '/doctor/pharmacy/add',
+    this.isPharmacistPortal = false,
+  });
 
   @override
   ConsumerState<PharmacyScreen> createState() => _PharmacyScreenState();
@@ -44,13 +51,17 @@ class _PharmacyScreenState extends ConsumerState<PharmacyScreen> {
     final medsAsync = ref.watch(medicinesStreamProvider);
     final isPhone = RxBreakpoints.isPhone(context);
 
-    final categories = [
-      'All',
-      doctor.specialtyGroup == 'ortho' ? 'Ortho + General' : 'Gynae + General',
-      'Orthopaedics',
-      'Gynaecology',
-      'General',
-    ];
+    final categories = widget.isPharmacistPortal
+        ? const ['All', 'General', 'Orthopaedics', 'Gynaecology']
+        : [
+            'All',
+            doctor.specialtyGroup == 'ortho'
+                ? 'Ortho + General'
+                : 'Gynae + General',
+            'Orthopaedics',
+            'Gynaecology',
+            'General',
+          ];
 
     return Scaffold(
       backgroundColor: RxTokens.canvasColor,
@@ -100,12 +111,12 @@ class _PharmacyScreenState extends ConsumerState<PharmacyScreen> {
                           ),
                           icon: const Icon(Icons.add, size: 22),
                           tooltip: 'Add Drug',
-                          onPressed: () => context.push('/doctor/pharmacy/add'),
+                          onPressed: () => context.push(widget.addDrugRoute),
                         )
                       : RxPrimaryButton(
                           label: '+ Add Drug',
                           icon: Icons.add,
-                          onPressed: () => context.push('/doctor/pharmacy/add'),
+                          onPressed: () => context.push(widget.addDrugRoute),
                         ),
                 ],
               ),
@@ -284,7 +295,7 @@ class _PharmacyScreenState extends ConsumerState<PharmacyScreen> {
                             RxPrimaryButton(
                               label: '+ Add First Drug',
                               icon: Icons.add,
-                              onPressed: () => context.push('/doctor/pharmacy/add'),
+                              onPressed: () => context.push(widget.addDrugRoute),
                             ),
                           ],
                         ),
@@ -433,7 +444,7 @@ class _PharmacyScreenState extends ConsumerState<PharmacyScreen> {
           if (lowStockCount > 0) ...[
             _buildCompactPill(
               icon: Icons.warning_amber_rounded,
-              label: '$lowStockCount Low Stock (<20)',
+              label: '$lowStockCount Low Stock (<=5)',
               bg: const Color(0xFFFEF3C7),
               textColor: const Color(0xFFB45309),
             ),
@@ -587,14 +598,19 @@ class _PharmacyScreenState extends ConsumerState<PharmacyScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    '${med.form} · ${med.strength}',
-                    style: GoogleFonts.inter(
-                      fontSize: 12,
-                      color: RxTokens.textSubtle,
-                      fontWeight: FontWeight.w500,
+                  Expanded(
+                    child: Text(
+                      '${med.form} · ${med.strength}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: GoogleFonts.inter(
+                        fontSize: 12,
+                        color: RxTokens.textSubtle,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ),
+                  const SizedBox(width: 8),
                   Text(
                     '₹${med.pricePerUnit.toStringAsFixed(1)} / tab',
                     style: GoogleFonts.inter(

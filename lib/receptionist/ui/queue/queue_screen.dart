@@ -4,13 +4,13 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../data/models/clinic_config_rx.dart';
-import '../../data/models/sms_log_rx.dart';
 import '../../data/models/visit_rx.dart';
 import '../../providers/receptionist_providers.dart';
+import '../../../core/services/booking_decision_helper.dart';
+import '../../../shared/widgets/center_loading_overlay.dart';
 import '../breakpoints.dart';
 import '../shared/rx_formatters.dart';
 import '../shared/rx_ui.dart';
-import '../shared/sms_send_dialog.dart';
 import 'queue_controller.dart';
 
 class QueueScreen extends ConsumerStatefulWidget {
@@ -29,8 +29,36 @@ class _QueueScreenState extends ConsumerState<QueueScreen> {
     super.dispose();
   }
 
-  void _showCancelDialog(VisitRx visit) {
-    String selectedReason = 'Patient requested cancellation';
+  Future<void> _acceptBooking(VisitRx visit) async {
+    await CenterLoadingOverlay.run(
+      context,
+      () => BookingDecisionHelper.acceptBooking(
+        ref,
+        visitId: visit.id,
+        appointmentId: visit.appointmentId,
+        patientPhone: visit.phone,
+        patientName: visit.patientName,
+        doctorId: visit.doctorId,
+        slotStart: visit.slotStart,
+        setVisitWaiting: () =>
+            ref.read(queueControllerProvider.notifier).checkIn(visit.id),
+      ),
+      message: 'Accepting appointment...',
+    );
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Appointment accepted for ${visit.patientName}'),
+        backgroundColor: const Color(0xFF16A34A),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
+  void _showCancelDialog(VisitRx visit, {bool isReject = false}) {
+    String selectedReason = isReject
+        ? 'Doctor unavailable'
+        : 'Patient requested cancellation';
     final customCtrl = TextEditingController();
     final chips = [
       'Patient requested cancellation',
@@ -47,7 +75,7 @@ class _QueueScreenState extends ConsumerState<QueueScreen> {
           backgroundColor: Colors.white,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           title: Text(
-            'Cancel Appointment?',
+            isReject ? 'Reject Appointment?' : 'Cancel Appointment?',
             style: GoogleFonts.inter(
               fontSize: 18,
               fontWeight: FontWeight.w700,
@@ -135,18 +163,46 @@ class _QueueScreenState extends ConsumerState<QueueScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
-              onPressed: () {
+              onPressed: () async {
                 final reason = selectedReason == 'Other' && customCtrl.text.isNotEmpty
                     ? customCtrl.text
                     : selectedReason;
-                ref.read(queueControllerProvider.notifier).cancel(visit.id, reason);
                 Navigator.of(ctx).pop();
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Appointment cancelled')),
+                await CenterLoadingOverlay.run(
+                  this.context,
+                  () => BookingDecisionHelper.rejectBooking(
+                    ref,
+                    visitId: visit.id,
+                    appointmentId: visit.appointmentId,
+                    patientPhone: visit.phone,
+                    patientName: visit.patientName,
+                    doctorId: visit.doctorId,
+                    visitDate: visit.date,
+                    slotStart: visit.slotStart,
+                    reason: reason,
+                    cancelVisit: () => ref
+                        .read(queueControllerProvider.notifier)
+                        .cancel(visit.id, reason),
+                  ),
+                  message: isReject
+                      ? 'Rejecting appointment...'
+                      : 'Cancelling appointment...',
+                );
+                if (!mounted) return;
+                ScaffoldMessenger.of(this.context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      isReject
+                          ? 'Appointment rejected for ${visit.patientName}'
+                          : 'Appointment cancelled',
+                    ),
+                    backgroundColor: const Color(0xFFDC2626),
+                    behavior: SnackBarBehavior.floating,
+                  ),
                 );
               },
               child: Text(
-                'Cancel Visit',
+                isReject ? 'Reject Booking' : 'Cancel Visit',
                 style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: Colors.white),
               ),
             ),
@@ -203,9 +259,52 @@ class _QueueScreenState extends ConsumerState<QueueScreen> {
                           height: 42,
                           onPressed: () => context.go('/receptionist/new-patient'),
                         )
-                      : null,
+                      : IconButton(
+                          style: IconButton.styleFrom(
+                            backgroundColor: RxTokens.primaryBlue,
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.all(10),
+                          ),
+                          icon: const Icon(Icons.person_add_rounded, size: 20),
+                          tooltip: 'Add Walk-in Patient',
+                          onPressed: () =>
+                              context.go('/receptionist/new-patient'),
+                        ),
                 ),
-                const SizedBox(height: 18),
+                const SizedBox(height: 12),
+                RxMobileKpiStrip(
+                  stats: [
+                    RxKpiStat(
+                      label: 'Booked',
+                      value:
+                          '${filteredVisits.where((v) => v.status == VisitStatus.booked).length}',
+                      accentColor: const Color(0xFF1D4ED8),
+                      icon: Icons.event_available_rounded,
+                    ),
+                    RxKpiStat(
+                      label: 'Waiting',
+                      value:
+                          '${filteredVisits.where((v) => v.status == VisitStatus.waiting).length}',
+                      accentColor: const Color(0xFFB45309),
+                      icon: Icons.hourglass_top_rounded,
+                    ),
+                    RxKpiStat(
+                      label: 'In Room',
+                      value:
+                          '${filteredVisits.where((v) => v.status == VisitStatus.inConsultation).length}',
+                      accentColor: const Color(0xFF7E22CE),
+                      icon: Icons.medical_services_rounded,
+                    ),
+                    RxKpiStat(
+                      label: 'Completed',
+                      value:
+                          '${filteredVisits.where((v) => v.status == VisitStatus.completed).length}',
+                      accentColor: const Color(0xFF15803D),
+                      icon: Icons.check_circle_outline_rounded,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
 
                 // Filters Row (Search, Doctor, Calendar)
                 LayoutBuilder(
@@ -238,12 +337,16 @@ class _QueueScreenState extends ConsumerState<QueueScreen> {
                             children: [
                               const Icon(Icons.calendar_month_rounded, size: 18, color: RxTokens.primaryBlue),
                               const SizedBox(width: 8),
-                              Text(
-                                RxFormatters.formatDateShort(queueState.selectedDate),
-                                style: GoogleFonts.inter(
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 13.5,
-                                  color: RxTokens.textDark,
+                              Flexible(
+                                child: Text(
+                                  RxFormatters.formatDateShort(queueState.selectedDate),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: GoogleFonts.inter(
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 13.5,
+                                    color: RxTokens.textDark,
+                                  ),
                                 ),
                               ),
                             ],
@@ -406,13 +509,14 @@ class _QueueScreenState extends ConsumerState<QueueScreen> {
           onTap: () {
             _showVisitDetailsBottomSheet(context, v);
           },
+          onAccept: () => _acceptBooking(v),
+          onReject: () => _showCancelDialog(v, isReject: true),
           onCheckIn: () => ref.read(queueControllerProvider.notifier).checkIn(v.id),
           onMarkUrgent: (isUrgent) => ref.read(queueControllerProvider.notifier).markUrgent(v.id, isUrgent),
           onCancel: () => _showCancelDialog(v),
           onNoShow: () => ref.read(queueControllerProvider.notifier).markNoShow(v.id),
           onCall: () => _makePhoneCall(v.phone),
           onCreateBill: () => context.go('/receptionist/billing?patientId=${v.patientId}'),
-          onSendSms: () => _sendVisitSms(v),
         );
       },
     );
@@ -425,43 +529,63 @@ class _QueueScreenState extends ConsumerState<QueueScreen> {
       useSafeArea: true,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
-      builder: (_) => DraggableScrollableSheet(
-        initialChildSize: 0.75,
-        minChildSize: 0.4,
-        maxChildSize: 0.95,
-        expand: false,
-        builder: (ctx, scrollCtrl) => SingleChildScrollView(
-          controller: scrollCtrl,
-          child: _ModernVisitDetailPanel(
-            visit: v,
-            onCheckIn: () => ref.read(queueControllerProvider.notifier).checkIn(v.id),
-            onMarkUrgent: (isUrgent) => ref.read(queueControllerProvider.notifier).markUrgent(v.id, isUrgent),
-            onCancel: () => _showCancelDialog(v),
-            onNoShow: () => ref.read(queueControllerProvider.notifier).markNoShow(v.id),
-            onCall: () => _makePhoneCall(v.phone),
-            onCreateBill: () => context.go('/receptionist/billing?patientId=${v.patientId}'),
-            onSendSms: () => _sendVisitSms(v),
-          ),
-        ),
+      builder: (_) => Consumer(
+        builder: (ctx, sheetRef, _) {
+          final liveVisit = sheetRef
+                  .watch(visitsStreamProvider)
+                  .value
+                  ?.where((item) => item.id == v.id)
+                  .firstOrNull ??
+              v;
+          return DraggableScrollableSheet(
+            initialChildSize: 0.72,
+            minChildSize: 0.4,
+            maxChildSize: 0.95,
+            expand: false,
+            builder: (ctx, scrollCtrl) => Column(
+              children: [
+                const SizedBox(height: 10),
+                Container(
+                  width: 40,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFCBD5E1),
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+                Expanded(
+                  child: SingleChildScrollView(
+                    controller: scrollCtrl,
+                    padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+                    child: _ModernVisitDetailPanel(
+                      visit: liveVisit,
+                      onAccept: () => _acceptBooking(liveVisit),
+                      onReject: () =>
+                          _showCancelDialog(liveVisit, isReject: true),
+                      onCheckIn: () => sheetRef
+                          .read(queueControllerProvider.notifier)
+                          .checkIn(liveVisit.id),
+                      onMarkUrgent: (isUrgent) => sheetRef
+                          .read(queueControllerProvider.notifier)
+                          .markUrgent(liveVisit.id, isUrgent),
+                      onCancel: () => _showCancelDialog(liveVisit),
+                      onNoShow: () => sheetRef
+                          .read(queueControllerProvider.notifier)
+                          .markNoShow(liveVisit.id),
+                      onCall: () => _makePhoneCall(liveVisit.phone),
+                      onCreateBill: () => context.go(
+                        '/receptionist/billing?patientId=${liveVisit.patientId}',
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
       ),
-    );
-  }
-
-  void _sendVisitSms(VisitRx v) {
-    SmsSendDialog.show(
-      context,
-      recipients: [
-        SmsRecipient(
-          patientId: v.patientId,
-          patientName: v.patientName,
-          phone: v.phone,
-          doctorName: v.doctorName,
-          date: RxFormatters.formatDateShort(DateTime.tryParse(v.date) ?? DateTime.now()),
-        ),
-      ],
-      kind: SmsKind.queue,
     );
   }
 
@@ -486,13 +610,14 @@ class _QueueScreenState extends ConsumerState<QueueScreen> {
                   onTap: () {
                     ref.read(queueControllerProvider.notifier).selectVisit(v.id);
                   },
+                  onAccept: () => _acceptBooking(v),
+                  onReject: () => _showCancelDialog(v, isReject: true),
                   onCheckIn: () => ref.read(queueControllerProvider.notifier).checkIn(v.id),
                   onMarkUrgent: (isUrgent) => ref.read(queueControllerProvider.notifier).markUrgent(v.id, isUrgent),
                   onCancel: () => _showCancelDialog(v),
                   onNoShow: () => ref.read(queueControllerProvider.notifier).markNoShow(v.id),
                   onCall: () => _makePhoneCall(v.phone),
                   onCreateBill: () => context.go('/receptionist/billing?patientId=${v.patientId}'),
-                  onSendSms: () => _sendVisitSms(v),
                 );
               },
             ),
@@ -515,13 +640,14 @@ class _QueueScreenState extends ConsumerState<QueueScreen> {
                     padding: const EdgeInsets.all(24),
                     child: _ModernVisitDetailPanel(
                       visit: selected,
+                      onAccept: () => _acceptBooking(selected),
+                      onReject: () => _showCancelDialog(selected, isReject: true),
                       onCheckIn: () => ref.read(queueControllerProvider.notifier).checkIn(selected.id),
                       onMarkUrgent: (isUrgent) => ref.read(queueControllerProvider.notifier).markUrgent(selected.id, isUrgent),
                       onCancel: () => _showCancelDialog(selected),
                       onNoShow: () => ref.read(queueControllerProvider.notifier).markNoShow(selected.id),
                       onCall: () => _makePhoneCall(selected.phone),
                       onCreateBill: () => context.go('/receptionist/billing?patientId=${selected.patientId}'),
-                      onSendSms: () => _sendVisitSms(selected),
                     ),
                   ),
           ),
@@ -535,25 +661,27 @@ class _ModernVisitCard extends StatelessWidget {
   final VisitRx visit;
   final bool isSelected;
   final VoidCallback onTap;
+  final VoidCallback onAccept;
+  final VoidCallback onReject;
   final VoidCallback onCheckIn;
   final ValueChanged<bool> onMarkUrgent;
   final VoidCallback onCancel;
   final VoidCallback onNoShow;
   final VoidCallback onCall;
   final VoidCallback onCreateBill;
-  final VoidCallback onSendSms;
 
   const _ModernVisitCard({
     required this.visit,
     required this.isSelected,
     required this.onTap,
+    required this.onAccept,
+    required this.onReject,
     required this.onCheckIn,
     required this.onMarkUrgent,
     required this.onCancel,
     required this.onNoShow,
     required this.onCall,
     required this.onCreateBill,
-    required this.onSendSms,
   });
 
   @override
@@ -693,6 +821,57 @@ class _ModernVisitCard extends StatelessWidget {
                       const Icon(Icons.check_circle_rounded, color: RxTokens.primaryBlue, size: 20),
                   ],
                 ),
+                if (visit.status == VisitStatus.booked) ...[
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: ElevatedButton.icon(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFF16A34A),
+                            foregroundColor: Colors.white,
+                            elevation: 0,
+                            padding: const EdgeInsets.symmetric(vertical: 8),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
+                          icon: const Icon(Icons.check_rounded, size: 16),
+                          label: Text(
+                            'Accept',
+                            style: GoogleFonts.inter(
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          onPressed: onAccept,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: const Color(0xFFDC2626),
+                            side: const BorderSide(color: Color(0xFFDC2626)),
+                            padding: const EdgeInsets.symmetric(vertical: 8),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
+                          icon: const Icon(Icons.close_rounded, size: 16),
+                          label: Text(
+                            'Reject',
+                            style: GoogleFonts.inter(
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          onPressed: onReject,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ],
             ),
           ),
@@ -721,23 +900,25 @@ class _ModernVisitCard extends StatelessWidget {
 
 class _ModernVisitDetailPanel extends StatelessWidget {
   final VisitRx visit;
+  final VoidCallback onAccept;
+  final VoidCallback onReject;
   final VoidCallback onCheckIn;
   final ValueChanged<bool> onMarkUrgent;
   final VoidCallback onCancel;
   final VoidCallback onNoShow;
   final VoidCallback onCall;
   final VoidCallback onCreateBill;
-  final VoidCallback onSendSms;
 
   const _ModernVisitDetailPanel({
     required this.visit,
+    required this.onAccept,
+    required this.onReject,
     required this.onCheckIn,
     required this.onMarkUrgent,
     required this.onCancel,
     required this.onNoShow,
     required this.onCall,
     required this.onCreateBill,
-    required this.onSendSms,
   });
 
   @override
@@ -894,13 +1075,43 @@ class _ModernVisitDetailPanel extends StatelessWidget {
           spacing: 10,
           runSpacing: 10,
           children: [
-            if (visit.status == VisitStatus.booked)
+            if (visit.status == VisitStatus.booked) ...[
+              ElevatedButton.icon(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF16A34A),
+                  foregroundColor: Colors.white,
+                  elevation: 0,
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                ),
+                icon: const Icon(Icons.check_circle_outline_rounded, size: 16),
+                label: Text(
+                  'Accept Booking',
+                  style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700),
+                ),
+                onPressed: onAccept,
+              ),
+              OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: const Color(0xFFDC2626),
+                  side: const BorderSide(color: Color(0xFFDC2626)),
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                ),
+                icon: const Icon(Icons.cancel_outlined, size: 16),
+                label: Text(
+                  'Reject Booking',
+                  style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700),
+                ),
+                onPressed: onReject,
+              ),
               RxPrimaryButton(
                 label: 'Check In Patient',
                 icon: Icons.check_rounded,
                 height: 40,
                 onPressed: onCheckIn,
               ),
+            ],
             if (visit.status == VisitStatus.waiting)
               ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
@@ -929,20 +1140,6 @@ class _ModernVisitDetailPanel extends StatelessWidget {
                 style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: RxTokens.primaryBlue),
               ),
               onPressed: onCreateBill,
-            ),
-            ElevatedButton.icon(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: RxTokens.inputFill,
-                elevation: 0,
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-              ),
-              icon: const Icon(Icons.sms_outlined, size: 16, color: RxTokens.textDark),
-              label: Text(
-                'Send SMS',
-                style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: RxTokens.textDark),
-              ),
-              onPressed: onSendSms,
             ),
             if (visit.status == VisitStatus.booked || visit.status == VisitStatus.waiting)
               OutlinedButton.icon(

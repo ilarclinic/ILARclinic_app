@@ -8,7 +8,6 @@ import '../data/models/visit_rx.dart';
 import '../data/repositories/bills_repository.dart';
 import '../data/repositories/clinic_config_repository.dart';
 import '../data/repositories/patients_repository.dart';
-import '../data/repositories/sms_log_repository.dart';
 import '../data/repositories/staff_repository.dart';
 import '../data/repositories/surgeries_repository.dart';
 import '../data/repositories/visits_repository.dart';
@@ -33,10 +32,6 @@ final billsRepositoryProvider = Provider<BillsRepository>((ref) {
 
 final surgeriesRepositoryProvider = Provider<SurgeriesRepository>((ref) {
   return FirestoreSurgeriesRepository();
-});
-
-final smsLogRepositoryProvider = Provider<SmsLogRepository>((ref) {
-  return InMemorySmsLogRepository();
 });
 
 final staffRepositoryProvider = Provider<StaffRepository>((ref) {

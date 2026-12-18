@@ -310,7 +310,7 @@ class _PromotionsScreenState extends ConsumerState<PromotionsScreen> {
               ),
               const SizedBox(height: 18),
               Text(
-                'Message Content (SMS / WhatsApp)',
+                'Message Content (WhatsApp / Broadcast)',
                 style: GoogleFonts.inter(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -386,7 +386,7 @@ class _PromotionsScreenState extends ConsumerState<PromotionsScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'SMS · ILAR-CLINIC',
+                      'ILAR-CLINIC',
                       style: GoogleFonts.inter(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,

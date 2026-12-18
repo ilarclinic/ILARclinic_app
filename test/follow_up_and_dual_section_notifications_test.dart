@@ -62,7 +62,7 @@ void main() {
         rawActionRoute: '/receptionist/billing',
       );
       expect(routeBilling.startsWith('/receptionist'), isFalse);
-      expect(routeBilling, '/records');
+      expect(routeBilling, '/records?tab=1');
     });
 
     test('NotificationRouteResolver: Receptionist cannot access doctor side', () {

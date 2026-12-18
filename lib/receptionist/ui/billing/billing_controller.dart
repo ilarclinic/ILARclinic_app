@@ -8,30 +8,56 @@ enum BillingFilterStatus {
   paid,
 }
 
+enum BillingDateScope {
+  day,
+  week,
+  month,
+  all,
+}
+
 class BillingState {
   final DateTime selectedDate;
+  final BillingDateScope? dateScope;
   final BillingFilterStatus filterStatus;
+  final String? selectedDoctor;
+  final String? selectedPatient;
   final String searchQuery;
   final String? selectedBillId;
 
   const BillingState({
     required this.selectedDate,
+    this.dateScope = BillingDateScope.day,
     this.filterStatus = BillingFilterStatus.all,
+    this.selectedDoctor,
+    this.selectedPatient,
     this.searchQuery = '',
     this.selectedBillId,
   });
 
-  String get dateYMD => selectedDate.toIso8601String().split('T')[0];
+  BillingDateScope get effectiveDateScope => dateScope ?? BillingDateScope.day;
+
+  String get dateYMD =>
+      '${selectedDate.year}-${selectedDate.month.toString().padLeft(2, '0')}-${selectedDate.day.toString().padLeft(2, '0')}';
 
   BillingState copyWith({
     DateTime? selectedDate,
+    BillingDateScope? dateScope,
     BillingFilterStatus? filterStatus,
+    String? selectedDoctor,
+    bool clearDoctor = false,
+    String? selectedPatient,
+    bool clearPatient = false,
     String? searchQuery,
     String? selectedBillId,
   }) {
     return BillingState(
       selectedDate: selectedDate ?? this.selectedDate,
+      dateScope: dateScope ?? this.dateScope,
       filterStatus: filterStatus ?? this.filterStatus,
+      selectedDoctor:
+          clearDoctor ? null : (selectedDoctor ?? this.selectedDoctor),
+      selectedPatient:
+          clearPatient ? null : (selectedPatient ?? this.selectedPatient),
       searchQuery: searchQuery ?? this.searchQuery,
       selectedBillId: selectedBillId ?? this.selectedBillId,
     );
@@ -66,8 +92,38 @@ class BillingController extends StateNotifier<BillingState> {
     state = state.copyWith(selectedDate: date);
   }
 
+  void setDateScope(BillingDateScope scope) {
+    state = state.copyWith(dateScope: scope);
+  }
+
   void setFilterStatus(BillingFilterStatus status) {
     state = state.copyWith(filterStatus: status);
+  }
+
+  void setDoctorFilter(String? doctorName) {
+    if (doctorName == null || doctorName.isEmpty) {
+      state = state.copyWith(clearDoctor: true);
+    } else {
+      state = state.copyWith(selectedDoctor: doctorName);
+    }
+  }
+
+  void setPatientFilter(String? patientKey) {
+    if (patientKey == null || patientKey.isEmpty) {
+      state = state.copyWith(clearPatient: true);
+    } else {
+      state = state.copyWith(selectedPatient: patientKey);
+    }
+  }
+
+  void clearAllFilters() {
+    state = state.copyWith(
+      dateScope: BillingDateScope.day,
+      filterStatus: BillingFilterStatus.all,
+      clearDoctor: true,
+      clearPatient: true,
+      searchQuery: '',
+    );
   }
 
   void setSearchQuery(String q) {
@@ -87,10 +143,6 @@ class BillingController extends StateNotifier<BillingState> {
 
   Future<void> updateItems(String billId, List<BillLineItem> items) async {
     await _billingService.updateItems(billId, items);
-  }
-
-  Future<void> markSmsSent(String billId) async {
-    await _billingService.markSmsSent(billId);
   }
 
   BillingDateSummary computeSummary(List<BillRx> billsForDate) {
@@ -124,8 +176,55 @@ class BillingController extends StateNotifier<BillingState> {
   }
 
   List<BillRx> sortAndFilterBills(List<BillRx> allBills) {
+    final anchor = DateTime(
+      state.selectedDate.year,
+      state.selectedDate.month,
+      state.selectedDate.day,
+    );
     final dateYMD = state.dateYMD;
-    var list = allBills.where((b) => b.date == dateYMD).toList();
+
+    var list = allBills.where((b) {
+      switch (state.effectiveDateScope) {
+        case BillingDateScope.day:
+          return b.date == dateYMD;
+        case BillingDateScope.week:
+          final billDate = DateTime.tryParse(b.date);
+          if (billDate == null) return false;
+          final d = DateTime(billDate.year, billDate.month, billDate.day);
+          final weekStart =
+              anchor.subtract(Duration(days: anchor.weekday - 1));
+          final weekEnd = weekStart.add(const Duration(days: 6));
+          return !d.isBefore(weekStart) && !d.isAfter(weekEnd);
+        case BillingDateScope.month:
+          final billDate = DateTime.tryParse(b.date);
+          if (billDate == null) {
+            return b.date.startsWith(
+              '${anchor.year}-${anchor.month.toString().padLeft(2, '0')}',
+            );
+          }
+          return billDate.year == anchor.year && billDate.month == anchor.month;
+        case BillingDateScope.all:
+          return true;
+      }
+    }).toList();
+
+    // Doctor filter
+    final docFilter = state.selectedDoctor?.trim().toLowerCase();
+    if (docFilter != null && docFilter.isNotEmpty) {
+      list = list.where((b) {
+        return b.doctorName.trim().toLowerCase() == docFilter ||
+            b.doctorName.trim().toLowerCase().contains(docFilter);
+      }).toList();
+    }
+
+    // Patient filter
+    final patFilter = state.selectedPatient?.trim().toLowerCase();
+    if (patFilter != null && patFilter.isNotEmpty) {
+      list = list.where((b) {
+        return b.patientId.toLowerCase() == patFilter ||
+            b.patientName.trim().toLowerCase() == patFilter;
+      }).toList();
+    }
 
     // Search query
     final query = state.searchQuery.trim().toLowerCase();
@@ -133,6 +232,7 @@ class BillingController extends StateNotifier<BillingState> {
       list = list.where((b) {
         return b.patientName.toLowerCase().contains(query) ||
             b.patientPhone.contains(query) ||
+            b.doctorName.toLowerCase().contains(query) ||
             b.id.toLowerCase().contains(query);
       }).toList();
     }

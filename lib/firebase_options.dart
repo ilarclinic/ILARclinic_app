@@ -52,12 +52,11 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyDHy6qt1lQ4CSkTcmNuF6FC5nXCn2f1KtE',
-    appId: '1:551005293753:android:50cb83f973e15445bddf68',
+    appId: '1:551005293753:android:56c08f1d6b8b1cb5bddf68',
     messagingSenderId: '551005293753',
     projectId: 'ilarclinicapp',
     storageBucket: 'ilarclinicapp.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyCEmCofScRfMxjFx4Udsy-wisE_olq53aI',
     appId: '1:551005293753:ios:2194af164f201fc0bddf68',
@@ -66,7 +65,6 @@ class DefaultFirebaseOptions {
     storageBucket: 'ilarclinicapp.firebasestorage.app',
     iosBundleId: 'com.example.ilarclinic',
   );
-
   static const FirebaseOptions macos = FirebaseOptions(
     apiKey: 'AIzaSyCEmCofScRfMxjFx4Udsy-wisE_olq53aI',
     appId: '1:551005293753:ios:2194af164f201fc0bddf68',

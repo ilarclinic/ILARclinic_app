@@ -7,9 +7,9 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:551005293753:android:50cb83f973e15445bddf68",
+        "mobilesdk_app_id": "1:551005293753:android:56c08f1d6b8b1cb5bddf68",
         "android_client_info": {
-          "package_name": "com.example.ilarclinic"
+          "package_name": "com.ilarclinic.app"
         }
       },
       "oauth_client": [],

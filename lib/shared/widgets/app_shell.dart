@@ -3,11 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../core/localization/app_localizations.dart';
-import '../../core/models/notification_item_rx.dart';
-import '../../core/providers/live_notifications_provider.dart';
-import '../../core/routing/notification_route_resolver.dart';
-import '../../core/services/notification_banner_service.dart';
-import '../../core/services/notification_service.dart';
 import '../../core/theme/app_colors.dart';
 
 /// Floating dark pill bottom navigation shell matching the reference UI.
@@ -29,52 +24,12 @@ class AppShell extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = ref.watch(appLocalizationsProvider);
-    // Live notification listener to pop up notifications for Patient
-    ref.listen<AsyncValue<List<NotificationItemRx>>>(
-      liveNotificationsStreamProvider,
-      (previous, next) {
-        final prevItems = previous?.value ?? [];
-        final nextItems = next.value ?? [];
-        if (prevItems.isEmpty && nextItems.isNotEmpty) {
-          return; // Initial stream attach
-        }
-        for (final item in nextItems) {
-          final isNew = !prevItems.any((p) => p.id == item.id);
-          if (isNew && !item.isRead && DateTime.now().difference(item.createdAt).inMinutes < 10) {
-            NotificationService().showLocalNotification(
-              title: item.title,
-              body: item.message,
-              priority: item.priority,
-            );
-
-            // Pop in-app banner
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              if (context.mounted) {
-                NotificationBannerService.showFloatingBanner(
-                  context,
-                  notification: item,
-                  onTap: () {
-                    final target = NotificationRouteResolver.resolve(
-                      currentRole: 'patient',
-                      notifType: item.type,
-                      rawActionRoute: item.actionRoute,
-                      data: item.data,
-                    );
-                    NotificationRouteResolver.navigate(context, target);
-                  },
-                );
-              }
-            });
-          }
-        }
-      },
-    );
 
     final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
     final isKeyboardOpen = bottomInset > 100;
 
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: context.isDarkMode ? context.canvasBg : AppColors.surface,
       body: Stack(
         children: [
           // Content of current active tab
@@ -92,11 +47,16 @@ class AppShell extends ConsumerWidget {
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
                     decoration: BoxDecoration(
-                      color: AppColors.darkPillNav,
+                      color: context.navPillBg,
                       borderRadius: BorderRadius.circular(40),
+                      border: context.isDarkMode
+                          ? Border.all(color: context.borderColor, width: 1)
+                          : null,
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.28),
+                          color: Colors.black.withValues(
+                            alpha: context.isDarkMode ? 0.45 : 0.28,
+                          ),
                           blurRadius: 20,
                           offset: const Offset(0, 8),
                         ),

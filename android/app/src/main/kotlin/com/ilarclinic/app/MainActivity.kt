@@ -1,4 +1,4 @@
-package com.example.ilarclinic
+package com.ilarclinic.app
 
 import io.flutter.embedding.android.FlutterActivity
 

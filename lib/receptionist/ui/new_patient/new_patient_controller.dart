@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/models/visit_vitals.dart';
 import '../../../core/services/clinic_notification_service.dart';
 import '../../data/models/clinic_config_rx.dart';
 import '../../data/models/patient_rx.dart';
@@ -29,6 +30,14 @@ class NewPatientState {
   final String? guardianRelation;
   final String? selectedDoctorId;
   final String? reason;
+  final String spo2;
+  final String pulse;
+  final String bp;
+  final String temperature;
+  final String rr;
+  final String height;
+  final String weight;
+  final String pedalEdema;
   final bool deskConsent;
   final bool isSaving;
   final bool isFieldsLocked;
@@ -48,6 +57,14 @@ class NewPatientState {
     this.guardianRelation,
     this.selectedDoctorId,
     this.reason,
+    this.spo2 = '',
+    this.pulse = '',
+    this.bp = '',
+    this.temperature = '',
+    this.rr = '',
+    this.height = '',
+    this.weight = '',
+    this.pedalEdema = 'Absent',
     this.deskConsent = false,
     this.isSaving = false,
     this.isFieldsLocked = false,
@@ -88,6 +105,14 @@ class NewPatientState {
     String? guardianRelation,
     String? selectedDoctorId,
     String? reason,
+    String? spo2,
+    String? pulse,
+    String? bp,
+    String? temperature,
+    String? rr,
+    String? height,
+    String? weight,
+    String? pedalEdema,
     bool? deskConsent,
     bool? isSaving,
     bool? isFieldsLocked,
@@ -107,6 +132,14 @@ class NewPatientState {
       guardianRelation: guardianRelation ?? this.guardianRelation,
       selectedDoctorId: selectedDoctorId ?? this.selectedDoctorId,
       reason: reason ?? this.reason,
+      spo2: spo2 ?? this.spo2,
+      pulse: pulse ?? this.pulse,
+      bp: bp ?? this.bp,
+      temperature: temperature ?? this.temperature,
+      rr: rr ?? this.rr,
+      height: height ?? this.height,
+      weight: weight ?? this.weight,
+      pedalEdema: pedalEdema ?? this.pedalEdema,
       deskConsent: deskConsent ?? this.deskConsent,
       isSaving: isSaving ?? this.isSaving,
       isFieldsLocked: isFieldsLocked ?? this.isFieldsLocked,
@@ -116,6 +149,23 @@ class NewPatientState {
       lastCreatedToken: lastCreatedToken ?? this.lastCreatedToken,
       errorMessage: errorMessage,
     );
+  }
+
+  /// Builds a nullable [VisitVitals] when any vital or non-default pedal edema is filled.
+  VisitVitals? buildVitals({String? recordedBy, DateTime? recordedAt}) {
+    final vitals = VisitVitals(
+      spo2: spo2,
+      pulse: pulse,
+      bp: bp,
+      temperature: temperature,
+      rr: rr,
+      height: height,
+      weight: weight,
+      pedalEdema: pedalEdema,
+      recordedBy: recordedBy,
+      recordedAt: recordedAt,
+    );
+    return vitals.hasAnyValue ? vitals : null;
   }
 }
 
@@ -156,6 +206,14 @@ class NewPatientController extends StateNotifier<NewPatientState> {
   void setGuardianRelation(String? r) => state = state.copyWith(guardianRelation: r);
   void setDoctor(String doctorId) => state = state.copyWith(selectedDoctorId: doctorId);
   void setReason(String r) => state = state.copyWith(reason: r);
+  void setSpo2(String val) => state = state.copyWith(spo2: val);
+  void setPulse(String val) => state = state.copyWith(pulse: val);
+  void setBp(String val) => state = state.copyWith(bp: val);
+  void setTemperature(String val) => state = state.copyWith(temperature: val);
+  void setRr(String val) => state = state.copyWith(rr: val);
+  void setHeight(String val) => state = state.copyWith(height: val);
+  void setWeight(String val) => state = state.copyWith(weight: val);
+  void setPedalEdema(String val) => state = state.copyWith(pedalEdema: val);
   void setDeskConsent(bool c) => state = state.copyWith(deskConsent: c);
 
   void unlockFields() {
@@ -246,7 +304,12 @@ class NewPatientController extends StateNotifier<NewPatientState> {
   Future<bool> checkInOnlineBooking() async {
     if (state.existingVisit == null) return false;
     state = state.copyWith(isSaving: true);
-    await _visitsRepo.checkIn(state.existingVisit!.id);
+    final staff = await _staffRepo.getCurrentStaff();
+    final vitals = state.buildVitals(
+      recordedBy: staff.name,
+      recordedAt: DateTime.now(),
+    );
+    await _visitsRepo.checkIn(state.existingVisit!.id, vitals: vitals);
     state = state.copyWith(
       isSaving: false,
       lastCreatedToken: state.existingVisit!.tokenNo,
@@ -293,7 +356,11 @@ class NewPatientController extends StateNotifier<NewPatientState> {
         orElse: () => config.doctors.first,
       );
 
-      // 3. Create Walk-in Visit
+      // 3. Create Walk-in Visit (including optional receptionist vitals)
+      final vitals = state.buildVitals(
+        recordedBy: staff.name,
+        recordedAt: now,
+      );
       final visit = await _visitsRepo.createWalkIn(
         patientId: patient.id,
         patientName: patient.name,
@@ -304,6 +371,7 @@ class NewPatientController extends StateNotifier<NewPatientState> {
         doctorName: doc.name,
         dateYMD: todayYMD,
         reason: state.reason,
+        vitals: vitals,
         createdBy: staff.name,
       );
 

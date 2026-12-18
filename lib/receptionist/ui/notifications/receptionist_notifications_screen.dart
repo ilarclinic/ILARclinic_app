@@ -50,7 +50,6 @@ class _ReceptionistNotificationsScreenState
       }
       if (_selectedFilter == 'Doctor Chimes') return n.type == 'bell_call';
       if (_selectedFilter == 'Bills') return n.type.startsWith('bill');
-      if (_selectedFilter == 'Reports') return n.type == 'report_uploaded';
       return true;
     }).toList();
 
@@ -81,12 +80,16 @@ class _ReceptionistNotificationsScreenState
                     ),
                     const SizedBox(width: 12),
                   ],
-                  Text(
-                    'Reception Alerts',
-                    style: GoogleFonts.inter(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w700,
-                      color: const Color(0xFF0F172A),
+                  Expanded(
+                    child: Text(
+                      'Reception Alerts',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: GoogleFonts.inter(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w700,
+                        color: const Color(0xFF0F172A),
+                      ),
                     ),
                   ),
                   if (unreadNotifs.isNotEmpty) ...[
@@ -109,7 +112,7 @@ class _ReceptionistNotificationsScreenState
                       ),
                     ),
                   ],
-                  const Spacer(),
+                  const SizedBox(width: 8),
                   // Mute / Unmute
                   IconButton(
                     icon: Icon(
@@ -181,8 +184,6 @@ class _ReceptionistNotificationsScreenState
                   _filterPill('Doctor Chimes'),
                   const SizedBox(width: 8),
                   _filterPill('Bills'),
-                  const SizedBox(width: 8),
-                  _filterPill('Reports'),
                 ],
               ),
             ),

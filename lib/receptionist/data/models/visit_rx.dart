@@ -1,3 +1,5 @@
+import '../../../core/models/visit_vitals.dart';
+
 enum VisitSource { online, walkin }
 
 enum VisitStatus {
@@ -28,6 +30,7 @@ class VisitRx {
   final bool isUrgent;
   final String? reason;
   final String? cancelReason;
+  final VisitVitals? vitals;
   final String createdBy;
   final DateTime createdAt;
   final DateTime updatedAt;
@@ -51,6 +54,7 @@ class VisitRx {
     this.isUrgent = false,
     this.reason,
     this.cancelReason,
+    this.vitals,
     required this.createdBy,
     required this.createdAt,
     required this.updatedAt,
@@ -82,6 +86,7 @@ class VisitRx {
     bool? isUrgent,
     String? reason,
     String? cancelReason,
+    VisitVitals? vitals,
     String? createdBy,
     DateTime? createdAt,
     DateTime? updatedAt,
@@ -105,6 +110,7 @@ class VisitRx {
       isUrgent: isUrgent ?? this.isUrgent,
       reason: reason ?? this.reason,
       cancelReason: cancelReason ?? this.cancelReason,
+      vitals: vitals ?? this.vitals,
       createdBy: createdBy ?? this.createdBy,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
@@ -142,6 +148,7 @@ class VisitRx {
         'isUrgent': isUrgent,
         'reason': reason,
         'cancelReason': cancelReason,
+        if (vitals != null) 'vitals': vitals!.toJson(),
         'createdBy': createdBy,
         'createdAt': createdAt.toIso8601String(),
         'updatedAt': updatedAt.toIso8601String(),
@@ -172,6 +179,11 @@ class VisitRx {
         isUrgent: json['isUrgent'] as bool? ?? false,
         reason: json['reason'] as String?,
         cancelReason: json['cancelReason'] as String?,
+        vitals: json['vitals'] is Map
+            ? VisitVitals.fromJson(
+                Map<String, dynamic>.from(json['vitals'] as Map),
+              )
+            : null,
         createdBy: json['createdBy'] as String? ?? 'reception',
         createdAt: _parseDate(json['createdAt']) ?? DateTime.now(),
         updatedAt: _parseDate(json['updatedAt']) ?? DateTime.now(),

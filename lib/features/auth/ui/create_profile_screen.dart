@@ -244,7 +244,9 @@ class _CreateProfileScreenState extends ConsumerState<CreateProfileScreen>
 
     ref.read(sessionProvider.notifier).signIn(
           rawPhone: session.phone,
+          uid: session.uid,
           name: data.fullName,
+          hasCompletedProfile: true,
         );
 
     if (!mounted) return;

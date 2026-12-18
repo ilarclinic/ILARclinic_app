@@ -9,24 +9,18 @@ import 'package:ilarclinic/core/providers/user_provider.dart';
 
 void main() {
   group('Doctor & Clinic Data Tests', () {
-    test('Both specialists are configured with accurate clinic details', () {
+    test('Both specialists are configured with base metadata and no mock schedules', () {
       expect(DoctorsData.all.length, 2);
 
       final ram = DoctorsData.ramprasath;
       expect(ram.id, 'ramprasath');
       expect(ram.initials, 'DR');
-      expect(ram.schedule.length, 1);
-      expect(ram.schedule.first.weekdays.contains(1), isTrue); // Mon
-      expect(ram.schedule.first.weekdays.contains(6), isTrue); // Sat
+      expect(ram.schedule, isEmpty);
 
       final anu = DoctorsData.anuradha;
       expect(anu.id, 'anuradha');
       expect(anu.initials, 'LA');
-      expect(anu.schedule.length, 3);
-
-      // Check the temporarily unavailable clinic
-      final unavailable = anu.schedule.firstWhere((s) => s.temporarilyUnavailable);
-      expect(unavailable.locationName, contains('Barracks Road'));
+      expect(anu.schedule, isEmpty);
     });
   });
 
@@ -102,29 +96,7 @@ void main() {
     });
   });
 
-  group('Reports & Notifications Tests', () {
-    test('ReportsNotifier simulates upload and complete', () {
-      final notifier = ReportsNotifier();
-      final report = MedicalReport(
-        id: 'rep_1',
-        name: 'Blood Test',
-        extension: 'pdf',
-        uploadedAt: DateTime.now(),
-        fileSizeBytes: 2048,
-        localPath: '/dummy/path',
-        status: UploadStatus.uploading,
-      );
-
-      notifier.addReport(report);
-      expect(notifier.state.first.status, UploadStatus.uploading);
-
-      notifier.completeUpload('rep_1');
-      expect(notifier.state.first.status, UploadStatus.success);
-
-      notifier.renameReport('rep_1', 'Lipid Profile');
-      expect(notifier.state.first.name, 'Lipid Profile');
-    });
-
+  group('Notifications & Prescriptions Tests', () {
     test('NotificationsNotifier tracks unread count and mark as read', () {
       final notifier = NotificationsNotifier();
       expect(notifier.unreadCount, 1);

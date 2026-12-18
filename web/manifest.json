@@ -3,7 +3,7 @@
     "short_name": "ILAR Clinic",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#034DA2",
+    "background_color": "#000000",
     "theme_color": "#034DA2",
     "description": "ILAR Clinic - A Holistic Women and Ortho Outpatient Care",
     "orientation": "portrait-primary",

@@ -1,4 +1,4 @@
-// Generated Outpatient Medicine Catalogue (3,500 medicines)
+﻿// Generated Outpatient Medicine Catalogue (3,500 medicines)
 
 const String kMedicinesCatalogueJson = r'''[
   {
@@ -17,7 +17,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 88.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36,7 +36,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 161.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -55,7 +55,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 234.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -74,7 +74,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 307.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -93,7 +93,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 45.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -131,7 +131,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 191.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -150,7 +150,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 264.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -169,7 +169,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 337.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -188,7 +188,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 321.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -207,7 +207,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 394.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -226,7 +226,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 222.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -245,7 +245,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 295.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -264,7 +264,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 33.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -283,7 +283,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 106.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -302,7 +302,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 179.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -321,7 +321,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 252.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -340,7 +340,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 325.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -359,7 +359,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 63.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -378,7 +378,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 192.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -397,7 +397,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 210.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -416,7 +416,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 338.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -435,7 +435,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 21.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -454,7 +454,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 94.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -473,7 +473,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 167.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -492,7 +492,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 240.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -511,7 +511,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 313.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -530,7 +530,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 51.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -549,7 +549,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 419.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -568,7 +568,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 63.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -587,7 +587,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 136.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -606,7 +606,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 209.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -625,7 +625,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 282.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -644,7 +644,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 155.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -682,7 +682,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 301.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -701,7 +701,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 144.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -739,7 +739,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 185.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -758,7 +758,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 259.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -777,7 +777,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 332.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -796,7 +796,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 80.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -815,7 +815,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 143.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -834,7 +834,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 216.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -853,7 +853,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 289.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -929,7 +929,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 246.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -948,7 +948,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 320.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -967,7 +967,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 58.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -986,7 +986,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 131.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1005,7 +1005,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 204.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1328,7 +1328,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 107.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1347,7 +1347,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 180.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1366,7 +1366,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 253.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1385,7 +1385,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 326.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1404,7 +1404,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 64.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1423,7 +1423,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 137.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1442,7 +1442,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 210.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1461,7 +1461,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 283.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1480,7 +1480,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 131.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1499,7 +1499,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 94.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1518,7 +1518,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 168.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1556,7 +1556,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 424.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1575,7 +1575,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 52.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1594,7 +1594,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 125.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1613,7 +1613,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 198.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1632,7 +1632,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 286.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1651,7 +1651,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 359.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1670,7 +1670,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 432.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1689,7 +1689,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 75.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1708,7 +1708,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 149.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1746,7 +1746,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 295.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1765,7 +1765,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 368.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1784,7 +1784,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 441.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1803,7 +1803,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 84.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1822,7 +1822,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 157.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1841,7 +1841,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 230.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1860,7 +1860,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 303.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1879,7 +1879,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 376.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1898,7 +1898,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 20.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1917,7 +1917,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 93.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1936,7 +1936,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 166.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1955,7 +1955,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 239.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1974,7 +1974,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 312.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -1993,7 +1993,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 385.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -2012,7 +2012,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 28.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -2031,7 +2031,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 101.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -2050,7 +2050,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 174.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -2069,7 +2069,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 247.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -2088,7 +2088,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 321.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -2107,7 +2107,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 394.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -2126,7 +2126,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 37.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -2145,7 +2145,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 110.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -2164,7 +2164,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 183.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -2183,7 +2183,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 256.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -2202,7 +2202,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 329.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -2221,7 +2221,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 402.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -2240,7 +2240,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 45.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -2259,7 +2259,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 118.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -2297,7 +2297,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 265.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -2316,7 +2316,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 338.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -2354,7 +2354,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 54.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -2373,7 +2373,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 127.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -2392,7 +2392,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 200.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -2411,7 +2411,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 273.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -2430,7 +2430,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 346.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -2449,7 +2449,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 419.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -2468,7 +2468,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 63.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -2544,7 +2544,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 355.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -2563,7 +2563,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 428.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -2582,7 +2582,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 71.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -2601,7 +2601,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 144.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -2620,7 +2620,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 217.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -2943,7 +2943,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 170.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -2962,7 +2962,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 243.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -2981,7 +2981,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 316.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3000,7 +3000,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 389.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3019,7 +3019,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 32.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3038,7 +3038,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 106.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3057,7 +3057,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 179.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3076,7 +3076,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 252.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3095,7 +3095,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 325.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3114,7 +3114,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 398.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3133,7 +3133,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 41.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3171,7 +3171,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 187.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3190,7 +3190,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 260.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3209,7 +3209,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 333.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3228,7 +3228,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 407.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3247,7 +3247,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 88.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3266,7 +3266,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 161.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3304,7 +3304,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 307.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3323,7 +3323,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 45.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3342,7 +3342,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 28.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3380,7 +3380,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 174.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3399,7 +3399,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 247.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3418,7 +3418,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 76.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3437,7 +3437,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 149.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3456,7 +3456,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 222.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3475,7 +3475,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 295.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3494,7 +3494,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 33.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3513,7 +3513,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 106.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3532,7 +3532,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 179.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3551,7 +3551,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 402.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3570,7 +3570,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 45.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3627,7 +3627,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 210.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3646,7 +3646,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 283.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3665,7 +3665,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 21.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3684,7 +3684,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 94.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3703,7 +3703,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 167.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3722,7 +3722,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 240.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3741,7 +3741,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 313.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3760,7 +3760,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 51.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3779,7 +3779,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 124.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3798,7 +3798,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 198.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3817,7 +3817,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 271.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3836,7 +3836,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 344.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3855,7 +3855,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 82.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3874,7 +3874,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 415.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3893,7 +3893,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 228.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3912,7 +3912,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 301.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3931,7 +3931,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 39.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3950,7 +3950,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 112.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -3969,7 +3969,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 185.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -4007,7 +4007,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 332.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -4026,7 +4026,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 70.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -4045,7 +4045,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 233.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -4064,7 +4064,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 216.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -4083,7 +4083,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 289.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -4102,7 +4102,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 27.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -4178,7 +4178,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 320.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -4216,7 +4216,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 131.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -4254,7 +4254,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 277.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -4292,7 +4292,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 88.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -4463,7 +4463,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 41.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -4482,7 +4482,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 114.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -4501,7 +4501,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 222.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -4539,7 +4539,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 333.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -4558,7 +4558,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 107.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -4577,7 +4577,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 50.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -4596,7 +4596,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 253.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -4615,7 +4615,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 326.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -4634,7 +4634,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 64.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -4653,7 +4653,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 137.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -4672,7 +4672,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 210.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -4710,7 +4710,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 21.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -4748,7 +4748,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 168.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -4824,7 +4824,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 198.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -4862,7 +4862,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 344.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -4881,7 +4881,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 82.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -4900,7 +4900,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 155.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -4919,7 +4919,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 229.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -4938,7 +4938,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 222.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -5128,7 +5128,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 28.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -5223,7 +5223,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 58.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -5242,7 +5242,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 101.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -5261,7 +5261,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 174.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -5280,7 +5280,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 277.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -5299,7 +5299,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 16.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -5318,7 +5318,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 89.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -5337,7 +5337,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 162.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -5356,7 +5356,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 235.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -5375,7 +5375,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 308.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -5394,7 +5394,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 46.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -5413,7 +5413,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 119.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -5432,7 +5432,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 112.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -5451,7 +5451,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 45.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -5470,7 +5470,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 118.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -5527,7 +5527,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 338.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -5546,7 +5546,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 296.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -5869,7 +5869,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 364.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -5888,7 +5888,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 437.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6040,7 +6040,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 186.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6059,7 +6059,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 260.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6078,7 +6078,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 333.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6097,7 +6097,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 71.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6116,7 +6116,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 144.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6135,7 +6135,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 217.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6154,7 +6154,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 290.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6249,7 +6249,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 321.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6268,7 +6268,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 59.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6287,7 +6287,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 132.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6306,7 +6306,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 325.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6325,7 +6325,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 398.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6363,7 +6363,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 114.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6382,7 +6382,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 187.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6401,7 +6401,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 260.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6439,7 +6439,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 407.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6458,7 +6458,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 50.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6477,7 +6477,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 88.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6496,7 +6496,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 161.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6591,7 +6591,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 191.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6610,7 +6610,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 264.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6629,7 +6629,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 247.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6667,7 +6667,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 149.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6705,7 +6705,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 295.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6743,7 +6743,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 106.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6781,7 +6781,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 252.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6800,7 +6800,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 325.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6819,7 +6819,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 63.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6857,7 +6857,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 210.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6876,7 +6876,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 283.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6895,7 +6895,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 21.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6914,7 +6914,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 54.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6933,7 +6933,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 167.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6952,7 +6952,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 240.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -6971,7 +6971,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 273.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7009,7 +7009,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 124.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7028,7 +7028,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 63.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7047,7 +7047,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 271.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7066,7 +7066,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 209.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7085,7 +7085,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 82.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7104,7 +7104,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 355.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7123,7 +7123,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 228.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7180,7 +7180,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 112.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7199,7 +7199,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 185.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7237,7 +7237,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 332.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7256,7 +7256,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 70.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7275,7 +7275,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 143.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7294,7 +7294,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 216.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7313,7 +7313,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 289.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7332,7 +7332,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 27.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7351,7 +7351,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 100.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7370,7 +7370,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 173.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7389,7 +7389,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 246.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7408,7 +7408,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 320.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7427,7 +7427,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 58.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7446,7 +7446,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 131.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7465,7 +7465,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 204.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7522,7 +7522,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 88.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7560,7 +7560,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 234.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7788,7 +7788,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 107.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7807,7 +7807,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 50.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7826,7 +7826,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 123.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7845,7 +7845,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 196.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7864,7 +7864,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 269.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7940,7 +7940,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 21.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7959,7 +7959,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 94.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7978,7 +7978,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 168.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -7997,7 +7997,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 71.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8016,7 +8016,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 314.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8035,7 +8035,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 52.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8054,7 +8054,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 125.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8073,7 +8073,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 198.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8092,7 +8092,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 271.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8111,7 +8111,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 344.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8130,7 +8130,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 82.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8149,7 +8149,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 155.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8168,7 +8168,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 229.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8206,7 +8206,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 40.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8225,7 +8225,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 113.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8244,7 +8244,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 186.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8263,7 +8263,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 259.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8282,7 +8282,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 332.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8301,7 +8301,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 70.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8320,7 +8320,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 143.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8339,7 +8339,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 216.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8358,7 +8358,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 290.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8377,7 +8377,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 28.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8396,7 +8396,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 101.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8415,7 +8415,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 174.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8434,7 +8434,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 247.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8453,7 +8453,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 320.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8472,7 +8472,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 58.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8491,7 +8491,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 131.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8510,7 +8510,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 364.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8529,7 +8529,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 277.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8548,7 +8548,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 16.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8567,7 +8567,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 394.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8586,7 +8586,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 237.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8605,7 +8605,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 310.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8624,7 +8624,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 308.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8643,7 +8643,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 46.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8662,7 +8662,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 119.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8681,7 +8681,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 192.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8700,7 +8700,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 265.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -8719,7 +8719,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 338.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -9137,7 +9137,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 272.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -9156,7 +9156,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 345.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -9175,7 +9175,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 153.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -9194,7 +9194,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 156.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -9213,7 +9213,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 229.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -9232,7 +9232,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 302.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -9251,7 +9251,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 40.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -9631,7 +9631,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 162.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -9650,7 +9650,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 235.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -9669,7 +9669,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 308.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -9688,7 +9688,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 407.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -9707,7 +9707,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -9726,7 +9726,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -9745,7 +9745,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -9764,7 +9764,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -9783,7 +9783,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -9802,7 +9802,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -9821,7 +9821,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -9840,7 +9840,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -9859,7 +9859,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -9878,7 +9878,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -9897,7 +9897,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -9916,7 +9916,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -9935,7 +9935,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -9954,7 +9954,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -9973,7 +9973,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -9992,7 +9992,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10011,7 +10011,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10030,7 +10030,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10049,7 +10049,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10068,7 +10068,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10087,7 +10087,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10106,7 +10106,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10125,7 +10125,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10144,7 +10144,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10163,7 +10163,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10182,7 +10182,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10201,7 +10201,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10220,7 +10220,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10239,7 +10239,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10258,7 +10258,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10277,7 +10277,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10296,7 +10296,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10315,7 +10315,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10334,7 +10334,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10353,7 +10353,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10372,7 +10372,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10391,7 +10391,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10410,7 +10410,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10429,7 +10429,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10448,7 +10448,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10467,7 +10467,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10486,7 +10486,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10505,7 +10505,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10524,7 +10524,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10543,7 +10543,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10562,7 +10562,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10581,7 +10581,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10600,7 +10600,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10619,7 +10619,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10638,7 +10638,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10657,7 +10657,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10676,7 +10676,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10695,7 +10695,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10714,7 +10714,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10733,7 +10733,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10752,7 +10752,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10771,7 +10771,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10790,7 +10790,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10809,7 +10809,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10828,7 +10828,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10847,7 +10847,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10866,7 +10866,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10885,7 +10885,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10904,7 +10904,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10923,7 +10923,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10942,7 +10942,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10961,7 +10961,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10980,7 +10980,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -10999,7 +10999,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11018,7 +11018,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11037,7 +11037,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11056,7 +11056,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11075,7 +11075,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11094,7 +11094,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11113,7 +11113,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11132,7 +11132,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11151,7 +11151,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11170,7 +11170,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11189,7 +11189,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11208,7 +11208,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11227,7 +11227,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11246,7 +11246,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11265,7 +11265,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11284,7 +11284,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11303,7 +11303,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11322,7 +11322,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11341,7 +11341,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11360,7 +11360,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11379,7 +11379,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11398,7 +11398,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11417,7 +11417,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11436,7 +11436,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11455,7 +11455,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11474,7 +11474,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11493,7 +11493,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11512,7 +11512,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11531,7 +11531,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11550,7 +11550,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11569,7 +11569,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11588,7 +11588,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11607,7 +11607,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11626,7 +11626,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11645,7 +11645,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11664,7 +11664,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11683,7 +11683,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11702,7 +11702,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11721,7 +11721,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11740,7 +11740,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11759,7 +11759,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11778,7 +11778,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11797,7 +11797,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11816,7 +11816,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11835,7 +11835,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11854,7 +11854,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11873,7 +11873,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11892,7 +11892,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11911,7 +11911,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11930,7 +11930,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11949,7 +11949,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11968,7 +11968,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -11987,7 +11987,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12006,7 +12006,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12025,7 +12025,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12044,7 +12044,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12063,7 +12063,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12082,7 +12082,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12101,7 +12101,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12120,7 +12120,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12139,7 +12139,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12158,7 +12158,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12177,7 +12177,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12196,7 +12196,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12215,7 +12215,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12234,7 +12234,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12253,7 +12253,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12272,7 +12272,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12291,7 +12291,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12310,7 +12310,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12329,7 +12329,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12348,7 +12348,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12367,7 +12367,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12386,7 +12386,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12405,7 +12405,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12424,7 +12424,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12443,7 +12443,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12462,7 +12462,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12481,7 +12481,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12500,7 +12500,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12519,7 +12519,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12538,7 +12538,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12557,7 +12557,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12576,7 +12576,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12595,7 +12595,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12614,7 +12614,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12633,7 +12633,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12652,7 +12652,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12671,7 +12671,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12690,7 +12690,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12709,7 +12709,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12728,7 +12728,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12747,7 +12747,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12766,7 +12766,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12785,7 +12785,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12804,7 +12804,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12823,7 +12823,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12842,7 +12842,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12861,7 +12861,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12880,7 +12880,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12899,7 +12899,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12918,7 +12918,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12937,7 +12937,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12956,7 +12956,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12975,7 +12975,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -12994,7 +12994,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13013,7 +13013,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13032,7 +13032,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13051,7 +13051,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13070,7 +13070,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13089,7 +13089,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13108,7 +13108,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13127,7 +13127,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13146,7 +13146,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13165,7 +13165,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13184,7 +13184,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13203,7 +13203,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13222,7 +13222,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13241,7 +13241,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13260,7 +13260,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13279,7 +13279,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13298,7 +13298,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13317,7 +13317,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13336,7 +13336,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13355,7 +13355,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13374,7 +13374,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13393,7 +13393,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13412,7 +13412,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13431,7 +13431,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13450,7 +13450,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13469,7 +13469,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13488,7 +13488,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13507,7 +13507,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13526,7 +13526,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13545,7 +13545,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13564,7 +13564,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13583,7 +13583,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13602,7 +13602,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13621,7 +13621,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13640,7 +13640,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13659,7 +13659,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13678,7 +13678,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13697,7 +13697,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13716,7 +13716,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13735,7 +13735,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13754,7 +13754,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13773,7 +13773,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13792,7 +13792,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13811,7 +13811,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13830,7 +13830,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13849,7 +13849,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13868,7 +13868,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13887,7 +13887,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13906,7 +13906,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13925,7 +13925,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13944,7 +13944,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13963,7 +13963,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -13982,7 +13982,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14001,7 +14001,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14020,7 +14020,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14039,7 +14039,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14058,7 +14058,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14077,7 +14077,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14096,7 +14096,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14115,7 +14115,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14134,7 +14134,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14153,7 +14153,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14172,7 +14172,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14191,7 +14191,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14210,7 +14210,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14229,7 +14229,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14248,7 +14248,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14267,7 +14267,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14286,7 +14286,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14305,7 +14305,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14324,7 +14324,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14343,7 +14343,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14362,7 +14362,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14381,7 +14381,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14400,7 +14400,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14419,7 +14419,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14438,7 +14438,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14457,7 +14457,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14476,7 +14476,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14495,7 +14495,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14514,7 +14514,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14533,7 +14533,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14552,7 +14552,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14571,7 +14571,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14590,7 +14590,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14609,7 +14609,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14628,7 +14628,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14647,7 +14647,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14666,7 +14666,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14685,7 +14685,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14704,7 +14704,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14723,7 +14723,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14742,7 +14742,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14761,7 +14761,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14780,7 +14780,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14799,7 +14799,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14818,7 +14818,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14837,7 +14837,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14856,7 +14856,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14875,7 +14875,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14894,7 +14894,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14913,7 +14913,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14932,7 +14932,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14951,7 +14951,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14970,7 +14970,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -14989,7 +14989,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15008,7 +15008,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15027,7 +15027,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15046,7 +15046,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15065,7 +15065,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15084,7 +15084,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15103,7 +15103,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15122,7 +15122,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15141,7 +15141,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15160,7 +15160,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15179,7 +15179,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15198,7 +15198,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15217,7 +15217,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15236,7 +15236,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15255,7 +15255,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15274,7 +15274,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15293,7 +15293,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15312,7 +15312,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15331,7 +15331,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15350,7 +15350,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15369,7 +15369,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15388,7 +15388,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15407,7 +15407,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15426,7 +15426,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15445,7 +15445,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15464,7 +15464,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15483,7 +15483,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15502,7 +15502,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15521,7 +15521,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15540,7 +15540,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15559,7 +15559,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15578,7 +15578,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15597,7 +15597,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15616,7 +15616,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15635,7 +15635,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15654,7 +15654,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15673,7 +15673,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15692,7 +15692,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15711,7 +15711,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15730,7 +15730,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15749,7 +15749,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15768,7 +15768,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15787,7 +15787,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15806,7 +15806,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15825,7 +15825,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15844,7 +15844,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15863,7 +15863,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15882,7 +15882,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15901,7 +15901,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15920,7 +15920,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15939,7 +15939,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15958,7 +15958,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15977,7 +15977,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -15996,7 +15996,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16015,7 +16015,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16034,7 +16034,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16053,7 +16053,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16072,7 +16072,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16091,7 +16091,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16110,7 +16110,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16129,7 +16129,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16148,7 +16148,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16167,7 +16167,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16186,7 +16186,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16205,7 +16205,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16224,7 +16224,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16243,7 +16243,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16262,7 +16262,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16281,7 +16281,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16300,7 +16300,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16319,7 +16319,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16338,7 +16338,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16357,7 +16357,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16376,7 +16376,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16395,7 +16395,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16414,7 +16414,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16433,7 +16433,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16452,7 +16452,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16471,7 +16471,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16490,7 +16490,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16509,7 +16509,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16528,7 +16528,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16547,7 +16547,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16566,7 +16566,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16585,7 +16585,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16604,7 +16604,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16623,7 +16623,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16642,7 +16642,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16661,7 +16661,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16680,7 +16680,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16699,7 +16699,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16718,7 +16718,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16737,7 +16737,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16756,7 +16756,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16775,7 +16775,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16794,7 +16794,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16813,7 +16813,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16832,7 +16832,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16851,7 +16851,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16870,7 +16870,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16889,7 +16889,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16908,7 +16908,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16927,7 +16927,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16946,7 +16946,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16965,7 +16965,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -16984,7 +16984,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17003,7 +17003,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17022,7 +17022,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17041,7 +17041,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17060,7 +17060,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17079,7 +17079,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17098,7 +17098,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17117,7 +17117,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17136,7 +17136,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17155,7 +17155,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17174,7 +17174,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17193,7 +17193,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17212,7 +17212,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17231,7 +17231,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17250,7 +17250,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17269,7 +17269,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17288,7 +17288,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17307,7 +17307,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17326,7 +17326,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17345,7 +17345,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17364,7 +17364,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17383,7 +17383,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17402,7 +17402,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17421,7 +17421,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17440,7 +17440,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17459,7 +17459,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17478,7 +17478,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17497,7 +17497,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17516,7 +17516,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17535,7 +17535,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17554,7 +17554,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17573,7 +17573,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17592,7 +17592,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17611,7 +17611,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17630,7 +17630,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17649,7 +17649,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17668,7 +17668,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17687,7 +17687,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17706,7 +17706,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17725,7 +17725,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17744,7 +17744,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17763,7 +17763,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17782,7 +17782,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17801,7 +17801,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17820,7 +17820,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17839,7 +17839,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17858,7 +17858,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17877,7 +17877,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17896,7 +17896,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17915,7 +17915,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17934,7 +17934,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17953,7 +17953,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17972,7 +17972,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -17991,7 +17991,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18010,7 +18010,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18029,7 +18029,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18048,7 +18048,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18067,7 +18067,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18086,7 +18086,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18105,7 +18105,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18124,7 +18124,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18143,7 +18143,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18162,7 +18162,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18181,7 +18181,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18200,7 +18200,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18219,7 +18219,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18238,7 +18238,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18257,7 +18257,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18276,7 +18276,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18295,7 +18295,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18314,7 +18314,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18333,7 +18333,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18352,7 +18352,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18371,7 +18371,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18390,7 +18390,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18409,7 +18409,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18428,7 +18428,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18447,7 +18447,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18466,7 +18466,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18485,7 +18485,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18504,7 +18504,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18523,7 +18523,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18542,7 +18542,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18561,7 +18561,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18580,7 +18580,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18599,7 +18599,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18618,7 +18618,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18637,7 +18637,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18656,7 +18656,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18675,7 +18675,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18694,7 +18694,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18713,7 +18713,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18732,7 +18732,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18751,7 +18751,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18770,7 +18770,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18789,7 +18789,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18808,7 +18808,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18827,7 +18827,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18846,7 +18846,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18865,7 +18865,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18884,7 +18884,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18903,7 +18903,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18922,7 +18922,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18941,7 +18941,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18960,7 +18960,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18979,7 +18979,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -18998,7 +18998,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19017,7 +19017,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19036,7 +19036,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19055,7 +19055,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19074,7 +19074,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19093,7 +19093,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19112,7 +19112,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19131,7 +19131,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19150,7 +19150,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19169,7 +19169,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19188,7 +19188,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19207,7 +19207,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19226,7 +19226,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19245,7 +19245,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19264,7 +19264,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19283,7 +19283,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19302,7 +19302,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19321,7 +19321,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19340,7 +19340,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19359,7 +19359,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19378,7 +19378,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19397,7 +19397,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19416,7 +19416,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19435,7 +19435,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19454,7 +19454,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19473,7 +19473,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19492,7 +19492,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19511,7 +19511,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19530,7 +19530,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19549,7 +19549,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19568,7 +19568,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19587,7 +19587,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19606,7 +19606,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19625,7 +19625,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19644,7 +19644,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19663,7 +19663,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19682,7 +19682,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19701,7 +19701,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19720,7 +19720,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19739,7 +19739,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19758,7 +19758,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19777,7 +19777,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19796,7 +19796,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19815,7 +19815,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19834,7 +19834,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19853,7 +19853,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19872,7 +19872,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19891,7 +19891,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19910,7 +19910,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19929,7 +19929,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19948,7 +19948,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19967,7 +19967,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -19986,7 +19986,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20005,7 +20005,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20024,7 +20024,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20043,7 +20043,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20062,7 +20062,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20081,7 +20081,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20100,7 +20100,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20119,7 +20119,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20138,7 +20138,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20157,7 +20157,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20176,7 +20176,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20195,7 +20195,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20214,7 +20214,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20233,7 +20233,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20252,7 +20252,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20271,7 +20271,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20290,7 +20290,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20309,7 +20309,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20328,7 +20328,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20347,7 +20347,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20366,7 +20366,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20385,7 +20385,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20404,7 +20404,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20423,7 +20423,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20442,7 +20442,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20461,7 +20461,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20480,7 +20480,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20499,7 +20499,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20518,7 +20518,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20537,7 +20537,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20556,7 +20556,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20575,7 +20575,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20594,7 +20594,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20613,7 +20613,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20632,7 +20632,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20651,7 +20651,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20670,7 +20670,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20689,7 +20689,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20708,7 +20708,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20727,7 +20727,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20746,7 +20746,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20765,7 +20765,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20784,7 +20784,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20803,7 +20803,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 45.5,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20822,7 +20822,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 337.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20841,7 +20841,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 321.0,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20860,7 +20860,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 394.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20879,7 +20879,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 222.2,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20898,7 +20898,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 295.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20917,7 +20917,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 33.4,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20936,7 +20936,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 106.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20955,7 +20955,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 179.6,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20974,7 +20974,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 252.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -20993,7 +20993,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 192.0,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21012,7 +21012,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 210.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21031,7 +21031,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 338.2,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21050,7 +21050,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 21.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21069,7 +21069,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 94.4,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21088,7 +21088,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 167.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21107,7 +21107,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 240.6,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21126,7 +21126,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 313.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21145,7 +21145,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 51.8,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21164,7 +21164,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 419.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21183,7 +21183,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 63.0,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21202,7 +21202,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 136.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21221,7 +21221,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 209.2,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21240,7 +21240,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 282.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21259,7 +21259,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 155.4,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21278,7 +21278,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 301.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21297,7 +21297,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 144.7,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21316,7 +21316,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 185.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21335,7 +21335,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 259.0,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21354,7 +21354,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 332.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21373,7 +21373,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 80.2,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21392,7 +21392,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 143.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21411,7 +21411,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 216.4,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21430,7 +21430,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 289.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21449,7 +21449,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 246.9,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21468,7 +21468,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 320.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21487,7 +21487,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 58.1,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21506,7 +21506,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 131.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21525,7 +21525,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 204.3,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21544,7 +21544,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 107.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21563,7 +21563,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 180.1,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21582,7 +21582,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 253.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21601,7 +21601,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 326.3,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21620,7 +21620,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 64.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21639,7 +21639,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 137.5,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21658,7 +21658,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 210.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21677,7 +21677,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 283.7,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21696,7 +21696,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 131.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21715,7 +21715,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 94.9,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21734,7 +21734,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 168.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21753,7 +21753,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 424.2,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21772,7 +21772,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 125.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21791,7 +21791,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 198.5,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21810,7 +21810,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 286.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21829,7 +21829,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 359.7,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21848,7 +21848,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 432.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21867,7 +21867,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 75.9,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21886,7 +21886,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 149.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21905,7 +21905,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 295.2,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21924,7 +21924,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 368.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21943,7 +21943,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 441.4,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21962,7 +21962,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 84.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -21981,7 +21981,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 157.6,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22000,7 +22000,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 230.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22019,7 +22019,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 303.8,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22038,7 +22038,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 376.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22057,7 +22057,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 20.0,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22076,7 +22076,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 93.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22095,7 +22095,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 166.2,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22114,7 +22114,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 239.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22133,7 +22133,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 312.4,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22152,7 +22152,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 385.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22171,7 +22171,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 28.6,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22190,7 +22190,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 101.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22209,7 +22209,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 174.8,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22228,7 +22228,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 247.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22247,7 +22247,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 321.0,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22266,7 +22266,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 394.1,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22285,7 +22285,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 37.2,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22304,7 +22304,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 110.3,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22323,7 +22323,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 183.4,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22342,7 +22342,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 256.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22361,7 +22361,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 329.6,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22380,7 +22380,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 402.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22399,7 +22399,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 45.8,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22418,7 +22418,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 118.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22437,7 +22437,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 265.1,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22456,7 +22456,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 338.2,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22475,7 +22475,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 54.4,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22494,7 +22494,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 127.5,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22513,7 +22513,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 200.6,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22532,7 +22532,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 273.7,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22551,7 +22551,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 346.8,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22570,7 +22570,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 419.9,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22589,7 +22589,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 63.0,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22608,7 +22608,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 355.4,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22627,7 +22627,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 428.5,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22646,7 +22646,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 71.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22665,7 +22665,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 144.7,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22684,7 +22684,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 217.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22703,7 +22703,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 170.5,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22722,7 +22722,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 243.6,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22741,7 +22741,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 316.7,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22760,7 +22760,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 389.8,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22779,7 +22779,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 32.9,
     "tabletsPerStrip": 15,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22798,7 +22798,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 106.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22817,7 +22817,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22836,7 +22836,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22855,7 +22855,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22874,7 +22874,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22893,7 +22893,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22912,7 +22912,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22931,7 +22931,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22950,7 +22950,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22969,7 +22969,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -22988,7 +22988,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23007,7 +23007,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23026,7 +23026,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23045,7 +23045,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23064,7 +23064,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23083,7 +23083,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23102,7 +23102,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23121,7 +23121,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23140,7 +23140,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23159,7 +23159,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23178,7 +23178,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23197,7 +23197,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23216,7 +23216,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23235,7 +23235,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23254,7 +23254,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23273,7 +23273,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23292,7 +23292,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23311,7 +23311,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23330,7 +23330,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23349,7 +23349,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23368,7 +23368,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23387,7 +23387,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23406,7 +23406,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23425,7 +23425,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23444,7 +23444,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23463,7 +23463,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23482,7 +23482,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23501,7 +23501,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23520,7 +23520,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23539,7 +23539,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23558,7 +23558,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23577,7 +23577,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23596,7 +23596,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23615,7 +23615,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23634,7 +23634,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23653,7 +23653,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23672,7 +23672,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23691,7 +23691,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23710,7 +23710,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23729,7 +23729,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23748,7 +23748,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23767,7 +23767,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23786,7 +23786,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23805,7 +23805,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23824,7 +23824,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23843,7 +23843,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23862,7 +23862,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23881,7 +23881,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23900,7 +23900,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23919,7 +23919,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23938,7 +23938,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23957,7 +23957,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23976,7 +23976,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -23995,7 +23995,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24014,7 +24014,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24033,7 +24033,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24052,7 +24052,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24071,7 +24071,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24090,7 +24090,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24109,7 +24109,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24128,7 +24128,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24147,7 +24147,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24166,7 +24166,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24185,7 +24185,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24204,7 +24204,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24223,7 +24223,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24242,7 +24242,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24261,7 +24261,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24280,7 +24280,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24299,7 +24299,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24318,7 +24318,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24337,7 +24337,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24356,7 +24356,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24375,7 +24375,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24394,7 +24394,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24413,7 +24413,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24432,7 +24432,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24451,7 +24451,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24470,7 +24470,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24489,7 +24489,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24508,7 +24508,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24527,7 +24527,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24546,7 +24546,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24565,7 +24565,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24584,7 +24584,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24603,7 +24603,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24622,7 +24622,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24641,7 +24641,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24660,7 +24660,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24679,7 +24679,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24698,7 +24698,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24717,7 +24717,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24736,7 +24736,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24755,7 +24755,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24774,7 +24774,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24793,7 +24793,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24812,7 +24812,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24831,7 +24831,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24850,7 +24850,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24869,7 +24869,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24888,7 +24888,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24907,7 +24907,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24926,7 +24926,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24945,7 +24945,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24964,7 +24964,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -24983,7 +24983,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25002,7 +25002,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25021,7 +25021,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25040,7 +25040,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25059,7 +25059,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25078,7 +25078,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25097,7 +25097,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25116,7 +25116,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25135,7 +25135,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25154,7 +25154,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25173,7 +25173,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25192,7 +25192,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25211,7 +25211,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25230,7 +25230,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25249,7 +25249,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25268,7 +25268,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25287,7 +25287,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25306,7 +25306,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25325,7 +25325,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25344,7 +25344,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25363,7 +25363,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25382,7 +25382,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25401,7 +25401,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25420,7 +25420,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25439,7 +25439,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25458,7 +25458,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25477,7 +25477,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25496,7 +25496,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25515,7 +25515,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25534,7 +25534,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25553,7 +25553,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25572,7 +25572,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25591,7 +25591,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25610,7 +25610,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25629,7 +25629,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25648,7 +25648,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25667,7 +25667,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25686,7 +25686,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25705,7 +25705,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25724,7 +25724,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25743,7 +25743,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25762,7 +25762,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25781,7 +25781,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25800,7 +25800,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25819,7 +25819,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25838,7 +25838,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25857,7 +25857,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25876,7 +25876,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25895,7 +25895,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25914,7 +25914,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25933,7 +25933,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25952,7 +25952,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25971,7 +25971,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -25990,7 +25990,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26009,7 +26009,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26028,7 +26028,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26047,7 +26047,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26066,7 +26066,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26085,7 +26085,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26104,7 +26104,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26123,7 +26123,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26142,7 +26142,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26161,7 +26161,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26180,7 +26180,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26199,7 +26199,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26218,7 +26218,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26237,7 +26237,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26256,7 +26256,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26275,7 +26275,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26294,7 +26294,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26313,7 +26313,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26332,7 +26332,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26351,7 +26351,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26370,7 +26370,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26389,7 +26389,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26408,7 +26408,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26427,7 +26427,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26446,7 +26446,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26465,7 +26465,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26484,7 +26484,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26503,7 +26503,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26522,7 +26522,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26541,7 +26541,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26560,7 +26560,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26579,7 +26579,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26598,7 +26598,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26617,7 +26617,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26636,7 +26636,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26655,7 +26655,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26674,7 +26674,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26693,7 +26693,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26712,7 +26712,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26731,7 +26731,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26750,7 +26750,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26769,7 +26769,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26788,7 +26788,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26807,7 +26807,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26826,7 +26826,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26845,7 +26845,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26864,7 +26864,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26883,7 +26883,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26902,7 +26902,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26921,7 +26921,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26940,7 +26940,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26959,7 +26959,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26978,7 +26978,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -26997,7 +26997,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27016,7 +27016,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27035,7 +27035,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27054,7 +27054,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27073,7 +27073,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27092,7 +27092,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27111,7 +27111,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27130,7 +27130,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27149,7 +27149,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27168,7 +27168,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27187,7 +27187,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27206,7 +27206,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27225,7 +27225,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27244,7 +27244,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27263,7 +27263,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27282,7 +27282,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27301,7 +27301,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27320,7 +27320,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27339,7 +27339,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27358,7 +27358,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27377,7 +27377,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27396,7 +27396,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27415,7 +27415,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27434,7 +27434,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27453,7 +27453,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27472,7 +27472,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27491,7 +27491,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27510,7 +27510,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27529,7 +27529,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27548,7 +27548,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27567,7 +27567,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27586,7 +27586,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27605,7 +27605,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27624,7 +27624,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27643,7 +27643,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27662,7 +27662,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27681,7 +27681,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27700,7 +27700,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27719,7 +27719,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27738,7 +27738,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27757,7 +27757,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27776,7 +27776,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27795,7 +27795,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27814,7 +27814,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27833,7 +27833,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27852,7 +27852,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27871,7 +27871,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27890,7 +27890,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27909,7 +27909,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27928,7 +27928,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27947,7 +27947,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27966,7 +27966,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -27985,7 +27985,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28004,7 +28004,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28023,7 +28023,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28042,7 +28042,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28061,7 +28061,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28080,7 +28080,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28099,7 +28099,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28118,7 +28118,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28137,7 +28137,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28156,7 +28156,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28175,7 +28175,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28194,7 +28194,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28213,7 +28213,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28232,7 +28232,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28251,7 +28251,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28270,7 +28270,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28289,7 +28289,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28308,7 +28308,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28327,7 +28327,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28346,7 +28346,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28365,7 +28365,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28384,7 +28384,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28403,7 +28403,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28422,7 +28422,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28441,7 +28441,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28460,7 +28460,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28479,7 +28479,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28498,7 +28498,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28517,7 +28517,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28536,7 +28536,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28555,7 +28555,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28574,7 +28574,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28593,7 +28593,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28612,7 +28612,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28631,7 +28631,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28650,7 +28650,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28669,7 +28669,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28688,7 +28688,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28707,7 +28707,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28726,7 +28726,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28745,7 +28745,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28764,7 +28764,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28783,7 +28783,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28802,7 +28802,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28821,7 +28821,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28840,7 +28840,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28859,7 +28859,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28878,7 +28878,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28897,7 +28897,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28916,7 +28916,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28935,7 +28935,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28954,7 +28954,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28973,7 +28973,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -28992,7 +28992,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29011,7 +29011,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29030,7 +29030,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29049,7 +29049,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29068,7 +29068,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29087,7 +29087,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29106,7 +29106,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29125,7 +29125,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29144,7 +29144,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29163,7 +29163,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29182,7 +29182,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29201,7 +29201,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29220,7 +29220,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29239,7 +29239,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29258,7 +29258,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29277,7 +29277,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29296,7 +29296,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29315,7 +29315,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29334,7 +29334,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29353,7 +29353,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29372,7 +29372,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29391,7 +29391,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29410,7 +29410,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29429,7 +29429,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29448,7 +29448,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29467,7 +29467,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29486,7 +29486,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29505,7 +29505,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29524,7 +29524,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29543,7 +29543,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29562,7 +29562,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29581,7 +29581,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29600,7 +29600,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29619,7 +29619,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29638,7 +29638,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29657,7 +29657,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29676,7 +29676,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29695,7 +29695,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29714,7 +29714,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29733,7 +29733,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29752,7 +29752,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29771,7 +29771,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29790,7 +29790,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29809,7 +29809,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29828,7 +29828,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29847,7 +29847,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29866,7 +29866,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29885,7 +29885,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29904,7 +29904,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29923,7 +29923,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29942,7 +29942,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29961,7 +29961,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29980,7 +29980,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -29999,7 +29999,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30018,7 +30018,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30037,7 +30037,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30056,7 +30056,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30075,7 +30075,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30094,7 +30094,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30113,7 +30113,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30132,7 +30132,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30151,7 +30151,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30170,7 +30170,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30189,7 +30189,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30208,7 +30208,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30227,7 +30227,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30246,7 +30246,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30265,7 +30265,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30284,7 +30284,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30303,7 +30303,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30322,7 +30322,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30341,7 +30341,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30360,7 +30360,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30379,7 +30379,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30398,7 +30398,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30417,7 +30417,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30436,7 +30436,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30455,7 +30455,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30474,7 +30474,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30493,7 +30493,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30512,7 +30512,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30531,7 +30531,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30550,7 +30550,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30569,7 +30569,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30588,7 +30588,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30607,7 +30607,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30626,7 +30626,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30645,7 +30645,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30664,7 +30664,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30683,7 +30683,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30702,7 +30702,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30721,7 +30721,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30740,7 +30740,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30759,7 +30759,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30778,7 +30778,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30797,7 +30797,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30816,7 +30816,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30835,7 +30835,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30854,7 +30854,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30873,7 +30873,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30892,7 +30892,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30911,7 +30911,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30930,7 +30930,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30949,7 +30949,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30968,7 +30968,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -30987,7 +30987,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31006,7 +31006,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31025,7 +31025,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31044,7 +31044,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31063,7 +31063,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31082,7 +31082,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31101,7 +31101,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31120,7 +31120,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31139,7 +31139,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31158,7 +31158,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31177,7 +31177,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31196,7 +31196,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31215,7 +31215,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31234,7 +31234,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31253,7 +31253,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31272,7 +31272,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31291,7 +31291,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31310,7 +31310,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31329,7 +31329,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31348,7 +31348,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31367,7 +31367,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31386,7 +31386,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31405,7 +31405,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31424,7 +31424,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31443,7 +31443,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31462,7 +31462,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31481,7 +31481,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31500,7 +31500,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31519,7 +31519,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31538,7 +31538,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31557,7 +31557,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31576,7 +31576,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31595,7 +31595,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31614,7 +31614,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31633,7 +31633,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31652,7 +31652,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31671,7 +31671,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31690,7 +31690,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31709,7 +31709,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31728,7 +31728,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31747,7 +31747,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31766,7 +31766,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31785,7 +31785,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31804,7 +31804,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31823,7 +31823,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31842,7 +31842,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31861,7 +31861,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31880,7 +31880,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31899,7 +31899,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31918,7 +31918,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31937,7 +31937,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31956,7 +31956,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31975,7 +31975,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -31994,7 +31994,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32013,7 +32013,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32032,7 +32032,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32051,7 +32051,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32070,7 +32070,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32089,7 +32089,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32108,7 +32108,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32127,7 +32127,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32146,7 +32146,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32165,7 +32165,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32184,7 +32184,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32203,7 +32203,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32222,7 +32222,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32241,7 +32241,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32260,7 +32260,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32279,7 +32279,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32298,7 +32298,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32317,7 +32317,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32336,7 +32336,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32355,7 +32355,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32374,7 +32374,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32393,7 +32393,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32412,7 +32412,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32431,7 +32431,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32450,7 +32450,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32469,7 +32469,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32488,7 +32488,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32507,7 +32507,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32526,7 +32526,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32545,7 +32545,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32564,7 +32564,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32583,7 +32583,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32602,7 +32602,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32621,7 +32621,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32640,7 +32640,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32659,7 +32659,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32678,7 +32678,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32697,7 +32697,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32716,7 +32716,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32735,7 +32735,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32754,7 +32754,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32773,7 +32773,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32792,7 +32792,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32811,7 +32811,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32830,7 +32830,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32849,7 +32849,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32868,7 +32868,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32887,7 +32887,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32906,7 +32906,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32925,7 +32925,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32944,7 +32944,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32963,7 +32963,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -32982,7 +32982,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33001,7 +33001,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33020,7 +33020,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33039,7 +33039,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33058,7 +33058,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33077,7 +33077,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33096,7 +33096,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33115,7 +33115,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33134,7 +33134,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33153,7 +33153,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33172,7 +33172,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33191,7 +33191,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33210,7 +33210,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33229,7 +33229,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33248,7 +33248,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33267,7 +33267,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33286,7 +33286,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33305,7 +33305,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33324,7 +33324,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33343,7 +33343,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33362,7 +33362,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33381,7 +33381,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33400,7 +33400,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33419,7 +33419,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33438,7 +33438,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33457,7 +33457,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33476,7 +33476,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33495,7 +33495,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33514,7 +33514,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33533,7 +33533,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33552,7 +33552,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33571,7 +33571,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33590,7 +33590,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33609,7 +33609,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33628,7 +33628,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33647,7 +33647,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33666,7 +33666,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33685,7 +33685,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33704,7 +33704,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33723,7 +33723,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33742,7 +33742,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33761,7 +33761,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33780,7 +33780,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33799,7 +33799,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33818,7 +33818,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33837,7 +33837,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33856,7 +33856,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33875,7 +33875,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33894,7 +33894,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33913,7 +33913,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33932,7 +33932,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33951,7 +33951,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33970,7 +33970,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -33989,7 +33989,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34008,7 +34008,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34027,7 +34027,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34046,7 +34046,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34065,7 +34065,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34084,7 +34084,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34103,7 +34103,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34122,7 +34122,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34141,7 +34141,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34160,7 +34160,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34179,7 +34179,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34198,7 +34198,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34217,7 +34217,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34236,7 +34236,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34255,7 +34255,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34274,7 +34274,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34293,7 +34293,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34312,7 +34312,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34331,7 +34331,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34350,7 +34350,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34369,7 +34369,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34388,7 +34388,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34407,7 +34407,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34426,7 +34426,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34445,7 +34445,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34464,7 +34464,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34483,7 +34483,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34502,7 +34502,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34521,7 +34521,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34540,7 +34540,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34559,7 +34559,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34578,7 +34578,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34597,7 +34597,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34616,7 +34616,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34635,7 +34635,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34654,7 +34654,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34673,7 +34673,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34692,7 +34692,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34711,7 +34711,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34730,7 +34730,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34749,7 +34749,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34768,7 +34768,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34787,7 +34787,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34806,7 +34806,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34825,7 +34825,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34844,7 +34844,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34863,7 +34863,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34882,7 +34882,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34901,7 +34901,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34920,7 +34920,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34939,7 +34939,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34958,7 +34958,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34977,7 +34977,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -34996,7 +34996,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35015,7 +35015,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35034,7 +35034,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35053,7 +35053,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35072,7 +35072,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35091,7 +35091,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35110,7 +35110,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35129,7 +35129,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35148,7 +35148,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35167,7 +35167,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35186,7 +35186,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35205,7 +35205,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35224,7 +35224,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35243,7 +35243,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35262,7 +35262,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35281,7 +35281,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35300,7 +35300,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35319,7 +35319,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35338,7 +35338,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35357,7 +35357,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35376,7 +35376,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35395,7 +35395,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35414,7 +35414,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35433,7 +35433,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35452,7 +35452,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35471,7 +35471,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35490,7 +35490,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35509,7 +35509,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35528,7 +35528,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35547,7 +35547,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35566,7 +35566,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35585,7 +35585,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35604,7 +35604,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35623,7 +35623,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35642,7 +35642,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35661,7 +35661,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35680,7 +35680,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35699,7 +35699,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35718,7 +35718,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35737,7 +35737,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35756,7 +35756,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35775,7 +35775,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35794,7 +35794,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35813,7 +35813,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35832,7 +35832,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35851,7 +35851,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35870,7 +35870,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35889,7 +35889,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35908,7 +35908,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35927,7 +35927,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35946,7 +35946,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35965,7 +35965,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -35984,7 +35984,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36003,7 +36003,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36022,7 +36022,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36041,7 +36041,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36060,7 +36060,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36079,7 +36079,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36098,7 +36098,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36117,7 +36117,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36136,7 +36136,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36155,7 +36155,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36174,7 +36174,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36193,7 +36193,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36212,7 +36212,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36231,7 +36231,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36250,7 +36250,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36269,7 +36269,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36288,7 +36288,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36307,7 +36307,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36326,7 +36326,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36345,7 +36345,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36364,7 +36364,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36383,7 +36383,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36402,7 +36402,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36421,7 +36421,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36440,7 +36440,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36459,7 +36459,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36478,7 +36478,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36497,7 +36497,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36516,7 +36516,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36535,7 +36535,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36554,7 +36554,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36573,7 +36573,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36592,7 +36592,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36611,7 +36611,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36630,7 +36630,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36649,7 +36649,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36668,7 +36668,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36687,7 +36687,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36706,7 +36706,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36725,7 +36725,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36744,7 +36744,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36763,7 +36763,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36782,7 +36782,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36801,7 +36801,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36820,7 +36820,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36839,7 +36839,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36858,7 +36858,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36877,7 +36877,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36896,7 +36896,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36915,7 +36915,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36934,7 +36934,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36953,7 +36953,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36972,7 +36972,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -36991,7 +36991,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37010,7 +37010,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37029,7 +37029,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37048,7 +37048,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37067,7 +37067,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37086,7 +37086,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37105,7 +37105,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37124,7 +37124,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37143,7 +37143,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37162,7 +37162,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37181,7 +37181,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37200,7 +37200,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37219,7 +37219,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37238,7 +37238,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37257,7 +37257,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37276,7 +37276,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37295,7 +37295,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37314,7 +37314,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37333,7 +37333,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37352,7 +37352,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37371,7 +37371,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37390,7 +37390,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37409,7 +37409,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37428,7 +37428,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37447,7 +37447,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37466,7 +37466,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37485,7 +37485,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37504,7 +37504,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37523,7 +37523,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37542,7 +37542,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 10,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37561,7 +37561,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37580,7 +37580,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37599,7 +37599,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37618,7 +37618,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37637,7 +37637,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37656,7 +37656,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37675,7 +37675,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37694,7 +37694,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37713,7 +37713,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37732,7 +37732,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37751,7 +37751,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37770,7 +37770,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37789,7 +37789,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37808,7 +37808,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37827,7 +37827,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37846,7 +37846,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37865,7 +37865,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37884,7 +37884,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37903,7 +37903,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37922,7 +37922,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37941,7 +37941,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37960,7 +37960,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37979,7 +37979,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {
@@ -37998,7 +37998,7 @@ const String kMedicinesCatalogueJson = r'''[
     "stripPrice": 0.0,
     "tabletsPerStrip": 1,
     "quantityInStock": 0,
-    "lowStockThreshold": 20,
+    "lowStockThreshold": 5,
     "isAvailable": false
   },
   {

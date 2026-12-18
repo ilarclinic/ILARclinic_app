@@ -11,7 +11,7 @@ class FirestoreDoctorUnavailabilityRepository
       FirebaseFirestore.instance
           .collection(FirestoreCollections.doctorUnavailability);
 
-  final LocalDoctorUnavailabilityRepository _localFallback =
+  static final LocalDoctorUnavailabilityRepository _localFallback =
       LocalDoctorUnavailabilityRepository();
 
   @override
@@ -26,6 +26,8 @@ class FirestoreDoctorUnavailabilityRepository
           final data = doc.data();
           return DoctorUnavailabilityRx.fromJson(data);
         }).toList();
+      }).handleError((e) {
+        debugPrint('Firestore watchUnavailability stream notice: $e');
       });
     } catch (e) {
       debugPrint('Firestore watchUnavailability error: $e. Falling back to local.');

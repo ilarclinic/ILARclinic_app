@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
+
 import '../data/models/bill_rx.dart';
 import '../data/models/patient_rx.dart';
 import '../data/repositories/patients_repository.dart';
@@ -116,47 +116,14 @@ class BillingProvider {
     await _billingService.createBill(bill);
 
     // If registration was included, mark patient as billed
-    final hasReg = filteredItems.any((i) => i.category == BillCategory.registration);
+    final hasReg = filteredItems.any(
+      (i) => i.category == BillCategory.registration,
+    );
     if (hasReg) {
       await _patientsRepo.markRegistrationFeeBilled(patientId);
     }
 
     return bill;
-  }
-
-  /// Formats SMS receipt text for patient
-  String formatSmsReceipt(BillRx bill) {
-    final dateDisplay = DateFormat('d MMM').format(DateTime.tryParse(bill.date) ?? DateTime.now());
-    final buffer = StringBuffer('ILAR Clinic. Bill ${bill.id}, $dateDisplay. ');
-
-    final itemsToShow = bill.items.take(4).toList();
-    final parts = itemsToShow.map((item) {
-      final amt = item.amount.toStringAsFixed(item.amount.truncateToDouble() == item.amount ? 0 : 2);
-      return '${item.name} Rs.$amt';
-    }).toList();
-
-    if (bill.items.length > 4) {
-      final remaining = bill.items.length - 4;
-      parts.add('+$remaining more');
-    }
-
-    buffer.write(parts.join(', '));
-    final totalStr = bill.totalAmount.toStringAsFixed(bill.totalAmount.truncateToDouble() == bill.totalAmount ? 0 : 2);
-    buffer.write('. Total Rs.$totalStr.');
-
-    if (bill.isPaid) {
-      final methodStr = switch (bill.paymentMethod) {
-        PaymentMethod.cash => 'Cash',
-        PaymentMethod.upi => 'UPI',
-        PaymentMethod.card => 'Card',
-        _ => 'Payment completed',
-      };
-      buffer.write(' Paid by $methodStr. Thank you.');
-    } else {
-      buffer.write(' Payment pending.');
-    }
-
-    return buffer.toString();
   }
 }
 
@@ -165,4 +132,3 @@ final billingProvider = Provider<BillingProvider>((ref) {
   final patientsRepo = ref.watch(patientsRepositoryProvider);
   return BillingProvider(service, patientsRepo);
 });
-

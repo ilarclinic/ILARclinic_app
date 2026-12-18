@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
+import '../../../core/providers/session_provider.dart';
 import '../../../core/providers/user_provider.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
@@ -74,7 +75,11 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
     await Future.delayed(const Duration(milliseconds: 700));
 
     final current = ref.read(userProvider);
+    final sessionPhone = ref.read(sessionProvider).phone;
+    final resolvedPhone =
+        current.phone.trim().isNotEmpty ? current.phone : sessionPhone;
     final updated = current.copyWith(
+      phone: resolvedPhone,
       fullName: _nameCtrl.text.trim(),
       email: _emailCtrl.text.trim().isEmpty ? null : _emailCtrl.text.trim(),
       bloodGroup: _bloodGroupCtrl.text.trim(),
@@ -103,19 +108,25 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final user = ref.watch(userProvider);
+    final session = ref.watch(sessionProvider);
+    final displayPhone =
+        user.phone.trim().isNotEmpty ? user.phone : session.phone;
 
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: context.isDarkMode ? context.canvasBg : AppColors.surface,
       appBar: AppBar(
-        backgroundColor: AppColors.surface,
+        backgroundColor: context.isDarkMode ? context.canvasBg : AppColors.surface,
         elevation: 0,
         scrolledUnderElevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
-          color: AppColors.textDark,
+          color: context.textPrimary,
           onPressed: () => Navigator.of(context).pop(),
         ),
-        title: Text('Edit Profile', style: AppTextStyles.titleMedium),
+        title: Text(
+          'Edit Profile',
+          style: AppTextStyles.titleMedium.copyWith(color: context.textPrimary),
+        ),
         centerTitle: true,
       ),
       body: SingleChildScrollView(
@@ -138,9 +149,19 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                   const Icon(Icons.lock_outline_rounded,
                       size: 18, color: AppColors.textMuted),
                   const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      displayPhone.isNotEmpty ? displayPhone : 'Not available',
+                      style: AppTextStyles.body.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.textMuted,
+                      ),
+                    ),
+                  ),
                   Text(
-                    user.phone,
-                    style: AppTextStyles.body.copyWith(
+                    'Read-only',
+                    style: GoogleFonts.inter(
+                      fontSize: 11,
                       fontWeight: FontWeight.w600,
                       color: AppColors.textMuted,
                     ),
@@ -178,13 +199,16 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                     const Icon(Icons.calendar_today_rounded,
                         size: 18, color: AppColors.primary),
                     const SizedBox(width: 12),
-                    Text(
-                      DateFormat('d MMMM yyyy').format(_dob),
-                      style: AppTextStyles.body.copyWith(
-                        fontWeight: FontWeight.w600,
+                    Expanded(
+                      child: Text(
+                        DateFormat('d MMMM yyyy').format(_dob),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.body.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
-                    const Spacer(),
                     const Icon(Icons.arrow_drop_down, color: AppColors.textMuted),
                   ],
                 ),
@@ -246,38 +270,49 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
             const SizedBox(height: 18),
 
             // ── Blood Group & City ──────────────────────────────────────────
-            Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final bloodField = Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildFieldLabel('Blood Group'),
+                    const SizedBox(height: 6),
+                    _buildTextInput(
+                      controller: _bloodGroupCtrl,
+                      icon: Icons.bloodtype_outlined,
+                      hint: 'e.g. O+',
+                    ),
+                  ],
+                );
+                final cityField = Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildFieldLabel('City'),
+                    const SizedBox(height: 6),
+                    _buildTextInput(
+                      controller: _cityCtrl,
+                      icon: Icons.location_city_rounded,
+                      hint: 'City',
+                    ),
+                  ],
+                );
+                if (constraints.maxWidth < 300) {
+                  return Column(
                     children: [
-                      _buildFieldLabel('Blood Group'),
-                      const SizedBox(height: 6),
-                      _buildTextInput(
-                        controller: _bloodGroupCtrl,
-                        icon: Icons.bloodtype_outlined,
-                        hint: 'e.g. O+',
-                      ),
+                      bloodField,
+                      const SizedBox(height: 18),
+                      cityField,
                     ],
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _buildFieldLabel('City'),
-                      const SizedBox(height: 6),
-                      _buildTextInput(
-                        controller: _cityCtrl,
-                        icon: Icons.location_city_rounded,
-                        hint: 'City',
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+                  );
+                }
+                return Row(
+                  children: [
+                    Expanded(child: bloodField),
+                    const SizedBox(width: 12),
+                    Expanded(child: cityField),
+                  ],
+                );
+              },
             ),
             const SizedBox(height: 18),
 
@@ -318,12 +353,16 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
   Widget _buildFieldLabel(String label, {bool isRequired = false}) {
     return Row(
       children: [
-        Text(
-          label,
-          style: GoogleFonts.inter(
-            fontSize: 13.5,
-            fontWeight: FontWeight.w600,
-            color: AppColors.textDark,
+        Flexible(
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: GoogleFonts.inter(
+              fontSize: 13.5,
+              fontWeight: FontWeight.w600,
+              color: AppColors.textDark,
+            ),
           ),
         ),
         if (isRequired) ...[

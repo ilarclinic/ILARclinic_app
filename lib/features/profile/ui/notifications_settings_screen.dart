@@ -15,48 +15,62 @@ class NotificationsSettingsScreen extends ConsumerWidget {
     final notifier = ref.read(notificationPreferencesProvider.notifier);
 
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: context.isDarkMode ? context.canvasBg : AppColors.surface,
       appBar: AppBar(
-        backgroundColor: AppColors.surface,
+        backgroundColor: context.isDarkMode ? context.canvasBg : AppColors.surface,
         elevation: 0,
         scrolledUnderElevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
-          color: AppColors.textDark,
+          color: context.textPrimary,
           onPressed: () => Navigator.of(context).pop(),
         ),
-        title: Text('Notification Settings', style: AppTextStyles.titleMedium),
+        title: Text(
+          'Notification Settings',
+          style: AppTextStyles.titleMedium.copyWith(color: context.textPrimary),
+        ),
         centerTitle: true,
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
         child: Material(
-          color: Colors.white,
+          color: context.cardBg,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(18),
-            side: const BorderSide(color: AppColors.cardBorder),
+            side: BorderSide(color: context.borderColor),
           ),
           clipBehavior: Clip.antiAlias,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               SwitchListTile.adaptive(
-                activeTrackColor: AppColors.primary,
-                title: Text('Appointment Reminders',
-                    style: AppTextStyles.titleSmall.copyWith(fontSize: 14)),
+                activeTrackColor: context.primaryAccent,
+                title: Text(
+                  'Appointment Reminders',
+                  style: AppTextStyles.titleSmall.copyWith(
+                    fontSize: 14,
+                    color: context.textPrimary,
+                  ),
+                ),
                 subtitle: Text(
-                    'Get notified 24h, 12h, 3h & 30m before scheduled visits',
-                    style: AppTextStyles.caption),
+                  'Get notified 24h, 12h, 3h & 30m before scheduled visits',
+                  style: AppTextStyles.caption.copyWith(color: context.textMuted),
+                ),
                 value: prefs.appointmentReminders,
                 onChanged: (val) {
                   notifier.updateAppointmentReminders(val);
                 },
               ),
-              Divider(height: 1, color: AppColors.divider),
+              Divider(height: 1, color: context.dividerColor),
               SwitchListTile.adaptive(
-                activeTrackColor: AppColors.primary,
-                title: Text('Prescription & Report Alerts',
-                    style: AppTextStyles.titleSmall.copyWith(fontSize: 14)),
+                activeTrackColor: context.primaryAccent,
+                title: Text(
+                  'Prescription & Report Alerts',
+                  style: AppTextStyles.titleSmall.copyWith(
+                    fontSize: 14,
+                    color: context.textPrimary,
+                  ),
+                ),
                 subtitle: Text(
                     'Receive alerts when doctors issue digital records',
                     style: AppTextStyles.caption),

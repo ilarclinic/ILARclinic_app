@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
+import '../../../core/models/visit_vitals.dart';
 import '../../../core/services/firestore_collections.dart';
 import '../models/visit_rx.dart';
 import 'visits_repository.dart';
@@ -62,6 +63,7 @@ class FirestoreVisitsRepository implements VisitsRepository {
     required String doctorName,
     required String dateYMD,
     String? reason,
+    VisitVitals? vitals,
     required String createdBy,
   }) async {
     // 1. Update in-memory fallback
@@ -75,6 +77,7 @@ class FirestoreVisitsRepository implements VisitsRepository {
       doctorName: doctorName,
       dateYMD: dateYMD,
       reason: reason,
+      vitals: vitals,
       createdBy: createdBy,
     );
 
@@ -104,12 +107,13 @@ class FirestoreVisitsRepository implements VisitsRepository {
   }
 
   @override
-  Future<void> checkIn(String visitId) async {
-    await _sharedFallback.checkIn(visitId);
+  Future<void> checkIn(String visitId, {VisitVitals? vitals}) async {
+    await _sharedFallback.checkIn(visitId, vitals: vitals);
     try {
       await _collection.doc(visitId).update({
         'checkInAt': FieldValue.serverTimestamp(),
         'status': VisitStatus.waiting.name,
+        if (vitals != null && vitals.hasAnyValue) 'vitals': vitals.toJson(),
         'updatedAt': FieldValue.serverTimestamp(),
       });
     } catch (e) {
@@ -175,14 +179,47 @@ class FirestoreVisitsRepository implements VisitsRepository {
     await setStatus(visitId, VisitStatus.inConsultation);
   }
 
+  String _linkedAppointmentId(String visitId) =>
+      visitId.startsWith('visit_') ? visitId.substring(6) : visitId;
+
+  Future<void> _syncLinkedAppointmentStatus(
+    String visitId,
+    String statusName, {
+    bool? hasPrescription,
+  }) async {
+    final aptId = _linkedAppointmentId(visitId);
+    if (aptId.isEmpty) return;
+    try {
+      final aptRef = _firestore
+          .collection(FirestoreCollections.appointments)
+          .doc(aptId);
+      final snap = await aptRef.get();
+      if (snap.exists) {
+        await aptRef.update({
+          'status': statusName,
+          'hasPrescription': ?hasPrescription,
+          'updatedAt': FieldValue.serverTimestamp(),
+        });
+      }
+    } catch (e) {
+      debugPrint('Sync linked appointment status ($statusName) notice: $e');
+    }
+  }
+
   @override
-  Future<void> complete(String visitId) async {
+  Future<void> complete(String visitId, {bool hasPrescription = false}) async {
     await setStatus(visitId, VisitStatus.completed);
+    await _syncLinkedAppointmentStatus(
+      visitId,
+      'completed',
+      hasPrescription: hasPrescription ? true : null,
+    );
   }
 
   @override
   Future<void> undoComplete(String visitId) async {
     await setStatus(visitId, VisitStatus.waiting);
+    await _syncLinkedAppointmentStatus(visitId, 'confirmed');
   }
 
   @override

@@ -45,7 +45,6 @@ class _NotificationCenterSheetState
       if (_selectedFilter == 'Appointments') {
         return n.type.startsWith('booking');
       }
-      if (_selectedFilter == 'Reports') return n.type == 'report_uploaded';
       if (_selectedFilter == 'Rx') return n.type == 'rx_issued';
       if (_selectedFilter == 'Bills') return n.type.startsWith('bill');
       if (_selectedFilter == 'Staff Alerts') {
@@ -162,8 +161,6 @@ class _NotificationCenterSheetState
                 _buildFilterChip('Unread'),
                 const SizedBox(width: 6),
                 _buildFilterChip('Appointments'),
-                const SizedBox(width: 6),
-                _buildFilterChip('Reports'),
                 const SizedBox(width: 6),
                 _buildFilterChip('Rx'),
                 const SizedBox(width: 6),

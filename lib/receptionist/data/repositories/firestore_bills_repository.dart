@@ -134,16 +134,6 @@ class FirestoreBillsRepository implements BillsRepository {
   }
 
   @override
-  Future<void> markSmsSent(String billId) async {
-    await _fallback.markSmsSent(billId);
-    try {
-      await _collection.doc(billId).update({'smsSent': true});
-    } catch (e) {
-      debugPrint('Firestore markSmsSent error: $e');
-    }
-  }
-
-  @override
   Future<void> markSeen(String billId) async {
     await _fallback.markSeen(billId);
     try {
@@ -202,6 +192,19 @@ class FirestoreBillsRepository implements BillsRepository {
       await _collection.doc(billId).update(data);
     } catch (e) {
       debugPrint('Firestore updateReviewStatus error: $e');
+    }
+  }
+
+  @override
+  Future<void> setSentToPatient(String billId, bool sent) async {
+    await _fallback.setSentToPatient(billId, sent);
+    try {
+      await _collection.doc(billId).update({
+        'sentToPatient': sent,
+        if (sent) 'storedInPatient': true,
+      });
+    } catch (e) {
+      debugPrint('Firestore setSentToPatient error: $e');
     }
   }
 

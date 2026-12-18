@@ -61,6 +61,14 @@ class OtpValidator {
       );
     }
 
+    // 7. Pharmacist (7777777777 -> 777777)
+    if (SessionNotifier.isPharmacistPhone(clean)) {
+      return SecretHasher.verifySecretCode(
+        phone: SessionNotifier.pharmacistPhone,
+        enteredCode: otp,
+      );
+    }
+
     // Legacy receptionist phone (9876543210 -> 654321)
     if (SessionNotifier.isReceptionistPhone(clean)) {
       return otp == _receptionistLegacyOtp;

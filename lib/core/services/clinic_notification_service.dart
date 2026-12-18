@@ -3,6 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:intl/intl.dart';
 
 import '../models/notification_item_rx.dart';
+import 'fcm_push_relay_service.dart';
 import 'firestore_collections.dart';
 import 'notification_service.dart';
 
@@ -27,6 +28,11 @@ class ClinicNotificationService {
     Map<String, dynamic>? data,
     bool showLocalBanner = false,
   }) async {
+    if ((recipientRole == 'patient' || recipientRole == 'doctor') &&
+        recipientId.trim().isEmpty) {
+      return;
+    }
+
     final notif = NotificationItemRx(
       id: id,
       recipientRole: recipientRole,
@@ -47,6 +53,21 @@ class ClinicNotificationService {
           .set(notif.toJson(), SetOptions(merge: true));
     } catch (e) {
       print('ClinicNotificationService.dispatch Firestore error: $e');
+    }
+
+    // Trigger background/killed-app push relay via Cloudflare Worker
+    try {
+      await FcmPushRelayService.sendPushForNotification(
+        recipientRole: recipientRole,
+        recipientId: recipientId,
+        title: title,
+        body: message,
+        type: type,
+        actionRoute: actionRoute,
+        data: data,
+      );
+    } catch (e) {
+      print('ClinicNotificationService push relay notice: $e');
     }
 
     // Note: Remote recipients receive notifications in real-time via their active shell's
@@ -92,15 +113,15 @@ class ClinicNotificationService {
       title: 'New Online Booking ($bookingRef)',
       message: '$patientName booked with Dr. ${_doctorDisplayName(doctorId)} for $dateStr.',
       priority: NotificationPriority.high,
-      actionRoute: '/receptionist/appointments',
+      actionRoute: '/receptionist/queue',
       data: {'appointmentId': appointmentId, 'patientPhone': patientPhone},
       showLocalBanner: false,
     );
 
     // Patient local confirmation (shown on the patient's own device only)
     NotificationService().showLocalNotification(
-      title: 'Appointment Request Submitted ($bookingRef)',
-      body: 'Your visit request for Dr. ${_doctorDisplayName(doctorId)} on $dateStr has been sent for clinic confirmation.',
+      title: 'Booking Requested',
+      body: 'Dr. ${_doctorDisplayName(doctorId)} • $dateStr ($bookingRef)',
       priority: NotificationPriority.normal,
     );
   }
@@ -121,8 +142,8 @@ class ClinicNotificationService {
       type: 'booking_confirmed',
       recipientRole: 'patient',
       recipientId: patientPhone,
-      title: 'Appointment Confirmed! 🟢',
-      message: 'Your appointment with Dr. ${_doctorDisplayName(doctorId)} for $dateStr has been confirmed.',
+      title: 'Appointment Confirmed',
+      message: 'Dr. ${_doctorDisplayName(doctorId)} • $dateStr',
       priority: NotificationPriority.high,
       actionRoute: '/appointments/$appointmentId',
       data: {'appointmentId': appointmentId, 'bookingRef': bookingRef},
@@ -130,7 +151,7 @@ class ClinicNotificationService {
     );
   }
 
-  /// Doctor/Staff cancels appointment → notify Patient.
+  /// Doctor/Staff cancels appointment → notify Patient + Receptionist.
   static Future<void> onAppointmentCancelledByDoctor({
     required String appointmentId,
     required String bookingRef,
@@ -138,21 +159,41 @@ class ClinicNotificationService {
     required String doctorId,
     required DateTime appointmentDateTime,
     String reason = '',
+    String? patientName,
   }) async {
-    final dateStr = DateFormat('d MMM').format(appointmentDateTime);
-    final notifId = 'notif_drcancel_${appointmentId}_${_ts()}';
+    final dateStr = DateFormat('d MMM, h:mm a').format(appointmentDateTime);
+    final ts = _ts();
 
     await dispatch(
-      id: notifId,
+      id: 'notif_drcancel_${appointmentId}_$ts',
       type: 'booking_cancelled',
       recipientRole: 'patient',
       recipientId: patientPhone,
       title: 'Appointment Cancelled',
-      message: 'Your appointment ($bookingRef) for $dateStr with Dr. ${_doctorDisplayName(doctorId)} has been cancelled.'
-          '${reason.isNotEmpty ? ' Reason: $reason.' : ' Please reschedule at your convenience.'}',
+      message: 'Dr. ${_doctorDisplayName(doctorId)} • $dateStr'
+          '${reason.isNotEmpty ? ' ($reason)' : ' • Tap to rebook'}',
       priority: NotificationPriority.high,
       actionRoute: '/appointments',
       data: {'appointmentId': appointmentId, 'reason': reason},
+      showLocalBanner: false,
+    );
+
+    // Receptionist desk update so freed slot & patient follow-up are tracked
+    await dispatch(
+      id: 'notif_drcancel_${appointmentId}_recep_$ts',
+      type: 'booking_cancelled',
+      recipientRole: 'receptionist',
+      recipientId: 'receptionist',
+      title: 'Doctor Cancelled Booking ($bookingRef)',
+      message: 'Dr. ${_doctorDisplayName(doctorId)} cancelled ${patientName ?? 'patient'}\'s slot on $dateStr.'
+          '${reason.isNotEmpty ? ' Reason: $reason.' : ''}',
+      priority: NotificationPriority.high,
+      actionRoute: '/receptionist/appointments',
+      data: {
+        'appointmentId': appointmentId,
+        'bookingRef': bookingRef,
+        'doctorId': doctorId,
+      },
       showLocalBanner: false,
     );
   }
@@ -248,8 +289,8 @@ class ClinicNotificationService {
       type: 'booking_rescheduled',
       recipientRole: 'patient',
       recipientId: patientPhone,
-      title: 'Appointment Rescheduled 📅',
-      message: 'Your appointment ($bookingRef) has been moved to $dateStr with Dr. ${_doctorDisplayName(doctorId)}.',
+      title: 'Appointment Rescheduled',
+      message: 'Moved to $dateStr • Dr. ${_doctorDisplayName(doctorId)}',
       priority: NotificationPriority.high,
       actionRoute: '/appointments/$appointmentId',
       data: {'appointmentId': appointmentId, 'newDateTime': newDateTime.toIso8601String()},
@@ -273,7 +314,8 @@ class ClinicNotificationService {
 
   // ─── PRESCRIPTION events ──────────────────────────────────────────────────
 
-  /// Doctor issues prescription → notify Patient + Receptionist.
+  /// Doctor issues prescription → notify Patient (only when sent to patient)
+  /// + Receptionist (when billing enabled).
   static Future<void> onRxIssued({
     required String prescriptionId,
     required String visitId,
@@ -281,36 +323,42 @@ class ClinicNotificationService {
     required String patientPhone,
     required String doctorId,
     required String doctorName,
+    bool notifyPatient = true,
+    bool includeBillingNotification = true,
   }) async {
     final ts = _ts();
 
-    // Patient
-    await dispatch(
-      id: 'notif_rx_${prescriptionId}_pt_$ts',
-      type: 'rx_issued',
-      recipientRole: 'patient',
-      recipientId: patientPhone,
-      title: 'Prescription Ready 💊',
-      message: 'Dr. $doctorName has finalized your prescription. Tap to view medications & dosage.',
-      priority: NotificationPriority.high,
-      actionRoute: '/records',
-      data: {'prescriptionId': prescriptionId, 'visitId': visitId},
-      showLocalBanner: false,
-    );
+    // Patient (only when doctor actually sends Rx to patient via app)
+    if (notifyPatient && patientPhone.trim().isNotEmpty) {
+      await dispatch(
+        id: 'notif_rx_${prescriptionId}_pt_$ts',
+        type: 'rx_issued',
+        recipientRole: 'patient',
+        recipientId: patientPhone,
+        title: 'Prescription Ready',
+        message: 'Dr. $doctorName sent your Rx. Tap to view.',
+        priority: NotificationPriority.high,
+        actionRoute: '/records',
+        data: {'prescriptionId': prescriptionId, 'visitId': visitId},
+        showLocalBanner: false,
+      );
+    }
 
-    // Receptionist
-    await dispatch(
-      id: 'notif_rx_${prescriptionId}_recep_$ts',
-      type: 'rx_issued',
-      recipientRole: 'receptionist',
-      recipientId: 'receptionist',
-      title: 'Prescription Issued — Billing Ready',
-      message: 'Dr. $doctorName issued Rx for $patientName. Please proceed with billing.',
-      priority: NotificationPriority.normal,
-      actionRoute: '/receptionist/billing',
-      data: {'prescriptionId': prescriptionId, 'visitId': visitId},
-      showLocalBanner: false,
-    );
+    // Receptionist (only queue billing alert when billing is enabled for this Rx)
+    if (includeBillingNotification) {
+      await dispatch(
+        id: 'notif_rx_${prescriptionId}_recep_$ts',
+        type: 'rx_issued',
+        recipientRole: 'receptionist',
+        recipientId: 'receptionist',
+        title: 'Prescription Issued — Billing Ready',
+        message: 'Dr. $doctorName issued Rx for $patientName. Please proceed with billing.',
+        priority: NotificationPriority.normal,
+        actionRoute: '/receptionist/billing',
+        data: {'prescriptionId': prescriptionId, 'visitId': visitId},
+        showLocalBanner: false,
+      );
+    }
   }
 
   /// Consultation marked complete → notify Patient.
@@ -327,60 +375,12 @@ class ClinicNotificationService {
       type: 'consultation_completed',
       recipientRole: 'patient',
       recipientId: patientPhone,
-      title: 'Consultation Complete ✅',
-      message: 'Your consultation with Dr. $doctorName is complete. Check your Records for prescriptions & notes.',
+      title: 'Visit Completed',
+      message: 'Dr. $doctorName • Check Records for Rx & notes.',
       priority: NotificationPriority.normal,
       actionRoute: '/records',
       data: {'visitId': visitId},
       showLocalBanner: false,
-    );
-  }
-
-  // ─── REPORT events ────────────────────────────────────────────────────────
-
-  /// Patient uploads report → notify assigned doctor or all_staff + patient local ack.
-  static Future<void> onReportUploaded({
-    required String patientName,
-    required String patientPhone,
-    required String reportName,
-    String? doctorId,
-    String? doctorName,
-  }) async {
-    final ts = _ts();
-
-    final isSpecificDoc = doctorId != null &&
-        doctorId.isNotEmpty &&
-        doctorId != 'both' &&
-        doctorId != 'all';
-
-    final targetDoctorTitle = isSpecificDoc
-        ? (doctorName != null && doctorName.isNotEmpty ? doctorName : 'Assigned Doctor')
-        : 'Doctors';
-
-    // Doctor notification (targeted to specific doctor or both via all_staff)
-    await dispatch(
-      id: 'notif_report_${isSpecificDoc ? doctorId : 'allstaff'}_$ts',
-      type: 'report_uploaded',
-      recipientRole: isSpecificDoc ? 'doctor' : 'all_staff',
-      recipientId: isSpecificDoc ? doctorId : 'all_staff',
-      title: 'Report Uploaded 📄',
-      message: '$patientName uploaded "$reportName" for $targetDoctorTitle. Tap to review in patient records.',
-      priority: NotificationPriority.normal,
-      actionRoute: '/doctor/patients',
-      data: {
-        'patientPhone': patientPhone,
-        'reportName': reportName,
-        'doctorId': doctorId ?? 'both',
-        'doctorName': doctorName ?? 'Both Doctors',
-      },
-      showLocalBanner: false,
-    );
-
-    // Patient local confirmation
-    NotificationService().showLocalNotification(
-      title: 'Report Shared Successfully',
-      body: '"$reportName" has been shared with $targetDoctorTitle.',
-      priority: NotificationPriority.normal,
     );
   }
 
@@ -543,6 +543,30 @@ class ClinicNotificationService {
     );
   }
 
+  /// Doctor sends a bill to the patient app → notify Patient.
+  static Future<void> onBillSentToPatient({
+    required String billId,
+    required String patientId,
+    required String patientPhone,
+    required String doctorName,
+    required double totalAmount,
+  }) async {
+    final amt = totalAmount.toStringAsFixed(0);
+    await dispatch(
+      id: 'notif_bill_sent_${billId}_${_ts()}',
+      type: 'bill_sent_to_patient',
+      recipientRole: 'patient',
+      recipientId: patientPhone,
+      title: 'New Bill Available 🧾',
+      message:
+          'Dr. $doctorName shared bill $billId (₹$amt). Tap to view or download PDF.',
+      priority: NotificationPriority.normal,
+      actionRoute: '/records?tab=1',
+      data: {'billId': billId, 'patientId': patientId},
+      showLocalBanner: false,
+    );
+  }
+
   /// Bill marked as paid → notify Patient + both Doctors.
   static Future<void> onBillPaid({
     required String billId,
@@ -594,6 +618,153 @@ class ClinicNotificationService {
       priority: NotificationPriority.normal,
       actionRoute: '/doctor/patients',
       data: {'billId': billId, 'patientId': patientId},
+      showLocalBanner: false,
+    );
+  }
+
+  // ─── DOCTOR UNAVAILABILITY & PHARMACY events ────────────────────────────
+
+  /// Doctor marks date(s) unavailable → broadcast to Patients + notify affected booked Patients + notify Receptionists.
+  static Future<void> onDoctorMarkedUnavailable({
+    required String doctorId,
+    required String doctorName,
+    required List<String> dates,
+    required String reason,
+    List<({String appointmentId, String bookingRef, String patientPhone, String patientName, String dateStr})>
+        affectedBookings = const [],
+  }) async {
+    final ts = _ts();
+    final datesLabel = dates.join(', ');
+    final cleanReason = reason.trim().isNotEmpty ? reason.trim() : 'OPD closed';
+
+    // 1. Broadcast to all Patients
+    await dispatch(
+      id: 'notif_unavail_${doctorId}_pt_all_$ts',
+      type: 'doctor_unavailable',
+      recipientRole: 'patient',
+      recipientId: 'all',
+      title: '$doctorName Unavailable ($datesLabel)',
+      message:
+          '$doctorName will not be available for consultation on $datesLabel ($cleanReason). Please choose another date.',
+      priority: NotificationPriority.high,
+      actionRoute: '/book',
+      data: {
+        'doctorId': doctorId,
+        'dates': dates,
+        'reason': cleanReason,
+      },
+      showLocalBanner: false,
+    );
+
+    // 2. Targeted high-priority alert to any patient with an existing booking on those date(s)
+    for (final b in affectedBookings) {
+      if (b.patientPhone.trim().isEmpty) continue;
+      await dispatch(
+        id: 'notif_unavail_${doctorId}_pt_${b.appointmentId}_$ts',
+        type: 'doctor_unavailable_booking',
+        recipientRole: 'patient',
+        recipientId: b.patientPhone,
+        title: 'Doctor Unavailable on Your Visit Date',
+        message:
+            '$doctorName is unavailable on ${b.dateStr} ($cleanReason). Your booking (${b.bookingRef}) may need rescheduling.',
+        priority: NotificationPriority.critical,
+        actionRoute: '/appointments/${b.appointmentId}',
+        data: {
+          'appointmentId': b.appointmentId,
+          'bookingRef': b.bookingRef,
+          'doctorId': doctorId,
+        },
+        showLocalBanner: false,
+      );
+    }
+
+    // 3. Receptionist desk alert
+    final affectedNote = affectedBookings.isNotEmpty
+        ? ' ${affectedBookings.length} existing booking(s) affected.'
+        : '';
+    await dispatch(
+      id: 'notif_unavail_${doctorId}_recep_$ts',
+      type: 'doctor_unavailable',
+      recipientRole: 'receptionist',
+      recipientId: 'receptionist',
+      title: 'OPD Blocked: $doctorName ($datesLabel)',
+      message:
+          '$doctorName marked unavailable on $datesLabel ($cleanReason).$affectedNote',
+      priority: NotificationPriority.high,
+      actionRoute: '/receptionist/appointments',
+      data: {
+        'doctorId': doctorId,
+        'dates': dates,
+        'affectedCount': affectedBookings.length,
+      },
+      showLocalBanner: false,
+    );
+  }
+
+  /// Doctor reopens a previously blocked date → notify Receptionist.
+  static Future<void> onDoctorReopenedDate({
+    required String doctorId,
+    required String doctorName,
+    required String date,
+  }) async {
+    final ts = _ts();
+    await dispatch(
+      id: 'notif_reopen_${doctorId}_${date}_recep_$ts',
+      type: 'doctor_available',
+      recipientRole: 'receptionist',
+      recipientId: 'receptionist',
+      title: 'OPD Reopened: $doctorName ($date)',
+      message: '$doctorName is now available for bookings on $date.',
+      priority: NotificationPriority.normal,
+      actionRoute: '/receptionist/appointments',
+      data: {'doctorId': doctorId, 'date': date},
+      showLocalBanner: false,
+    );
+  }
+
+  /// Pharmacy medicine hits low stock or out of stock → notify both Doctors + Receptionists.
+  static Future<void> onPharmacyStockAlert({
+    required String medicineId,
+    required String medicineName,
+    required int currentStock,
+    required int lowStockThreshold,
+  }) async {
+    final ts = _ts();
+    final isOutOfStock = currentStock <= 0;
+    final title = isOutOfStock
+        ? 'Out of Stock: $medicineName'
+        : 'Low Stock: $medicineName';
+    final message = isOutOfStock
+        ? '$medicineName is out of stock (0 remaining). Please reorder immediately.'
+        : '$medicineName is running low ($currentStock left, threshold $lowStockThreshold).';
+    final priority =
+        isOutOfStock ? NotificationPriority.critical : NotificationPriority.high;
+
+    for (final docId in ['ramprasath', 'anuradha']) {
+      await dispatch(
+        id: 'notif_stock_${medicineId}_doc_${docId}_$ts',
+        type: isOutOfStock ? 'pharmacy_out_of_stock' : 'pharmacy_low_stock',
+        recipientRole: 'doctor',
+        recipientId: docId,
+        title: title,
+        message: message,
+        priority: priority,
+        actionRoute: '/doctor/pharmacy',
+        data: {'medicineId': medicineId, 'stock': currentStock},
+        showLocalBanner: false,
+      );
+    }
+
+    await dispatch(
+      id: 'notif_stock_${medicineId}_recep_$ts',
+      type: isOutOfStock ? 'pharmacy_out_of_stock' : 'pharmacy_low_stock',
+      recipientRole: 'receptionist',
+      recipientId: 'receptionist',
+      title: title,
+      message: message,
+      priority: priority,
+      actionRoute: '/receptionist',
+      data: {'medicineId': medicineId, 'stock': currentStock},
       showLocalBanner: false,
     );
   }

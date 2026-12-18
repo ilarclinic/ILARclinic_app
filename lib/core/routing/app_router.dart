@@ -17,14 +17,18 @@ import '../../features/profile/ui/about_clinic_screen.dart';
 import '../../features/profile/ui/delete_account_screen.dart';
 import '../../features/profile/ui/edit_profile_screen.dart';
 import '../../features/profile/ui/help_support_screen.dart';
+import '../../features/profile/ui/legal_documents_screen.dart';
 import '../../features/profile/ui/notifications_settings_screen.dart';
 import '../../features/profile/ui/profile_screen.dart';
+import '../../features/profile/ui/recover_account_screen.dart';
 import '../../features/records/ui/records_screen.dart';
+import '../../features/splash/ui/animated_splash_screen.dart';
 import '../../receptionist/ui/billing/billing_screen.dart';
 import '../../receptionist/ui/new_patient/new_patient_screen.dart';
 import '../../receptionist/ui/profile/receptionist_profile_screen.dart';
 import '../../receptionist/ui/queue/queue_screen.dart';
 import '../../receptionist/ui/receptionist_shell.dart';
+import '../../receptionist/ui/select_doctor/receptionist_doctor_select_screen.dart';
 import '../../receptionist/ui/surgeries/surgeries_screen.dart';
 import '../../receptionist/ui/notifications/receptionist_notifications_screen.dart';
 import '../../shared/widgets/app_shell.dart';
@@ -38,36 +42,68 @@ import '../../doctor/ui/patients/patients_screen.dart';
 import '../../doctor/ui/patients/patient_detail_screen.dart';
 import '../../doctor/ui/consultation/consultation_screen.dart';
 import '../../doctor/ui/insights/insights_screen.dart';
+import '../../doctor/ui/billing/doctor_billing_screen.dart';
 import '../../doctor/ui/pharmacy/pharmacy_screen.dart';
 import '../../doctor/ui/pharmacy/add_drug_screen.dart';
 import '../../doctor/ui/promotions/promotions_screen.dart';
 import '../../doctor/ui/profile/doctor_profile_screen.dart';
+import '../../pharmacy/ui/pharmacy_alerts_screen.dart';
+import '../../pharmacy/ui/pharmacy_profile_screen.dart';
+import '../../pharmacy/ui/pharmacy_shell.dart';
 
 final GlobalKey<NavigatorState> _rootNavigatorKey =
     GlobalKey<NavigatorState>(debugLabel: 'root');
 
+String homeRouteForSession(
+  SessionState session, {
+  bool hasCompletedProfile = true,
+}) {
+  if (!session.isAuthenticated) return '/';
+  if (session.isAdmin) return '/admin';
+  if (session.isDoctor) return '/doctor/appointments';
+  if (session.isReceptionist) return '/receptionist/new-patient';
+  if (session.isPharmacist) return '/pharmacy/inventory';
+  return hasCompletedProfile ? '/home' : '/create-profile';
+}
+
 final appRouter = GoRouter(
   navigatorKey: _rootNavigatorKey,
-  initialLocation: '/',
+  initialLocation: '/splash',
   redirect: (BuildContext context, GoRouterState state) {
     final path = state.uri.path;
-    // Public / Auth routes are always accessible
-    if (path == '/' ||
-        path == '/otp' ||
-        path == '/create-profile' ||
-        path == '/admin') {
-      return null;
-    }
 
     try {
       final container = ProviderScope.containerOf(context, listen: false);
       final session = container.read(sessionProvider);
+      final hasCompletedProfile = container.read(
+        initialHasCompletedProfileProvider,
+      );
+
+      // 0. Restored/authenticated user landing on Sign-In or OTP skips straight to their home
+      if (session.isAuthenticated && (path == '/' || path == '/otp')) {
+        return homeRouteForSession(
+          session,
+          hasCompletedProfile: hasCompletedProfile,
+        );
+      }
+
+      // Public / Auth routes are accessible when not authenticated
+      if (path == '/splash' ||
+          path == '/' ||
+          path == '/otp' ||
+          path == '/create-profile' ||
+          path == '/recover-account' ||
+          path == '/admin' ||
+          path.startsWith('/legal/')) {
+        return null;
+      }
 
       // 1. Guard /doctor routes against non-doctors
       // Note: allow '/doctors/...' which is the public patient doctor-bio screen
       if (path == '/doctor' || (path.startsWith('/doctor/') && !path.startsWith('/doctor/ramprasath') && !path.startsWith('/doctor/anuradha'))) {
         if (!session.isDoctor && !session.isAdmin) {
           if (session.isReceptionist) return '/receptionist/queue';
+          if (session.isPharmacist) return '/pharmacy/inventory';
           return '/home';
         }
       }
@@ -76,6 +112,16 @@ final appRouter = GoRouter(
       if (path.startsWith('/receptionist')) {
         if (!session.isReceptionist && !session.isAdmin) {
           if (session.isDoctor) return '/doctor/appointments';
+          if (session.isPharmacist) return '/pharmacy/inventory';
+          return '/home';
+        }
+      }
+
+      // 3. Guard /pharmacy routes against non-pharmacists
+      if (path == '/pharmacy' || path.startsWith('/pharmacy/')) {
+        if (!session.isPharmacist && !session.isAdmin) {
+          if (session.isDoctor) return '/doctor/appointments';
+          if (session.isReceptionist) return '/receptionist/queue';
           return '/home';
         }
       }
@@ -84,6 +130,12 @@ final appRouter = GoRouter(
     return null;
   },
   routes: [
+    // ── Animated Brand Splash ──────────────────────────────────────────────
+    GoRoute(
+      path: '/splash',
+      builder: (context, state) => const AnimatedSplashScreen(),
+    ),
+
     // ── Auth routes (outside bottom nav shell) ─────────────────────────────
     GoRoute(
       path: '/',
@@ -105,16 +157,23 @@ final appRouter = GoRouter(
       builder: (context, state) => const AdminPanelScreen(),
     ),
 
-    // ── Receptionist Root Redirect ─────────────────────────────────────────
+    // ── Receptionist Root & Doctor Selection Gate ──────────────────────────
     GoRoute(
       path: '/receptionist',
       redirect: (context, state) => '/receptionist/new-patient',
     ),
+    GoRoute(
+      path: '/receptionist/select-doctor',
+      builder: (context, state) => const ReceptionistDoctorSelectScreen(),
+    ),
 
     // ── Receptionist Module Shell Route ────────────────────────────────────
     StatefulShellRoute.indexedStack(
-      builder: (context, state, navigationShell) {
-        return ReceptionistShell(navigationShell: navigationShell);
+      pageBuilder: (context, state, navigationShell) {
+        return NoTransitionPage(
+          key: const ValueKey('receptionist_shell'),
+          child: ReceptionistShell(navigationShell: navigationShell),
+        );
       },
       branches: [
         // Tab 0: New Patient
@@ -209,10 +268,72 @@ final appRouter = GoRouter(
       redirect: (context, state) => '/receptionist/queue',
     ),
 
+    // ── Pharmacist Module Root & Shell Route ───────────────────────────────
+    GoRoute(
+      path: '/pharmacy',
+      redirect: (context, state) => '/pharmacy/inventory',
+    ),
+    GoRoute(
+      path: '/pharmacy/add',
+      builder: (context, state) => const AddDrugScreen(
+        defaultSpecialty: 'general',
+        returnRoute: '/pharmacy/inventory',
+      ),
+    ),
+    StatefulShellRoute.indexedStack(
+      pageBuilder: (context, state, navigationShell) {
+        return NoTransitionPage(
+          key: const ValueKey('pharmacy_shell'),
+          child: PharmacyShell(navigationShell: navigationShell),
+        );
+      },
+      branches: [
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/pharmacy/inventory',
+              pageBuilder: (context, state) => NoTransitionPage(
+                key: state.pageKey,
+                child: const PharmacyScreen(
+                  addDrugRoute: '/pharmacy/add',
+                  isPharmacistPortal: true,
+                ),
+              ),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/pharmacy/alerts',
+              pageBuilder: (context, state) => NoTransitionPage(
+                key: state.pageKey,
+                child: const PharmacyAlertsScreen(),
+              ),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/pharmacy/profile',
+              pageBuilder: (context, state) => NoTransitionPage(
+                key: state.pageKey,
+                child: const PharmacyProfileScreen(),
+              ),
+            ),
+          ],
+        ),
+      ],
+    ),
+
     // ── Doctor Module Shell Route ──────────────────────────────────────────
     StatefulShellRoute.indexedStack(
-      builder: (context, state, navigationShell) {
-        return DoctorShell(navigationShell: navigationShell);
+      pageBuilder: (context, state, navigationShell) {
+        return NoTransitionPage(
+          key: const ValueKey('doctor_shell'),
+          child: DoctorShell(navigationShell: navigationShell),
+        );
       },
       branches: [
         // Branch 0: Appointments
@@ -267,7 +388,20 @@ final appRouter = GoRouter(
           ],
         ),
 
-        // Branch 4: Pharmacy
+        // Branch 4: Billing & Finance
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/doctor/billing',
+              pageBuilder: (context, state) => NoTransitionPage(
+                key: state.pageKey,
+                child: const DoctorBillingScreen(),
+              ),
+            ),
+          ],
+        ),
+
+        // Branch 5: Pharmacy
         StatefulShellBranch(
           routes: [
             GoRoute(
@@ -338,8 +472,11 @@ final appRouter = GoRouter(
 
     // ── 4-Tab Bottom Nav Shell (Patient Portal) ────────────────────────────
     StatefulShellRoute.indexedStack(
-      builder: (context, state, navigationShell) {
-        return AppShell(navigationShell: navigationShell);
+      pageBuilder: (context, state, navigationShell) {
+        return NoTransitionPage(
+          key: const ValueKey('patient_shell'),
+          child: AppShell(navigationShell: navigationShell),
+        );
       },
       branches: [
         // Tab 0: Home
@@ -453,6 +590,7 @@ final appRouter = GoRouter(
           'notifications',
           'patients',
           'insights',
+          'billing',
           'pharmacy',
           'promotions',
           'profile',
@@ -508,6 +646,38 @@ final appRouter = GoRouter(
       parentNavigatorKey: _rootNavigatorKey,
       path: '/profile/delete-account',
       builder: (context, state) => const DeleteAccountScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/recover-account',
+      builder: (context, state) {
+        final args = state.extra as RecoverAccountArgs?;
+        return RecoverAccountScreen(
+          args: args ??
+              RecoverAccountArgs(
+                phone: '',
+                uid: '',
+                scheduledDeletionAt:
+                    DateTime.now().add(const Duration(days: 30)),
+                daysRemaining: 30,
+              ),
+        );
+      },
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/legal/privacy',
+      builder: (context, state) => const LegalDocumentsScreen(initialTab: 0),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/legal/data-usage',
+      builder: (context, state) => const LegalDocumentsScreen(initialTab: 1),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/legal/terms',
+      builder: (context, state) => const LegalDocumentsScreen(initialTab: 2),
     ),
   ],
 );

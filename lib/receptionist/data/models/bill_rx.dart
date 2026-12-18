@@ -128,7 +128,6 @@ class BillRx {
   final PaymentStatus paymentStatus;
   final PaymentMethod? paymentMethod;
   final DateTime? paidAt;
-  final bool smsSent;
   final bool isPreConsultation;
   final bool isSeenByReceptionist;
   final DateTime createdAt;
@@ -137,6 +136,7 @@ class BillRx {
   final String reviewStatus; // 'none' | 'pending_review' | 'approved' | 'rejected'
   final String? rejectionReason;
   final bool storedInPatient;
+  final bool sentToPatient;
 
   const BillRx({
     required this.id,
@@ -153,7 +153,6 @@ class BillRx {
     this.paymentStatus = PaymentStatus.pending,
     this.paymentMethod,
     this.paidAt,
-    this.smsSent = false,
     this.isPreConsultation = false,
     this.isSeenByReceptionist = true,
     required this.createdAt,
@@ -162,6 +161,7 @@ class BillRx {
     this.reviewStatus = 'none',
     this.rejectionReason,
     this.storedInPatient = true,
+    this.sentToPatient = false,
   });
 
   bool get isPaid => paymentStatus == PaymentStatus.paid;
@@ -185,7 +185,6 @@ class BillRx {
     PaymentStatus? paymentStatus,
     PaymentMethod? paymentMethod,
     DateTime? paidAt,
-    bool? smsSent,
     bool? isPreConsultation,
     bool? isSeenByReceptionist,
     DateTime? createdAt,
@@ -194,6 +193,7 @@ class BillRx {
     String? reviewStatus,
     String? rejectionReason,
     bool? storedInPatient,
+    bool? sentToPatient,
   }) {
     return BillRx(
       id: id ?? this.id,
@@ -210,7 +210,6 @@ class BillRx {
       paymentStatus: paymentStatus ?? this.paymentStatus,
       paymentMethod: paymentMethod ?? this.paymentMethod,
       paidAt: paidAt ?? this.paidAt,
-      smsSent: smsSent ?? this.smsSent,
       isPreConsultation: isPreConsultation ?? this.isPreConsultation,
       isSeenByReceptionist: isSeenByReceptionist ?? this.isSeenByReceptionist,
       createdAt: createdAt ?? this.createdAt,
@@ -219,6 +218,7 @@ class BillRx {
       reviewStatus: reviewStatus ?? this.reviewStatus,
       rejectionReason: rejectionReason ?? this.rejectionReason,
       storedInPatient: storedInPatient ?? this.storedInPatient,
+      sentToPatient: sentToPatient ?? this.sentToPatient,
     );
   }
 
@@ -249,7 +249,6 @@ class BillRx {
         'paymentStatus': paymentStatus.name,
         'paymentMethod': paymentMethod?.name,
         'paidAt': paidAt?.toIso8601String(),
-        'smsSent': smsSent,
         'isPreConsultation': isPreConsultation,
         'isSeenByReceptionist': isSeenByReceptionist,
         'createdAt': createdAt.toIso8601String(),
@@ -258,6 +257,7 @@ class BillRx {
         'reviewStatus': reviewStatus,
         'rejectionReason': rejectionReason,
         'storedInPatient': storedInPatient,
+        'sentToPatient': sentToPatient,
       };
 
   factory BillRx.fromJson(Map<String, dynamic> json) {
@@ -296,7 +296,6 @@ class BillRx {
             )
           : null,
       paidAt: _parseDate(json['paidAt']),
-      smsSent: json['smsSent'] as bool? ?? false,
       isPreConsultation: json['isPreConsultation'] as bool? ?? false,
       isSeenByReceptionist: json['isSeenByReceptionist'] as bool? ?? true,
       createdAt: _parseDate(json['createdAt']) ?? DateTime.now(),
@@ -305,6 +304,7 @@ class BillRx {
       reviewStatus: json['reviewStatus']?.toString() ?? 'none',
       rejectionReason: json['rejectionReason']?.toString(),
       storedInPatient: json['storedInPatient'] as bool? ?? true,
+      sentToPatient: json['sentToPatient'] as bool? ?? false,
     );
   }
 }

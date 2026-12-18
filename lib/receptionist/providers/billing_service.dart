@@ -35,10 +35,6 @@ class BillingService {
     return _billsRepo.markAsPaid(billId, method);
   }
 
-  Future<void> markSmsSent(String billId) {
-    return _billsRepo.markSmsSent(billId);
-  }
-
   Future<void> markSeen(String billId) {
     return _billsRepo.markSeen(billId);
   }

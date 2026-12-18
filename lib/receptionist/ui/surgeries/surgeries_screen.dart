@@ -4,13 +4,11 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../data/models/clinic_config_rx.dart';
 import '../../data/models/patient_rx.dart';
-import '../../data/models/sms_log_rx.dart';
 import '../../data/models/surgery_rx.dart';
 import '../../providers/receptionist_providers.dart';
 import '../breakpoints.dart';
 import '../shared/rx_formatters.dart';
 import '../shared/rx_ui.dart';
-import '../shared/sms_send_dialog.dart';
 import 'surgeries_controller.dart';
 
 class SurgeriesScreen extends ConsumerStatefulWidget {
@@ -121,38 +119,6 @@ class _SurgeriesScreenState extends ConsumerState<SurgeriesScreen> {
         );
       }
     }
-  }
-
-  void _sendSurgerySms(SurgeryRx surgery) {
-    if (surgery.surgeryDate == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please schedule a date first')),
-      );
-      return;
-    }
-
-    final config = ref.read(clinicConfigStreamProvider).value ?? const ClinicConfig();
-    final clinicPhone = config.clinicInfo.phone;
-    final dateStr = RxFormatters.formatDateShort(surgery.surgeryDate!);
-
-    final template =
-        'ILAR Clinic: Your procedure with Dr. ${surgery.doctorName} is scheduled on $dateStr at ${surgery.location}. Call $clinicPhone for questions.';
-
-    SmsSendDialog.show(
-      context,
-      recipients: [
-        SmsRecipient(
-          patientId: surgery.patientId,
-          patientName: surgery.patientName,
-          phone: surgery.phone,
-          doctorName: surgery.doctorName,
-          date: dateStr,
-          location: surgery.location,
-        ),
-      ],
-      kind: SmsKind.surgery,
-      initialTemplate: template,
-    );
   }
 
   void _cancelSurgery(SurgeryRx surgery) {
@@ -292,34 +258,37 @@ class _SurgeriesScreenState extends ConsumerState<SurgeriesScreen> {
                 const SizedBox(height: 18),
 
                 // Segmented Tabs track
-                Container(
-                  padding: const EdgeInsets.all(4),
-                  decoration: BoxDecoration(
-                    color: RxTokens.inputFill,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      _buildTabItem(
-                        label: 'Needs Date ($needsDateCount)',
-                        isSelected: state.currentTab == SurgeryTab.needsDate,
-                        hasAlert: needsDateCount > 0,
-                        onTap: () => ctrl.setTab(SurgeryTab.needsDate),
-                      ),
-                      const SizedBox(width: 4),
-                      _buildTabItem(
-                        label: 'Upcoming ($upcomingCount)',
-                        isSelected: state.currentTab == SurgeryTab.upcoming,
-                        onTap: () => ctrl.setTab(SurgeryTab.upcoming),
-                      ),
-                      const SizedBox(width: 4),
-                      _buildTabItem(
-                        label: 'Past ($pastCount)',
-                        isSelected: state.currentTab == SurgeryTab.past,
-                        onTap: () => ctrl.setTab(SurgeryTab.past),
-                      ),
-                    ],
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Container(
+                    padding: const EdgeInsets.all(4),
+                    decoration: BoxDecoration(
+                      color: RxTokens.inputFill,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        _buildTabItem(
+                          label: 'Needs Date ($needsDateCount)',
+                          isSelected: state.currentTab == SurgeryTab.needsDate,
+                          hasAlert: needsDateCount > 0,
+                          onTap: () => ctrl.setTab(SurgeryTab.needsDate),
+                        ),
+                        const SizedBox(width: 4),
+                        _buildTabItem(
+                          label: 'Upcoming ($upcomingCount)',
+                          isSelected: state.currentTab == SurgeryTab.upcoming,
+                          onTap: () => ctrl.setTab(SurgeryTab.upcoming),
+                        ),
+                        const SizedBox(width: 4),
+                        _buildTabItem(
+                          label: 'Past ($pastCount)',
+                          isSelected: state.currentTab == SurgeryTab.past,
+                          onTap: () => ctrl.setTab(SurgeryTab.past),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
                 const SizedBox(height: 14),
@@ -519,7 +488,6 @@ class _SurgeriesScreenState extends ConsumerState<SurgeriesScreen> {
           onPickDate: () => _pickDateForSurgery(s),
           onMarkCompleted: () => ref.read(surgeriesControllerProvider.notifier).markCompleted(s.id),
           onCancel: () => _cancelSurgery(s),
-          onSendSms: () => _sendSurgerySms(s),
         );
       },
     );
@@ -549,7 +517,6 @@ class _SurgeriesScreenState extends ConsumerState<SurgeriesScreen> {
               onPickDate: () => _pickDateForSurgery(surgery),
               onMarkCompleted: () => ref.read(surgeriesControllerProvider.notifier).markCompleted(surgery.id),
               onCancel: () => _cancelSurgery(surgery),
-              onSendSms: () => _sendSurgerySms(surgery),
             ),
           ),
         ),
@@ -581,7 +548,6 @@ class _SurgeriesScreenState extends ConsumerState<SurgeriesScreen> {
                   onPickDate: () => _pickDateForSurgery(s),
                   onMarkCompleted: () => ref.read(surgeriesControllerProvider.notifier).markCompleted(s.id),
                   onCancel: () => _cancelSurgery(s),
-                  onSendSms: () => _sendSurgerySms(s),
                 );
               },
             ),
@@ -608,7 +574,6 @@ class _SurgeriesScreenState extends ConsumerState<SurgeriesScreen> {
                       onPickDate: () => _pickDateForSurgery(selected),
                       onMarkCompleted: () => ref.read(surgeriesControllerProvider.notifier).markCompleted(selected.id),
                       onCancel: () => _cancelSurgery(selected),
-                      onSendSms: () => _sendSurgerySms(selected),
                     ),
                   ),
           ),
@@ -625,7 +590,6 @@ class _ModernSurgeryCard extends StatelessWidget {
   final VoidCallback onPickDate;
   final VoidCallback onMarkCompleted;
   final VoidCallback onCancel;
-  final VoidCallback onSendSms;
 
   const _ModernSurgeryCard({
     required this.surgery,
@@ -634,7 +598,6 @@ class _ModernSurgeryCard extends StatelessWidget {
     required this.onPickDate,
     required this.onMarkCompleted,
     required this.onCancel,
-    required this.onSendSms,
   });
 
   @override
@@ -778,7 +741,6 @@ class _ModernSurgeryDetailPanel extends StatelessWidget {
   final VoidCallback onPickDate;
   final VoidCallback onMarkCompleted;
   final VoidCallback onCancel;
-  final VoidCallback onSendSms;
 
   const _ModernSurgeryDetailPanel({
     required this.surgery,
@@ -786,7 +748,6 @@ class _ModernSurgeryDetailPanel extends StatelessWidget {
     required this.onPickDate,
     required this.onMarkCompleted,
     required this.onCancel,
-    required this.onSendSms,
   });
 
   @override
@@ -914,20 +875,6 @@ class _ModernSurgeryDetailPanel extends StatelessWidget {
                   style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: RxTokens.textDark),
                 ),
                 onPressed: onPickDate,
-              ),
-              ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: RxTokens.inputFill,
-                  elevation: 0,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                ),
-                icon: const Icon(Icons.sms_outlined, size: 18, color: RxTokens.textDark),
-                label: Text(
-                  'Send Notice SMS',
-                  style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: RxTokens.textDark),
-                ),
-                onPressed: onSendSms,
               ),
               RxPrimaryButton(
                 label: 'Mark Done',

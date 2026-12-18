@@ -3,11 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:lottie/lottie.dart';
-import '../../../core/data/doctors_data.dart';
+
+import '../../../shared/widgets/center_loading_overlay.dart';
 import '../../../core/models/appointment_model.dart';
 import '../../../core/models/doctor_model.dart';
 import '../../../core/models/notification_model.dart';
 import '../../../core/providers/appointments_provider.dart';
+import '../../../core/providers/doctors_schedule_provider.dart';
 import '../../../core/providers/notifications_provider.dart';
 import '../../../core/providers/user_provider.dart';
 import '../../../core/providers/session_provider.dart';
@@ -23,18 +25,14 @@ import 'appointment_confirmed_screen.dart';
 class BookAppointmentScreen extends ConsumerStatefulWidget {
   final String? initialDoctorId;
 
-  const BookAppointmentScreen({
-    super.key,
-    this.initialDoctorId,
-  });
+  const BookAppointmentScreen({super.key, this.initialDoctorId});
 
   @override
   ConsumerState<BookAppointmentScreen> createState() =>
       _BookAppointmentScreenState();
 }
 
-class _BookAppointmentScreenState
-    extends ConsumerState<BookAppointmentScreen> {
+class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen> {
   Doctor? _selectedDoctor;
   DoctorSession? _selectedSession;
   DateTime? _selectedDate;
@@ -46,11 +44,14 @@ class _BookAppointmentScreenState
   void initState() {
     super.initState();
     if (widget.initialDoctorId != null) {
-      _selectedDoctor = DoctorsData.findById(widget.initialDoctorId!);
-      if (_selectedDoctor != null &&
-          _selectedDoctor!.schedule.isNotEmpty &&
-          !_selectedDoctor!.schedule.first.temporarilyUnavailable) {
-        _selectedSession = _selectedDoctor!.schedule.first;
+      final liveDoctors = ref.read(liveDoctorsProvider);
+      final matched = liveDoctors.where((d) => d.id == widget.initialDoctorId);
+      if (matched.isNotEmpty) {
+        _selectedDoctor = matched.first;
+        if (_selectedDoctor!.schedule.isNotEmpty &&
+            !_selectedDoctor!.schedule.first.temporarilyUnavailable) {
+          _selectedSession = _selectedDoctor!.schedule.first;
+        }
       }
     }
   }
@@ -88,7 +89,8 @@ class _BookAppointmentScreenState
 
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
-    final isToday = date.year == today.year &&
+    final isToday =
+        date.year == today.year &&
         date.month == today.month &&
         date.day == today.day;
 
@@ -102,7 +104,8 @@ class _BookAppointmentScreenState
   List<String> _getFilteredSlots(List<String> slots) {
     if (_selectedDate == null) return slots;
     final now = DateTime.now();
-    final isToday = _selectedDate!.year == now.year &&
+    final isToday =
+        _selectedDate!.year == now.year &&
         _selectedDate!.month == now.month &&
         _selectedDate!.day == now.day;
 
@@ -131,51 +134,61 @@ class _BookAppointmentScreenState
     if (!_canSubmit) return;
 
     setState(() => _isLoading = true);
-    await Future.delayed(const Duration(milliseconds: 600));
+    final appointment = await CenterLoadingOverlay.run<Appointment>(context, () async {
+      await Future.delayed(const Duration(milliseconds: 600));
 
-    final user = ref.read(userProvider);
-    final session = ref.read(sessionProvider);
-    final bookingRef = ref.read(appointmentsProvider.notifier).generateNextBookingRef();
+      final user = ref.read(userProvider);
+      final session = ref.read(sessionProvider);
+      final bookingRef = ref
+          .read(appointmentsProvider.notifier)
+          .generateNextBookingRef();
 
-    // Parse time string e.g. "10:30 AM"
-    final timeFormat = DateFormat('h:mm a');
-    final parsedTime = timeFormat.parse(_selectedTimeSlot!);
-    final appointmentDateTime = DateTime(
-      _selectedDate!.year,
-      _selectedDate!.month,
-      _selectedDate!.day,
-      parsedTime.hour,
-      parsedTime.minute,
-    );
+      // Parse time string e.g. "10:30 AM"
+      final timeFormat = DateFormat('h:mm a');
+      final parsedTime = timeFormat.parse(_selectedTimeSlot!);
+      final appointmentDateTime = DateTime(
+        _selectedDate!.year,
+        _selectedDate!.month,
+        _selectedDate!.day,
+        parsedTime.hour,
+        parsedTime.minute,
+      );
 
-    final appointment = Appointment(
-      id: 'apt_${DateTime.now().millisecondsSinceEpoch}',
-      bookingRef: bookingRef,
-      doctor: _selectedDoctor!,
-      dateTime: appointmentDateTime,
-      locationName: _selectedSession!.locationName,
-      locationAddress: _selectedSession!.address,
-      reasonForVisit: _reasonController.text.trim().isEmpty
-          ? null
-          : _reasonController.text.trim(),
-      status: AppointmentStatus.pending,
-      patientName: user.fullName.isNotEmpty ? user.fullName : (session.name.isNotEmpty ? session.name : 'Patient'),
-      patientPhone: session.phone,
-    );
+      final appointment = Appointment(
+        id: 'apt_${DateTime.now().millisecondsSinceEpoch}',
+        bookingRef: bookingRef,
+        doctor: _selectedDoctor!,
+        dateTime: appointmentDateTime,
+        locationName: _selectedSession!.locationName,
+        locationAddress: _selectedSession!.address,
+        mapUrl: _selectedSession!.mapUrl,
+        reasonForVisit: _reasonController.text.trim().isEmpty
+            ? null
+            : _reasonController.text.trim(),
+        status: AppointmentStatus.pending,
+        patientName: user.fullName.isNotEmpty
+            ? user.fullName
+            : (session.name.isNotEmpty ? session.name : 'Patient'),
+        patientPhone: session.phone,
+      );
 
-    ref.read(appointmentsProvider.notifier).addAppointment(appointment);
+      ref.read(appointmentsProvider.notifier).addAppointment(appointment);
 
-    // Add notification for pending approval
-    ref.read(notificationsProvider.notifier).addNotification(
-          NotificationItem(
-            id: 'notif_${DateTime.now().millisecondsSinceEpoch}',
-            title: 'Appointment Request Submitted ($bookingRef)',
-            message:
-                'Your visit request with ${_selectedDoctor!.name} for ${DateFormat('EEE, d MMM · h:mm a').format(appointmentDateTime)} is pending confirmation. ILAR Clinic will review and confirm shortly.',
-            timestamp: DateTime.now(),
-            type: NotificationType.appointment,
-          ),
-        );
+      // Add notification for pending approval
+      ref
+          .read(notificationsProvider.notifier)
+          .addNotification(
+            NotificationItem(
+              id: 'notif_${DateTime.now().millisecondsSinceEpoch}',
+              title: 'Appointment Request Submitted ($bookingRef)',
+              message:
+                  'Your visit request with ${_selectedDoctor!.name} for ${DateFormat('EEE, d MMM · h:mm a').format(appointmentDateTime)} is pending confirmation. ILAR Clinic will review and confirm shortly.',
+              timestamp: DateTime.now(),
+              type: NotificationType.appointment,
+            ),
+          );
+      return appointment;
+    }, message: 'Booking appointment...');
 
     if (!mounted) return;
     setState(() => _isLoading = false);
@@ -188,9 +201,8 @@ class _BookAppointmentScreenState
           onComplete: () {
             Navigator.of(context).pushReplacement(
               MaterialPageRoute(
-                builder: (_) => AppointmentConfirmedScreen(
-                  appointment: appointment,
-                ),
+                builder: (_) =>
+                    AppointmentConfirmedScreen(appointment: appointment),
               ),
             );
           },
@@ -201,9 +213,36 @@ class _BookAppointmentScreenState
 
   @override
   Widget build(BuildContext context) {
+    final liveDoctors = ref.watch(liveDoctorsProvider);
+    // Keep _selectedDoctor synced with live schedule updates
+    if (_selectedDoctor != null) {
+      final updated = liveDoctors.where((d) => d.id == _selectedDoctor!.id);
+      if (updated.isNotEmpty) {
+        _selectedDoctor = updated.first;
+        if (_selectedSession != null) {
+          final updatedSess = _selectedDoctor!.schedule.where(
+            (s) => s.id == _selectedSession!.id,
+          );
+          _selectedSession = updatedSess.isNotEmpty ? updatedSess.first : null;
+        } else if (_selectedDoctor!.schedule.isNotEmpty) {
+          final firstAvailable = _selectedDoctor!.schedule.where(
+            (s) => !s.temporarilyUnavailable,
+          );
+          if (firstAvailable.isNotEmpty) {
+            _selectedSession = firstAvailable.first;
+          }
+        }
+      }
+    }
+
     final upcomingDates = _generateUpcomingDates();
     final unavailableList = _selectedDoctor != null
-        ? ref.watch(doctorUnavailabilityByDocIdProvider(_selectedDoctor!.id)).value ?? []
+        ? ref
+                  .watch(
+                    doctorUnavailabilityByDocIdProvider(_selectedDoctor!.id),
+                  )
+                  .value ??
+              []
         : <DoctorUnavailabilityRx>[];
     final blockedDateStrings = unavailableList
         .where((u) => u.closeBooking)
@@ -239,7 +278,7 @@ class _BookAppointmentScreenState
                     isComplete: _selectedDoctor != null,
                   ),
                   const SizedBox(height: 10),
-                  ...DoctorsData.all.map((doc) => _buildDoctorCard(doc)),
+                  ...liveDoctors.map((doc) => _buildDoctorCard(doc)),
 
                   const SizedBox(height: 22),
 
@@ -251,9 +290,38 @@ class _BookAppointmentScreenState
                       isComplete: _selectedSession != null,
                     ),
                     const SizedBox(height: 10),
-                    ..._selectedDoctor!.schedule.map(
-                      (session) => _buildLocationCard(session),
-                    ),
+                    if (_selectedDoctor!.schedule.isEmpty)
+                      Container(
+                        padding: const EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(color: AppColors.cardBorder),
+                        ),
+                        child: Row(
+                          children: [
+                            const Icon(
+                              Icons.info_outline_rounded,
+                              size: 18,
+                              color: AppColors.textMuted,
+                            ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Text(
+                                '${_selectedDoctor!.name} has not configured any clinics yet. Please check back later.',
+                                style: AppTextStyles.caption.copyWith(
+                                  fontSize: 12.5,
+                                  color: AppColors.textMuted,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      )
+                    else
+                      ..._selectedDoctor!.schedule.map(
+                        (session) => _buildLocationCard(session),
+                      ),
                     const SizedBox(height: 22),
                   ],
 
@@ -278,12 +346,16 @@ class _BookAppointmentScreenState
                       child: ListView.separated(
                         scrollDirection: Axis.horizontal,
                         itemCount: upcomingDates.length,
-                        separatorBuilder: (context, index) => const SizedBox(width: 8),
+                        separatorBuilder: (context, index) =>
+                            const SizedBox(width: 8),
                         itemBuilder: (context, index) {
-
                           final date = upcomingDates[index];
-                          final isAvailable = _isDateAvailable(date, blockedDateStrings);
-                          final isSelected = _selectedDate != null &&
+                          final isAvailable = _isDateAvailable(
+                            date,
+                            blockedDateStrings,
+                          );
+                          final isSelected =
+                              _selectedDate != null &&
                               _selectedDate!.year == date.year &&
                               _selectedDate!.month == date.month &&
                               _selectedDate!.day == date.day;
@@ -325,7 +397,10 @@ class _BookAppointmentScreenState
                   if (_selectedTimeSlot != null) ...[
                     Row(
                       children: [
-                        Text('5. Reason for Visit', style: AppTextStyles.titleSmall),
+                        Text(
+                          '5. Reason for Visit',
+                          style: AppTextStyles.titleSmall,
+                        ),
                         const SizedBox(width: 6),
                         Text('(optional)', style: AppTextStyles.caption),
                       ],
@@ -344,7 +419,9 @@ class _BookAppointmentScreenState
                         style: AppTextStyles.body,
                         decoration: InputDecoration(
                           hintText: 'e.g. Knee pain follow-up or initial consultation',
-                          hintStyle: AppTextStyles.caption.copyWith(fontSize: 13),
+                          hintStyle: AppTextStyles.caption.copyWith(
+                            fontSize: 13,
+                          ),
                           border: InputBorder.none,
                           contentPadding: const EdgeInsets.all(14),
                           counterText: '',
@@ -426,12 +503,15 @@ class _BookAppointmentScreenState
   }) {
     return Row(
       children: [
-        Text(
-          '$stepNumber. $title',
-          style: GoogleFonts.inter(
-            fontSize: 14.5,
-            fontWeight: FontWeight.w700,
-            color: AppColors.textDark,
+        Flexible(
+          child: Text(
+            '$stepNumber. $title',
+            style: GoogleFonts.inter(
+              fontSize: 14.5,
+              fontWeight: FontWeight.w700,
+              color: AppColors.textDark,
+            ),
+            overflow: TextOverflow.ellipsis,
           ),
         ),
         if (isComplete) ...[
@@ -454,7 +534,9 @@ class _BookAppointmentScreenState
         setState(() {
           _selectedDoctor = doc;
           // Preselect first available session if current is null or invalid
-          if (_selectedSession == null ||
+          if (doc.schedule.isEmpty) {
+            _selectedSession = null;
+          } else if (_selectedSession == null ||
               !doc.schedule.any((s) => s.id == _selectedSession!.id)) {
             final firstAvailable = doc.schedule.firstWhere(
               (s) => !s.temporarilyUnavailable,
@@ -557,8 +639,8 @@ class _BookAppointmentScreenState
             color: isSelected
                 ? AppColors.primary
                 : (isUnavailable
-                    ? AppColors.cardBorder.withValues(alpha: 0.5)
-                    : AppColors.cardBorder),
+                      ? AppColors.cardBorder.withValues(alpha: 0.5)
+                      : AppColors.cardBorder),
             width: isSelected ? 2 : 1,
           ),
         ),
@@ -588,23 +670,41 @@ class _BookAppointmentScreenState
                               : AppColors.textDark,
                         ),
                       ),
-                      const SizedBox(height: 2),
-                      Text(
-                        session.address,
-                        style: AppTextStyles.caption.copyWith(
-                          fontSize: 11.5,
-                          color: AppColors.textMuted,
+                      if (session.mapUrl.isNotEmpty) ...[
+                        const SizedBox(height: 2),
+                        Text(
+                          'Google Maps directions available',
+                          style: AppTextStyles.caption.copyWith(
+                            fontSize: 11.5,
+                            color: AppColors.primary,
+                            fontWeight: FontWeight.w500,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
+                      ] else if (session.address.isNotEmpty &&
+                          session.address != session.locationName &&
+                          !session.address.startsWith('http')) ...[
+                        const SizedBox(height: 2),
+                        Text(
+                          session.address,
+                          style: AppTextStyles.caption.copyWith(
+                            fontSize: 11.5,
+                            color: AppColors.textMuted,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
                     ],
                   ),
                 ),
                 if (isUnavailable)
                   Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
+                    ),
                     decoration: BoxDecoration(
                       color: AppColors.tagUnavailableBg,
                       borderRadius: BorderRadius.circular(6),
@@ -630,8 +730,9 @@ class _BookAppointmentScreenState
                             : AppColors.textMuted,
                         width: 2,
                       ),
-                      color:
-                          isSelected ? AppColors.primary : Colors.transparent,
+                      color: isSelected
+                          ? AppColors.primary
+                          : Colors.transparent,
                     ),
                     child: isSelected
                         ? const Icon(Icons.check, size: 12, color: Colors.white)
@@ -647,31 +748,47 @@ class _BookAppointmentScreenState
               ),
               const SizedBox(height: 8),
               Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(
-                    Icons.calendar_today_rounded,
-                    size: 13,
-                    color: AppColors.primary,
-                  ),
-                  const SizedBox(width: 6),
-                  Text(
-                    session.daysLabel,
-                    style: AppTextStyles.caption.copyWith(
-                      color: AppColors.textDark,
-                      fontWeight: FontWeight.w600,
+                  const Padding(
+                    padding: EdgeInsets.only(top: 2),
+                    child: Icon(
+                      Icons.calendar_today_rounded,
+                      size: 13,
+                      color: AppColors.primary,
                     ),
                   ),
-                  const SizedBox(width: 14),
-                  const Icon(
-                    Icons.access_time_rounded,
-                    size: 13,
-                    color: AppColors.secondary,
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      session.daysLabel,
+                      style: AppTextStyles.caption.copyWith(
+                        color: AppColors.textDark,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 4),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Padding(
+                    padding: EdgeInsets.only(top: 2),
+                    child: Icon(
+                      Icons.access_time_rounded,
+                      size: 13,
+                      color: AppColors.secondary,
+                    ),
                   ),
                   const SizedBox(width: 6),
-                  Text(
-                    session.timeLabel,
-                    style: AppTextStyles.caption.copyWith(
-                      color: AppColors.textDark,
+                  Expanded(
+                    child: Text(
+                      session.timeLabel,
+                      style: AppTextStyles.caption.copyWith(
+                        color: AppColors.textDark,
+                      ),
                     ),
                   ),
                 ],
@@ -706,9 +823,7 @@ class _BookAppointmentScreenState
           border: Border.all(
             color: isSelected
                 ? AppColors.primary
-                : (isAvailable
-                    ? AppColors.cardBorder
-                    : Colors.transparent),
+                : (isAvailable ? AppColors.cardBorder : Colors.transparent),
             width: 1.5,
           ),
           boxShadow: isSelected
@@ -795,9 +910,12 @@ class _BookAppointmentScreenState
                 ),
               ),
               const SizedBox(width: 6),
-              Text(
-                '(${group.timeRange})',
-                style: AppTextStyles.caption.copyWith(fontSize: 11.5),
+              Flexible(
+                child: Text(
+                  '(${group.timeRange})',
+                  style: AppTextStyles.caption.copyWith(fontSize: 11.5),
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
             ],
           ),
@@ -828,8 +946,9 @@ class _BookAppointmentScreenState
                     slot,
                     style: GoogleFonts.inter(
                       fontSize: 12.5,
-                      fontWeight:
-                          isSelected ? FontWeight.w700 : FontWeight.w500,
+                      fontWeight: isSelected
+                          ? FontWeight.w700
+                          : FontWeight.w500,
                       color: isSelected ? Colors.white : AppColors.textDark,
                     ),
                   ),
@@ -889,7 +1008,6 @@ class _LottieTransitionOverlayState extends State<_LottieTransitionOverlay>
             child: CircularProgressIndicator(color: AppColors.primary),
           ),
         ),
-
       ),
     );
   }

@@ -3,8 +3,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../core/services/brevo_email_service.dart';
 import '../../core/services/clinic_notification_service.dart';
 import '../../core/services/firestore_collections.dart';
+import '../data/models/doctor_profile_rx.dart';
 import '../../receptionist/data/models/bill_rx.dart';
 import '../../receptionist/data/repositories/bills_repository.dart';
 import '../../receptionist/providers/billing_service.dart';
@@ -15,6 +17,27 @@ class DoctorBillingService {
   final BillingService _billingService;
 
   DoctorBillingService(this._billsRepo, this._billingService);
+
+  /// Returns true when [bill] belongs to [doctor].
+  static bool isBillOwnedByDoctor(BillRx bill, DoctorProfileRx doctor) {
+    final billDoc = bill.doctorName.toLowerCase().trim();
+    final activeDoc = doctor.name.toLowerCase().trim();
+    if (billDoc.isEmpty || activeDoc.isEmpty) return false;
+    if (billDoc == activeDoc ||
+        billDoc.contains(activeDoc) ||
+        activeDoc.contains(billDoc)) {
+      return true;
+    }
+    if (doctor.id.toLowerCase().contains('ramprasath') &&
+        billDoc.contains('ramprasath')) {
+      return true;
+    }
+    if (doctor.id.toLowerCase().contains('anuradha') &&
+        billDoc.contains('anuradha')) {
+      return true;
+    }
+    return false;
+  }
 
   /// Creates a manual doctor bill (Flow 2)
   Future<BillRx> createManualDoctorBill({
@@ -72,6 +95,15 @@ class DoctorBillingService {
       debugPrint('Failed to send receptionist notification: $e');
     }
 
+    try {
+      await BrevoEmailService.sendBillingAlert(
+        bill: bill,
+        eventTitle: 'Bill Created ($doctorName)',
+      );
+    } catch (e) {
+      debugPrint('Failed to send bill created email: $e');
+    }
+
     return bill;
   }
 
@@ -102,6 +134,15 @@ class DoctorBillingService {
     } catch (e) {
       debugPrint('Failed to notify bill approval: $e');
     }
+
+    try {
+      await BrevoEmailService.sendBillingAlert(
+        bill: bill,
+        eventTitle: 'Bill Approved by $doctorName',
+      );
+    } catch (e) {
+      debugPrint('Failed to send bill approval email: $e');
+    }
   }
 
   /// Doctor rejects a receptionist bill (Flow 3)
@@ -129,6 +170,16 @@ class DoctorBillingService {
     } catch (e) {
       debugPrint('Failed to notify bill rejection: $e');
     }
+
+    try {
+      await BrevoEmailService.sendBillingAlert(
+        bill: bill,
+        eventTitle: 'Bill Rejected by $doctorName',
+        extraNote: reason,
+      );
+    } catch (e) {
+      debugPrint('Failed to send bill rejection email: $e');
+    }
   }
 
   /// Receptionist sends bill to doctors for review (Flow 3 creation)
@@ -145,6 +196,49 @@ class DoctorBillingService {
     } catch (e) {
       debugPrint('Failed to send doctor review notification: $e');
     }
+
+    try {
+      await BrevoEmailService.sendBillingAlert(
+        bill: bill,
+        eventTitle: 'Bill Sent for Doctor Review',
+      );
+    } catch (e) {
+      debugPrint('Failed to send doctor review email: $e');
+    }
+  }
+
+  /// Edit line items of an existing unpaid bill (Flows 1, 2, 3)
+  Future<void> updateBillItems(
+    String billId,
+    List<BillLineItem> items,
+  ) async {
+    await _billsRepo.updateItems(billId, items);
+  }
+
+  /// Sends a bill to the patient app and notifies the patient.
+  Future<void> sendBillToPatient({
+    required BillRx bill,
+    required String doctorName,
+  }) async {
+    await _billsRepo.setSentToPatient(bill.id, true);
+    try {
+      if (bill.patientPhone.isNotEmpty) {
+        await ClinicNotificationService.onBillSentToPatient(
+          billId: bill.id,
+          patientId: bill.patientId,
+          patientPhone: bill.patientPhone,
+          doctorName: doctorName,
+          totalAmount: bill.totalAmount,
+        );
+      }
+    } catch (e) {
+      debugPrint('Failed to send bill notification to patient: $e');
+    }
+  }
+
+  /// Retracts a bill from the patient app.
+  Future<void> retractBillFromPatient(String billId) async {
+    await _billsRepo.setSentToPatient(billId, false);
   }
 
   /// Delete bill
@@ -184,6 +278,18 @@ class DoctorBillingService {
         }
       } catch (e) {
         debugPrint('Error sending bill paid notification: $e');
+      }
+
+      try {
+        await BrevoEmailService.sendBillingAlert(
+          bill: bill.copyWith(
+            paymentStatus: PaymentStatus.paid,
+            paymentMethod: method,
+          ),
+          eventTitle: 'Payment Received',
+        );
+      } catch (e) {
+        debugPrint('Error sending bill paid email: $e');
       }
     }
   }

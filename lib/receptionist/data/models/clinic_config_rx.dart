@@ -68,7 +68,6 @@ class ClinicConfig {
   final ClinicFees fees;
   final bool autoRegistrationBill;
   final bool requireDeskConsent;
-  final List<String> defaultSmsTemplates;
 
   const ClinicConfig({
     this.clinicInfo = const ClinicInfo(),
@@ -103,12 +102,6 @@ class ClinicConfig {
     this.fees = const ClinicFees(),
     this.autoRegistrationBill = true,
     this.requireDeskConsent = true,
-    this.defaultSmsTemplates = const [
-      'ILAR Clinic: Dr. {doctorName} is unavailable on {date}. Please reschedule your appointment. Call {clinicPhone}.',
-      'ILAR Clinic: Dr. {doctorName} is running approximately {minutes} mins late today. Thank you for your patience.',
-      'ILAR Clinic: Your appointment with Dr. {doctorName} is confirmed for {date}. Call {clinicPhone} for queries.',
-      'ILAR Clinic: Your procedure with Dr. {doctorName} is scheduled on {date} at {location}. Call {clinicPhone} for queries.',
-    ],
   });
 
   ClinicConfig copyWith({
@@ -120,7 +113,6 @@ class ClinicConfig {
     ClinicFees? fees,
     bool? autoRegistrationBill,
     bool? requireDeskConsent,
-    List<String>? defaultSmsTemplates,
   }) {
     return ClinicConfig(
       clinicInfo: clinicInfo ?? this.clinicInfo,
@@ -131,7 +123,6 @@ class ClinicConfig {
       fees: fees ?? this.fees,
       autoRegistrationBill: autoRegistrationBill ?? this.autoRegistrationBill,
       requireDeskConsent: requireDeskConsent ?? this.requireDeskConsent,
-      defaultSmsTemplates: defaultSmsTemplates ?? this.defaultSmsTemplates,
     );
   }
 }

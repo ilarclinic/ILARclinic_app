@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -7,6 +6,7 @@ import 'package:sms_autofill/sms_autofill.dart';
 import '../../../core/providers/appointments_provider.dart';
 import '../../../core/providers/session_provider.dart';
 import '../../../core/providers/user_provider.dart';
+import '../../../core/services/account_deletion_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/utils/otp_validator.dart';
@@ -16,6 +16,7 @@ import '../../../shared/widgets/app_logo.dart';
 import '../../../shared/widgets/otp_field_row.dart';
 import '../../../shared/widgets/primary_button.dart';
 import '../../backend/auth_service.dart';
+import '../../profile/ui/recover_account_screen.dart';
 import '../controllers/otp_controller.dart';
 import 'create_profile_screen.dart';
 
@@ -157,15 +158,21 @@ class _OtpScreenState extends ConsumerState<OtpScreen> with TickerProviderStateM
       _errorMessage = null;
     });
 
-    final verified = await _otpController.verifyOtp(otp: otp, phone: widget.phone);
+    final verifyRes = await _otpController.verifyOtpWithResult(
+      otp: otp,
+      phone: widget.phone,
+    );
 
     if (!mounted) return;
 
-    if (verified) {
+    if (verifyRes.success) {
       setState(() => _isLoading = false);
+      final isStaff = SessionNotifier.isStaffOrAdminPhone(widget.phone);
       ref.read(sessionProvider.notifier).signIn(
-        rawPhone: widget.phone,
-      );
+            rawPhone: widget.phone,
+            uid: verifyRes.user?.uid,
+            hasCompletedProfile: isStaff,
+          );
 
       if (SessionNotifier.isAdminPhone(widget.phone)) {
         context.go('/admin');
@@ -173,7 +180,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> with TickerProviderStateM
       }
 
       if (SessionNotifier.isReceptionistPhone(widget.phone)) {
-        context.go('/receptionist/new-patient');
+        context.go('/receptionist/select-doctor');
         return;
       }
 
@@ -187,12 +194,39 @@ class _OtpScreenState extends ConsumerState<OtpScreen> with TickerProviderStateM
         return;
       }
 
+      if (SessionNotifier.isPharmacistPhone(widget.phone)) {
+        context.go('/pharmacy/inventory');
+        return;
+      }
+
       // Check if existing patient profile is already present in Firestore (by phone or UID)
-      final uid = FirebaseAuth.instance.currentUser?.uid;
+      final uid = verifyRes.user?.uid ?? AuthService().currentUid;
       final profile = await AuthService().getUserProfileByPhone(widget.phone) ??
           (uid != null ? await AuthService().getUserProfile(uid) : null);
 
-      if (profile != null &&
+      final deletionStatus = AccountDeletionService.evaluateProfile(profile);
+      if (deletionStatus.isPendingRecovery) {
+        if (!mounted) return;
+        context.go(
+          '/recover-account',
+          extra: RecoverAccountArgs(
+            phone: widget.phone,
+            uid: uid ?? (profile?['uid'] as String? ?? ''),
+            scheduledDeletionAt: deletionStatus.scheduledDeletionAt ??
+                DateTime.now().add(const Duration(days: 30)),
+            daysRemaining: deletionStatus.daysRemaining,
+            profile: profile,
+          ),
+        );
+        return;
+      }
+
+      if (deletionStatus.isExpiredReadyToPurge) {
+        await AccountDeletionService().permanentlyPurgeExpiredAccount(
+          phone: widget.phone,
+          uid: uid ?? (profile?['uid'] as String?),
+        );
+      } else if (profile != null &&
           profile['fullName'] != null &&
           (profile['fullName'] as String).trim().isNotEmpty) {
         final dobStr = profile['dob'] as String?;
@@ -212,6 +246,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> with TickerProviderStateM
               rawPhone: widget.phone,
               uid: uid ?? (profile['uid'] as String? ?? ''),
               name: profile['fullName'] as String,
+              hasCompletedProfile: true,
             );
 
         // Preload patient appointments from Firestore
@@ -246,15 +281,15 @@ class _OtpScreenState extends ConsumerState<OtpScreen> with TickerProviderStateM
         ),
       );
     } else {
-      _triggerError();
+      _triggerError(message: verifyRes.errorMessage);
     }
   }
 
-  void _triggerError() {
+  void _triggerError({String? message}) {
     setState(() {
       _isLoading = false;
       _hasError = true;
-      _errorMessage = 'Invalid OTP. Please try again.';
+      _errorMessage = message ?? 'Invalid OTP. Please try again.';
       _otp = '';
     });
 
@@ -275,14 +310,30 @@ class _OtpScreenState extends ConsumerState<OtpScreen> with TickerProviderStateM
     });
   }
 
-  void _onResend() {
+  Future<void> _onResend() async {
+    if (_isLoading) return;
     setState(() {
-      _resendSeconds = 60;
+      _isLoading = true;
       _otp = '';
       _hasError = false;
       _errorMessage = null;
     });
     _otpRowKey.currentState?.clearAll();
+
+    final resendResult = await _otpController.resendOtp(phone: widget.phone);
+    if (!mounted) return;
+
+    if (!resendResult.success) {
+      _triggerError(
+        message: resendResult.errorMessage ?? 'Unable to resend OTP.',
+      );
+      return;
+    }
+
+    setState(() {
+      _isLoading = false;
+      _resendSeconds = resendResult.timeoutSeconds;
+    });
     _startResendTimer();
     _smsAutoFill.listenForCode();
   }
@@ -375,7 +426,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> with TickerProviderStateM
                           textAlign: TextAlign.center,
                         ),
                       )
-                    : const SizedBox(key: ValueKey('empty'), height: 16),
+                    : SizedBox(key: ValueKey('empty_${_errorMessage == null}'), height: 16),
               ),
               const SizedBox(height: 24),
 

@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../../../core/models/visit_vitals.dart';
 import '../models/visit_rx.dart';
 
 abstract class VisitsRepository {
@@ -14,16 +15,17 @@ abstract class VisitsRepository {
     required String doctorName,
     required String dateYMD,
     String? reason,
+    VisitVitals? vitals,
     required String createdBy,
   });
   Future<VisitRx> upsertVisit(VisitRx visit);
-  Future<void> checkIn(String visitId);
+  Future<void> checkIn(String visitId, {VisitVitals? vitals});
   Future<void> setUrgent(String visitId, bool isUrgent);
   Future<void> markNoShow(String visitId);
   Future<void> cancel(String visitId, String reason);
   Future<void> setStatus(String visitId, VisitStatus status);
   Future<void> startConsultation(String visitId);
-  Future<void> complete(String visitId);
+  Future<void> complete(String visitId, {bool hasPrescription = false});
   Future<void> undoComplete(String visitId);
   Future<VisitRx> createVisit(VisitRx visit);
   Future<List<VisitRx>> getTodayQueueForPatient(String patientId, String dateYMD);
@@ -69,6 +71,7 @@ class InMemoryVisitsRepository implements VisitsRepository {
     required String doctorName,
     required String dateYMD,
     String? reason,
+    VisitVitals? vitals,
     required String createdBy,
   }) async {
     // Atomic token calculation lock
@@ -102,6 +105,7 @@ class InMemoryVisitsRepository implements VisitsRepository {
         status: VisitStatus.waiting,
         isUrgent: false,
         reason: reason,
+        vitals: vitals,
         createdBy: createdBy,
         createdAt: now,
         updatedAt: now,
@@ -128,12 +132,13 @@ class InMemoryVisitsRepository implements VisitsRepository {
   }
 
   @override
-  Future<void> checkIn(String visitId) async {
+  Future<void> checkIn(String visitId, {VisitVitals? vitals}) async {
     final idx = _visits.indexWhere((v) => v.id == visitId);
     if (idx >= 0) {
       _visits[idx] = _visits[idx].copyWith(
         checkInAt: DateTime.now(),
         status: VisitStatus.waiting,
+        vitals: (vitals != null && vitals.hasAnyValue) ? vitals : null,
         updatedAt: DateTime.now(),
       );
       _emit();
@@ -195,7 +200,7 @@ class InMemoryVisitsRepository implements VisitsRepository {
   }
 
   @override
-  Future<void> complete(String visitId) async {
+  Future<void> complete(String visitId, {bool hasPrescription = false}) async {
     await setStatus(visitId, VisitStatus.completed);
   }
 

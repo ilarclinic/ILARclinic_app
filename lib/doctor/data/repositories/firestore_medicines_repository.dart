@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
+import '../../../core/services/brevo_email_service.dart';
+import '../../../core/services/clinic_notification_service.dart';
 import '../../../core/services/firestore_collections.dart';
 import '../models/medicine_rx.dart';
 import 'medicines_repository.dart';
@@ -8,6 +10,7 @@ import 'medicines_repository.dart';
 class FirestoreMedicinesRepository implements MedicinesRepository {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   static final MedicinesRepository _sharedFallback = LocalMedicinesRepository();
+  static final Set<String> _sentStockAlertsToday = {};
 
   CollectionReference<Map<String, dynamic>> get _collection =>
       _firestore.collection(FirestoreCollections.medicines);
@@ -54,6 +57,7 @@ class FirestoreMedicinesRepository implements MedicinesRepository {
     } catch (e) {
       debugPrint('Firestore addMedicine error: $e');
     }
+    await checkAndNotifyStock(medicine, medicine.quantityInStock);
   }
 
   @override
@@ -68,26 +72,99 @@ class FirestoreMedicinesRepository implements MedicinesRepository {
 
   @override
   Future<void> updateStock(String medicineId, int newQuantity) async {
-    await _sharedFallback.updateStock(medicineId, newQuantity);
+    final safeQty = newQuantity < 0 ? 0 : newQuantity;
+    await _sharedFallback.updateStock(medicineId, safeQty);
+    MedicineRx? med;
     try {
       await _collection.doc(medicineId).update({
-        'quantityInStock': newQuantity < 0 ? 0 : newQuantity,
+        'quantityInStock': safeQty,
       });
+      final doc = await _collection.doc(medicineId).get();
+      if (doc.exists && doc.data() != null) {
+        med = MedicineRx.fromJson(doc.data()!);
+      }
     } catch (e) {
       debugPrint('Firestore updateStock error: $e');
+    }
+    med ??= await _findLocalMedicine(medicineId);
+    if (med != null) {
+      await checkAndNotifyStock(med, safeQty);
     }
   }
 
   @override
   Future<void> adjustStock(String medicineId, int delta) async {
     await _sharedFallback.adjustStock(medicineId, delta);
+    MedicineRx? med;
     try {
       await _collection.doc(medicineId).update({
         'quantityInStock': FieldValue.increment(delta),
       });
+      final doc = await _collection.doc(medicineId).get();
+      if (doc.exists && doc.data() != null) {
+        med = MedicineRx.fromJson(doc.data()!);
+      }
     } catch (e) {
       debugPrint('Firestore adjustStock error: $e');
     }
+    med ??= await _findLocalMedicine(medicineId);
+    if (med != null) {
+      await checkAndNotifyStock(med, med.quantityInStock);
+    }
+  }
+
+  Future<MedicineRx?> _findLocalMedicine(String medicineId) async {
+    final all = await _sharedFallback.getMedicines();
+    for (final m in all) {
+      if (m.id == medicineId) return m;
+    }
+    return null;
+  }
+
+  /// Checks if [currentStock] has reached low-stock or out-of-stock and dispatches
+  /// deduplicated daily in-app alerts + email to `ilarclinic@gmail.com`.
+  @visibleForTesting
+  static Future<void> checkAndNotifyStock(
+    MedicineRx med,
+    int currentStock,
+  ) async {
+    if (currentStock > med.lowStockThreshold) return;
+
+    final now = DateTime.now();
+    final dayKey =
+        '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+    final level = currentStock <= 0 ? 'oos' : 'low';
+    final dedupKey = '${med.id}_${level}_$dayKey';
+    if (!_sentStockAlertsToday.add(dedupKey)) return;
+
+    try {
+      await ClinicNotificationService.onPharmacyStockAlert(
+        medicineId: med.id,
+        medicineName: med.brandName,
+        currentStock: currentStock,
+        lowStockThreshold: med.lowStockThreshold,
+      );
+    } catch (e) {
+      debugPrint('Pharmacy in-app stock alert error: $e');
+    }
+
+    try {
+      await BrevoEmailService.sendPharmacyStockAlert(
+        medicineName: med.brandName,
+        genericName: med.genericName,
+        strength: med.strength,
+        form: med.form,
+        currentStock: currentStock,
+        lowStockThreshold: med.lowStockThreshold,
+      );
+    } catch (e) {
+      debugPrint('Pharmacy email stock alert error: $e');
+    }
+  }
+
+  @visibleForTesting
+  static void resetStockAlertDedupForTest() {
+    _sentStockAlertsToday.clear();
   }
 
   @override

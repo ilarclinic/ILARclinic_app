@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../shared/widgets/center_loading_overlay.dart';
+import '../../../core/models/visit_vitals.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../data/models/clinic_config_rx.dart';
@@ -26,6 +28,13 @@ class _NewPatientScreenState extends ConsumerState<NewPatientScreen> {
   final _ageCtrl = TextEditingController();
   final _guardianNameCtrl = TextEditingController();
   final _reasonCtrl = TextEditingController();
+  final _spo2Ctrl = TextEditingController();
+  final _pulseCtrl = TextEditingController();
+  final _bpCtrl = TextEditingController();
+  final _tempCtrl = TextEditingController();
+  final _rrCtrl = TextEditingController();
+  final _heightCtrl = TextEditingController();
+  final _weightCtrl = TextEditingController();
   final _phoneFocus = FocusNode();
 
   final List<String> _guardianRelations = [
@@ -59,6 +68,13 @@ class _NewPatientScreenState extends ConsumerState<NewPatientScreen> {
     _ageCtrl.dispose();
     _guardianNameCtrl.dispose();
     _reasonCtrl.dispose();
+    _spo2Ctrl.dispose();
+    _pulseCtrl.dispose();
+    _bpCtrl.dispose();
+    _tempCtrl.dispose();
+    _rrCtrl.dispose();
+    _heightCtrl.dispose();
+    _weightCtrl.dispose();
     _phoneFocus.dispose();
     super.dispose();
   }
@@ -80,11 +96,22 @@ class _NewPatientScreenState extends ConsumerState<NewPatientScreen> {
     if (_reasonCtrl.text != (state.reason ?? '')) {
       _reasonCtrl.text = state.reason ?? '';
     }
+    if (_spo2Ctrl.text != state.spo2) _spo2Ctrl.text = state.spo2;
+    if (_pulseCtrl.text != state.pulse) _pulseCtrl.text = state.pulse;
+    if (_bpCtrl.text != state.bp) _bpCtrl.text = state.bp;
+    if (_tempCtrl.text != state.temperature) _tempCtrl.text = state.temperature;
+    if (_rrCtrl.text != state.rr) _rrCtrl.text = state.rr;
+    if (_heightCtrl.text != state.height) _heightCtrl.text = state.height;
+    if (_weightCtrl.text != state.weight) _weightCtrl.text = state.weight;
   }
 
   Future<void> _handleFormSubmit(ClinicConfig config) async {
     final ctrl = ref.read(newPatientControllerProvider.notifier);
-    final token = await ctrl.submitAddPatient(config);
+    final token = await CenterLoadingOverlay.run(
+      context,
+      () => ctrl.submitAddPatient(config),
+      message: 'Registering patient...',
+    );
 
     if (!mounted || token == null) return;
 
@@ -261,7 +288,14 @@ class _NewPatientScreenState extends ConsumerState<NewPatientScreen> {
                     builder: (context, constraints) {
                       final isWide = constraints.maxWidth >= 860;
 
-                      final leftPatientCard = _buildPatientCard(state);
+                      final leftColumn = Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _buildPatientCard(state),
+                          const SizedBox(height: 20),
+                          _buildVitalsCard(state),
+                        ],
+                      );
                       final rightDoctorCard = _buildDoctorAndReasonCard(
                         state,
                         config,
@@ -273,7 +307,7 @@ class _NewPatientScreenState extends ConsumerState<NewPatientScreen> {
                         return Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Expanded(flex: 5, child: leftPatientCard),
+                            Expanded(flex: 5, child: leftColumn),
                             const SizedBox(width: 24),
                             Expanded(flex: 4, child: rightDoctorCard),
                           ],
@@ -283,7 +317,7 @@ class _NewPatientScreenState extends ConsumerState<NewPatientScreen> {
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          leftPatientCard,
+                          leftColumn,
                           const SizedBox(height: 20),
                           rightDoctorCard,
                         ],
@@ -546,71 +580,80 @@ class _NewPatientScreenState extends ConsumerState<NewPatientScreen> {
           const SizedBox(height: 6),
           Row(
             children: [
-              Container(
-                width: 120,
-                decoration: BoxDecoration(
-                  color: const Color(0xFFF1F5F9),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: TextField(
-                  controller: _ageCtrl,
-                  enabled: !state.isFieldsLocked,
-                  keyboardType: TextInputType.number,
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                  style: GoogleFonts.inter(
-                    fontSize: 14,
-                    color: const Color(0xFF0F172A),
+              Expanded(
+                flex: 2,
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF1F5F9),
+                    borderRadius: BorderRadius.circular(10),
                   ),
-                  decoration: InputDecoration(
-                    hintText: 'e.g. 32',
-                    hintStyle: GoogleFonts.inter(
-                      color: const Color(0xFF94A3B8),
+                  child: TextField(
+                    controller: _ageCtrl,
+                    enabled: !state.isFieldsLocked,
+                    keyboardType: TextInputType.number,
+                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                    style: GoogleFonts.inter(
                       fontSize: 14,
+                      color: const Color(0xFF0F172A),
                     ),
-                    border: InputBorder.none,
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 12,
+                    decoration: InputDecoration(
+                      hintText: 'e.g. 32',
+                      hintStyle: GoogleFonts.inter(
+                        color: const Color(0xFF94A3B8),
+                        fontSize: 14,
+                      ),
+                      border: InputBorder.none,
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 12,
+                      ),
                     ),
+                    onChanged: (val) {
+                      final parsed = int.tryParse(val);
+                      ref
+                          .read(newPatientControllerProvider.notifier)
+                          .setAge(parsed);
+                    },
                   ),
-                  onChanged: (val) {
-                    final parsed = int.tryParse(val);
-                    ref
-                        .read(newPatientControllerProvider.notifier)
-                        .setAge(parsed);
-                  },
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 10),
 
               // Years / Months Toggle
-              Container(
-                padding: const EdgeInsets.all(3),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFF1F5F9),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Row(
-                  children: [
-                    _UnitToggleItem(
-                      label: 'Years',
-                      isSelected: state.ageUnit == AgeUnit.years,
-                      onTap: state.isFieldsLocked
-                          ? null
-                          : () => ref
-                                .read(newPatientControllerProvider.notifier)
-                                .setAgeUnit(AgeUnit.years),
-                    ),
-                    _UnitToggleItem(
-                      label: 'Months',
-                      isSelected: state.ageUnit == AgeUnit.months,
-                      onTap: state.isFieldsLocked
-                          ? null
-                          : () => ref
-                                .read(newPatientControllerProvider.notifier)
-                                .setAgeUnit(AgeUnit.months),
-                    ),
-                  ],
+              Expanded(
+                flex: 3,
+                child: Container(
+                  padding: const EdgeInsets.all(3),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF1F5F9),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: _UnitToggleItem(
+                          label: 'Years',
+                          isSelected: state.ageUnit == AgeUnit.years,
+                          onTap: state.isFieldsLocked
+                              ? null
+                              : () => ref
+                                    .read(newPatientControllerProvider.notifier)
+                                    .setAgeUnit(AgeUnit.years),
+                        ),
+                      ),
+                      Expanded(
+                        child: _UnitToggleItem(
+                          label: 'Months',
+                          isSelected: state.ageUnit == AgeUnit.months,
+                          onTap: state.isFieldsLocked
+                              ? null
+                              : () => ref
+                                    .read(newPatientControllerProvider.notifier)
+                                    .setAgeUnit(AgeUnit.months),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],
@@ -736,40 +779,285 @@ class _NewPatientScreenState extends ConsumerState<NewPatientScreen> {
               borderRadius: BorderRadius.circular(10),
             ),
             child: Row(
-              mainAxisSize: MainAxisSize.min,
               children: [
-                _GenderSegmentItem(
-                  label: 'Male',
-                  isSelected: state.gender == Gender.male,
-                  onTap: state.isFieldsLocked
-                      ? null
-                      : () => ref
-                            .read(newPatientControllerProvider.notifier)
-                            .setGender(Gender.male),
+                Expanded(
+                  child: _GenderSegmentItem(
+                    label: 'Male',
+                    isSelected: state.gender == Gender.male,
+                    onTap: state.isFieldsLocked
+                        ? null
+                        : () => ref
+                              .read(newPatientControllerProvider.notifier)
+                              .setGender(Gender.male),
+                  ),
                 ),
-                _GenderSegmentItem(
-                  label: 'Female',
-                  isSelected: state.gender == Gender.female,
-                  onTap: state.isFieldsLocked
-                      ? null
-                      : () => ref
-                            .read(newPatientControllerProvider.notifier)
-                            .setGender(Gender.female),
+                Expanded(
+                  child: _GenderSegmentItem(
+                    label: 'Female',
+                    isSelected: state.gender == Gender.female,
+                    onTap: state.isFieldsLocked
+                        ? null
+                        : () => ref
+                              .read(newPatientControllerProvider.notifier)
+                              .setGender(Gender.female),
+                  ),
                 ),
-                _GenderSegmentItem(
-                  label: 'Other',
-                  isSelected: state.gender == Gender.other,
-                  onTap: state.isFieldsLocked
-                      ? null
-                      : () => ref
-                            .read(newPatientControllerProvider.notifier)
-                            .setGender(Gender.other),
+                Expanded(
+                  child: _GenderSegmentItem(
+                    label: 'Other',
+                    isSelected: state.gender == Gender.other,
+                    onTap: state.isFieldsLocked
+                        ? null
+                        : () => ref
+                              .read(newPatientControllerProvider.notifier)
+                              .setGender(Gender.other),
+                  ),
                 ),
               ],
             ),
           ),
         ],
       ),
+    );
+  }
+
+  // ── Left Card (Bottom): Vitals (Optional, Shared with Doctor Rx) ──────────
+  Widget _buildVitalsCard(NewPatientState state) {
+    final ctrl = ref.read(newPatientControllerProvider.notifier);
+
+    final fields = <Widget>[
+      _buildVitalInput(
+        fieldKey: const Key('rec_vital_spo2'),
+        label: 'SpO2 (%)',
+        hint: '98',
+        controller: _spo2Ctrl,
+        onChanged: ctrl.setSpo2,
+      ),
+      _buildVitalInput(
+        fieldKey: const Key('rec_vital_pulse'),
+        label: 'Pulse (bpm)',
+        hint: '76',
+        controller: _pulseCtrl,
+        onChanged: ctrl.setPulse,
+      ),
+      _buildVitalInput(
+        fieldKey: const Key('rec_vital_bp'),
+        label: 'BP (mmHg)',
+        hint: '120/80',
+        controller: _bpCtrl,
+        onChanged: ctrl.setBp,
+      ),
+      _buildVitalInput(
+        fieldKey: const Key('rec_vital_temp'),
+        label: 'Temp (°F)',
+        hint: '98.6',
+        controller: _tempCtrl,
+        onChanged: ctrl.setTemperature,
+      ),
+      _buildVitalInput(
+        fieldKey: const Key('rec_vital_rr'),
+        label: 'RR (/min)',
+        hint: '16',
+        controller: _rrCtrl,
+        onChanged: ctrl.setRr,
+      ),
+      _buildVitalInput(
+        fieldKey: const Key('rec_vital_height'),
+        label: 'Height (cm)',
+        hint: '—',
+        controller: _heightCtrl,
+        onChanged: ctrl.setHeight,
+      ),
+      _buildVitalInput(
+        fieldKey: const Key('rec_vital_weight'),
+        label: 'Weight (kg)',
+        hint: '—',
+        controller: _weightCtrl,
+        onChanged: ctrl.setWeight,
+      ),
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Pedal edema',
+            style: GoogleFonts.inter(
+              fontSize: 12,
+              color: const Color(0xFF475569),
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Container(
+            height: 40,
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF1F5F9),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: DropdownButtonHideUnderline(
+              child: DropdownButton<String>(
+                key: const Key('rec_vital_pedal_edema'),
+                value: kPedalEdemaPresets.contains(state.pedalEdema)
+                    ? state.pedalEdema
+                    : kPedalEdemaPresets.first,
+                isExpanded: true,
+                items: kPedalEdemaPresets.map((e) {
+                  return DropdownMenuItem(
+                    value: e,
+                    child: Text(
+                      e,
+                      overflow: TextOverflow.ellipsis,
+                      style: GoogleFonts.inter(
+                        fontSize: 13,
+                        color: const Color(0xFF0F172A),
+                      ),
+                    ),
+                  );
+                }).toList(),
+                onChanged: (val) {
+                  if (val != null) ctrl.setPedalEdema(val);
+                },
+              ),
+            ),
+          ),
+        ],
+      ),
+    ];
+
+    return Container(
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 10,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Vitals',
+                style: GoogleFonts.inter(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  color: const Color(0xFF0F172A),
+                ),
+              ),
+              Flexible(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF1F5F9),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Text(
+                    'Optional · Syncs to Doctor Rx',
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.inter(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w500,
+                      color: const Color(0xFF64748B),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final cols = constraints.maxWidth >= 420 ? 4 : 2;
+              final rows = <Widget>[];
+              for (int i = 0; i < fields.length; i += cols) {
+                final slice = fields.skip(i).take(cols).toList();
+                rows.add(
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      for (int j = 0; j < cols; j++) ...[
+                        if (j > 0) const SizedBox(width: 10),
+                        Expanded(
+                          child: j < slice.length
+                              ? slice[j]
+                              : const SizedBox.shrink(),
+                        ),
+                      ],
+                    ],
+                  ),
+                );
+                if (i + cols < fields.length) {
+                  rows.add(const SizedBox(height: 12));
+                }
+              }
+              return Column(children: rows);
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildVitalInput({
+    required Key fieldKey,
+    required String label,
+    required String hint,
+    required TextEditingController controller,
+    required ValueChanged<String> onChanged,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: GoogleFonts.inter(
+            fontSize: 12,
+            color: const Color(0xFF475569),
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        const SizedBox(height: 6),
+        Container(
+          height: 40,
+          padding: const EdgeInsets.symmetric(horizontal: 10),
+          decoration: BoxDecoration(
+            color: const Color(0xFFF1F5F9),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          alignment: Alignment.centerLeft,
+          child: TextField(
+            key: fieldKey,
+            controller: controller,
+            onChanged: onChanged,
+            style: GoogleFonts.inter(
+              fontSize: 13.5,
+              color: const Color(0xFF0F172A),
+            ),
+            decoration: InputDecoration(
+              hintText: hint,
+              hintStyle: GoogleFonts.inter(
+                color: const Color(0xFF94A3B8),
+                fontSize: 13,
+              ),
+              border: InputBorder.none,
+              isDense: true,
+              contentPadding: EdgeInsets.zero,
+            ),
+          ),
+        ),
+      ],
     );
   }
 
@@ -1192,8 +1480,8 @@ class _NewPatientScreenState extends ConsumerState<NewPatientScreen> {
                 ),
               ),
               const SizedBox(width: 24),
-              consentWidget,
-              const Spacer(),
+              Expanded(child: consentWidget),
+              const SizedBox(width: 16),
               actionButtons,
             ],
           ),

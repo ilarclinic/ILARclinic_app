@@ -1,10 +1,14 @@
+import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../services/notification_service.dart';
+import '../services/session_persistence_service.dart';
 
 enum UserRole {
   unauthenticated,
   patient,
   receptionist,
   doctor,
+  pharmacist,
   admin,
 }
 
@@ -24,6 +28,7 @@ class SessionState {
   bool get isAuthenticated => role != UserRole.unauthenticated;
   bool get isReceptionist => role == UserRole.receptionist;
   bool get isDoctor => role == UserRole.doctor;
+  bool get isPharmacist => role == UserRole.pharmacist;
   bool get isPatient => role == UserRole.patient;
   bool get isAdmin => role == UserRole.admin;
 
@@ -43,7 +48,7 @@ class SessionState {
 }
 
 class SessionNotifier extends StateNotifier<SessionState> {
-  SessionNotifier() : super(const SessionState());
+  SessionNotifier([super.initialState = const SessionState()]);
 
   static const String adminPhone = '9360769576';
   static const String adminPhoneE164 = '+919360769576';
@@ -62,6 +67,9 @@ class SessionNotifier extends StateNotifier<SessionState> {
 
   static const String drAnuradhaPhone = '8888888888';
   static const String drAnuradhaPhoneE164 = '+918888888888';
+
+  static const String pharmacistPhone = '7777777777';
+  static const String pharmacistPhoneE164 = '+917777777777';
 
   static bool isAdminPhone(String rawPhone) {
     final clean = rawPhone.replaceAll(RegExp(r'[^0-9]'), '');
@@ -98,11 +106,24 @@ class SessionNotifier extends StateNotifier<SessionState> {
     return isRamprasathPhone(rawPhone) || isAnuradhaPhone(rawPhone);
   }
 
-  static bool isStaffOrAdminPhone(String rawPhone) {
-    return isAdminPhone(rawPhone) || isReceptionistPhone(rawPhone) || isDoctorPhone(rawPhone);
+  static bool isPharmacistPhone(String rawPhone) {
+    final clean = rawPhone.replaceAll(RegExp(r'[^0-9]'), '');
+    return clean == pharmacistPhone || clean.endsWith(pharmacistPhone);
   }
 
-  void signIn({required String rawPhone, String? uid, String? name}) {
+  static bool isStaffOrAdminPhone(String rawPhone) {
+    return isAdminPhone(rawPhone) ||
+        isReceptionistPhone(rawPhone) ||
+        isDoctorPhone(rawPhone) ||
+        isPharmacistPhone(rawPhone);
+  }
+
+  void signIn({
+    required String rawPhone,
+    String? uid,
+    String? name,
+    bool hasCompletedProfile = true,
+  }) {
     final clean = rawPhone.replaceAll(RegExp(r'[^0-9]'), '');
     if (isAdminPhone(clean)) {
       state = SessionState(
@@ -146,6 +167,13 @@ class SessionNotifier extends StateNotifier<SessionState> {
         name: 'Dr. L. V. Anuradha',
         uid: (uid != null && uid.isNotEmpty) ? uid : 'anuradha',
       );
+    } else if (isPharmacistPhone(clean)) {
+      state = SessionState(
+        phone: pharmacistPhoneE164,
+        role: UserRole.pharmacist,
+        name: 'Pharmacist',
+        uid: (uid != null && uid.isNotEmpty) ? uid : 'pharmacist_main',
+      );
     } else {
       state = SessionState(
         phone: '+91$clean',
@@ -154,14 +182,29 @@ class SessionNotifier extends StateNotifier<SessionState> {
         uid: uid ?? '',
       );
     }
+    unawaited(
+      SessionPersistenceService.saveSession(
+        session: state,
+        hasCompletedProfile: hasCompletedProfile,
+      ),
+    );
   }
 
-  void signOut() {
+  Future<void> signOut() async {
     state = const SessionState();
+    await NotificationService().clearOnSignOut();
+    await SessionPersistenceService.clearSession();
   }
 }
 
+final initialSessionProvider = Provider<SessionState>((ref) {
+  return const SessionState();
+});
+
+final initialHasCompletedProfileProvider = Provider<bool>((ref) => true);
+
 final sessionProvider = StateNotifierProvider<SessionNotifier, SessionState>((ref) {
-  return SessionNotifier();
+  final initial = ref.watch(initialSessionProvider);
+  return SessionNotifier(initial);
 });
 

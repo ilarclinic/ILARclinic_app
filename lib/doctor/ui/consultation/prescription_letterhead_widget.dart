@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../core/services/rx_localization_service.dart';
+import '../../../receptionist/ui/shared/rx_formatters.dart';
 import '../../data/models/prescription_rx.dart';
 
 /// Reusable Authentic ILAR Clinic Letterhead Widget for any PrescriptionRx.
@@ -19,9 +20,19 @@ class PrescriptionLetterheadWidget extends StatelessWidget {
     this.languageCode = 'en',
   });
 
+  static bool isRamprasathRx(PrescriptionRx rx) {
+    final id = rx.doctorId.toLowerCase();
+    final name = rx.doctorName.toLowerCase();
+    final spec = rx.doctorSpecialty.toLowerCase();
+    return id.contains('ramprasath') ||
+        name.contains('ramprasath') ||
+        spec.contains('ortho');
+  }
+
   @override
   Widget build(BuildContext context) {
     final isOrtho = rx.doctorSpecialty.toLowerCase().contains('ortho');
+    final isRamprasath = isRamprasathRx(rx);
     final lang = languageCode;
 
     return Container(
@@ -51,157 +62,161 @@ class PrescriptionLetterheadWidget extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // ── 1. Top Timing Banner (Physical clinic card replica) ───────────
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 12),
-                color: const Color(0xFF034DA2),
-                child: Text(
-                  RxLocalizationService.translateTimingBanner(lang),
-                  textAlign: TextAlign.center,
-                  style: GoogleFonts.inter(
-                    fontSize: 8.5,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.white,
-                    letterSpacing: 0.2,
+              if (isRamprasath)
+                _buildRamprasathHeader()
+              else ...[
+                // ── 1. Top Timing Banner (Physical clinic card replica) ───────────
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 12),
+                  color: const Color(0xFF034DA2),
+                  child: Text(
+                    RxLocalizationService.translateTimingBanner(lang),
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.inter(
+                      fontSize: 8.5,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white,
+                      letterSpacing: 0.2,
+                    ),
                   ),
                 ),
-              ),
 
-              // ── Header (Logo + ILAR Clinic + Doctor Info) ─────────────────────
-              Padding(
-                padding: const EdgeInsets.all(20),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Logo
-                    Image.asset(
-                      'assets/logo/ilar_clinic_logo_png_192x192.png',
-                      width: 58,
-                      height: 58,
-                      fit: BoxFit.contain,
-                      errorBuilder: (_, _, _) => Container(
-                        width: 54,
-                        height: 54,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFEFF6FF),
-                          borderRadius: BorderRadius.circular(27),
-                        ),
-                        child: const Icon(
-                          Icons.local_hospital,
-                          color: Color(0xFF034DA2),
+                // ── Header (Logo + ILAR Clinic + Doctor Info) ─────────────────────
+                Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Logo
+                      Image.asset(
+                        'assets/logo/ilar_clinic_logo_png_192x192.png',
+                        width: 58,
+                        height: 58,
+                        fit: BoxFit.contain,
+                        errorBuilder: (_, _, _) => Container(
+                          width: 54,
+                          height: 54,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFEFF6FF),
+                            borderRadius: BorderRadius.circular(27),
+                          ),
+                          child: const Icon(
+                            Icons.local_hospital,
+                            color: Color(0xFF034DA2),
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(width: 10),
-                    // Clinic Brand Title
-                    Expanded(
-                      flex: 12,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'ILAR CLINIC',
-                            style: GoogleFonts.inter(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w900,
-                              color: const Color(0xFF034DA2),
-                              letterSpacing: 0.5,
-                            ),
-                          ),
-                          const SizedBox(height: 1),
-                          Text(
-                            'Reg. No. CHEN ALL 2020018492',
-                            style: GoogleFonts.inter(
-                              fontSize: 9.5,
-                              color: const Color(0xFF64748B),
-                            ),
-                          ),
-                          Text(
-                            RxLocalizationService.translateClinicTagline(lang),
-                            style: GoogleFonts.inter(
-                              fontSize: 9,
-                              fontWeight: FontWeight.w600,
-                              color: const Color(0xFFB45309),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    // Doctor Credentials (Right side)
-                    Expanded(
-                      flex: 11,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Text(
-                            rx.doctorName.toUpperCase(),
-                            textAlign: TextAlign.right,
-                            style: GoogleFonts.inter(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w800,
-                              color: const Color(0xFF034DA2),
-                            ),
-                          ),
-                          if (rx.doctorQualifications.isNotEmpty)
+                      const SizedBox(width: 10),
+                      // Clinic Brand Title
+                      Expanded(
+                        flex: 12,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
                             Text(
-                              rx.doctorQualifications,
-                              textAlign: TextAlign.right,
+                              'ILAR CLINIC',
                               style: GoogleFonts.inter(
-                                fontSize: 9.5,
-                                color: const Color(0xFF475569),
-                                fontWeight: FontWeight.w600,
+                                fontSize: 20,
+                                fontWeight: FontWeight.w900,
+                                color: const Color(0xFF034DA2),
+                                letterSpacing: 0.5,
                               ),
                             ),
-                          Text(
-                            rx.doctorSpecialty,
-                            textAlign: TextAlign.right,
-                            style: GoogleFonts.inter(
-                              fontSize: 9,
-                              color: const Color(0xFF64748B),
-                            ),
-                          ),
-                          if (rx.doctorRegNo.isNotEmpty)
+                            const SizedBox(height: 1),
                             Text(
-                              'Reg: ${rx.doctorRegNo}',
+                              'Reg. No. CHEN ALL 2020018492',
+                              style: GoogleFonts.inter(
+                                fontSize: 9.5,
+                                color: const Color(0xFF64748B),
+                              ),
+                            ),
+                            Text(
+                              RxLocalizationService.translateClinicTagline(lang),
+                              style: GoogleFonts.inter(
+                                fontSize: 9,
+                                fontWeight: FontWeight.w600,
+                                color: const Color(0xFFB45309),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      // Doctor Credentials (Right side)
+                      Expanded(
+                        flex: 11,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              rx.doctorName.toUpperCase(),
+                              textAlign: TextAlign.right,
+                              style: GoogleFonts.inter(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w800,
+                                color: const Color(0xFF034DA2),
+                              ),
+                            ),
+                            if (rx.doctorQualifications.isNotEmpty)
+                              Text(
+                                rx.doctorQualifications,
+                                textAlign: TextAlign.right,
+                                style: GoogleFonts.inter(
+                                  fontSize: 9.5,
+                                  color: const Color(0xFF475569),
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            Text(
+                              rx.doctorSpecialty,
                               textAlign: TextAlign.right,
                               style: GoogleFonts.inter(
                                 fontSize: 9,
-                                color: const Color(0xFF94A3B8),
+                                color: const Color(0xFF64748B),
                               ),
                             ),
-                          Text(
-                            '${RxLocalizationService.translateAppointmentPrefix(lang)} ${isOrtho ? '99999 99999' : '95660 24185'}',
-                            textAlign: TextAlign.right,
-                            style: GoogleFonts.inter(
-                              fontSize: 9,
-                              fontWeight: FontWeight.w700,
-                              color: const Color(0xFF0F172A),
+                            if (rx.doctorRegNo.isNotEmpty)
+                              Text(
+                                'Reg: ${rx.doctorRegNo}',
+                                textAlign: TextAlign.right,
+                                style: GoogleFonts.inter(
+                                  fontSize: 9,
+                                  color: const Color(0xFF94A3B8),
+                                ),
+                              ),
+                            Text(
+                              '${RxLocalizationService.translateAppointmentPrefix(lang)} ${isOrtho ? '99999 99999' : '95660 24185'}',
+                              textAlign: TextAlign.right,
+                              style: GoogleFonts.inter(
+                                fontSize: 9,
+                                fontWeight: FontWeight.w700,
+                                color: const Color(0xFF0F172A),
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-              ),
-
-              // ── Timing Strip ──────────────────────────────────────────────────
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 16),
-                color: const Color(0xFF034DA2),
-                child: Text(
-                  RxLocalizationService.translateTimingBanner(lang),
-                  textAlign: TextAlign.center,
-                  style: GoogleFonts.inter(
-                    fontSize: 9.5,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.white,
+                    ],
                   ),
                 ),
-              ),
+
+                // ── Timing Strip ──────────────────────────────────────────────────
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 16),
+                  color: const Color(0xFF034DA2),
+                  child: Text(
+                    RxLocalizationService.translateTimingBanner(lang),
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.inter(
+                      fontSize: 9.5,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ],
 
               // ── Patient Banner & Vitals ───────────────────────────────────────
               Padding(
@@ -335,12 +350,23 @@ class PrescriptionLetterheadWidget extends StatelessWidget {
                           const SizedBox(height: 2),
                         ],
                         if (rx.obstetricDetails != null &&
-                            (rx.obstetricDetails!.gestationalAge != null ||
+                            (rx.obstetricDetails!.lmp != null ||
+                                rx.obstetricDetails!.edd != null ||
+                                rx.obstetricDetails!.gestationalAge != null ||
                                 rx.obstetricDetails!.gravida != null)) ...[
                           Text(
-                            '${RxLocalizationService.translateClinicalLabel("Obstetrics:", lang)} ${rx.obstetricDetails!.gestationalAge ?? ""}'
-                            ' · G${rx.obstetricDetails!.gravida ?? 0} P${rx.obstetricDetails!.para ?? 0} '
-                            'L${rx.obstetricDetails!.living ?? 0} A${rx.obstetricDetails!.abortions ?? 0}',
+                            [
+                              RxLocalizationService.translateClinicalLabel("Obstetrics:", lang),
+                              if (rx.obstetricDetails!.lmp != null)
+                                'LMP ${RxFormatters.formatDateFull(rx.obstetricDetails!.lmp!)}',
+                              if (rx.obstetricDetails!.edd != null)
+                                'EDD ${RxFormatters.formatDateFull(rx.obstetricDetails!.edd!)}',
+                              if (rx.obstetricDetails!.gestationalAge != null &&
+                                  rx.obstetricDetails!.gestationalAge!.isNotEmpty)
+                                'GA ${rx.obstetricDetails!.gestationalAge}',
+                              'G${rx.obstetricDetails!.gravida ?? 0} P${rx.obstetricDetails!.para ?? 0} '
+                                  'L${rx.obstetricDetails!.living ?? 0} A${rx.obstetricDetails!.abortions ?? 0}',
+                            ].join(' · '),
                             style: GoogleFonts.inter(
                               fontSize: 11,
                               color: const Color(0xFF1E293B),
@@ -673,62 +699,203 @@ class PrescriptionLetterheadWidget extends StatelessWidget {
               const Spacer(),
               const SizedBox(height: 24),
 
-              // ── Doctor Signature Line ──────────────────────────────────────────
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Align(
-                  alignment: Alignment.centerRight,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Text(
-                        rx.doctorName,
-                        style: GoogleFonts.inter(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
-                          color: const Color(0xFF0F172A),
-                        ),
-                      ),
-                      if (rx.doctorQualifications.isNotEmpty)
-                        Text(
-                          rx.doctorQualifications,
-                          style: GoogleFonts.inter(
-                            fontSize: 9.5,
-                            color: const Color(0xFF64748B),
-                          ),
-                        ),
-                      Text(
-                        RxLocalizationService.translateDigitallySigned(lang),
-                        style: GoogleFonts.inter(
-                          fontSize: 9,
-                          fontStyle: FontStyle.italic,
-                          color: const Color(0xFF94A3B8),
-                        ),
-                      ),
-                    ],
+              if (isRamprasath)
+                _buildRamprasathFooter()
+              else ...[
+                // ── Bottom Address Bar (Always pinned to bottom of A4) ────────────
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 16),
+                  color: const Color(0xFF034DA2),
+                  child: Text(
+                    '106, 105/1, BB Rd, opp. Aavin Parlour, Chinnaiyan Colony, Perambur, Chennai 600011 • Appointment: 95660 24185',
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.inter(
+                      fontSize: 8.5,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildRamprasathHeader() {
+    const purple = Color(0xFF6B3FA0);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 18, 20, 8),
+      child: Column(
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Image.asset(
+                'assets/logo/ilar_clinic_logo_png_192x192.png',
+                width: 60,
+                height: 60,
+                fit: BoxFit.contain,
+                errorBuilder: (_, _, _) => Container(
+                  width: 56,
+                  height: 56,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFEFF6FF),
+                    borderRadius: BorderRadius.circular(28),
+                  ),
+                  child: const Icon(
+                    Icons.local_hospital,
+                    color: Color(0xFF034DA2),
                   ),
                 ),
               ),
-              const SizedBox(height: 16),
-
-              // ── Bottom Address Bar (Always pinned to bottom of A4) ────────────
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 16),
-                color: const Color(0xFF034DA2),
+              const SizedBox(width: 10),
+              Expanded(
+                flex: 11,
                 child: Text(
-                  '106, 105/1, BB Rd, opp. Aavin Parlour, Chinnaiyan Colony, Perambur, Chennai 600011 • Appointment: 95660 24185',
-                  textAlign: TextAlign.center,
+                  'ILAR CLINIC',
                   style: GoogleFonts.inter(
-                    fontSize: 8.5,
-                    fontWeight: FontWeight.w500,
-                    color: Colors.white,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w900,
+                    color: const Color(0xFF034DA2),
+                    letterSpacing: 0.4,
                   ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                flex: 12,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Prof. Dr. D.R.RAMPRASATH',
+                      style: GoogleFonts.inter(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w800,
+                        color: purple,
+                      ),
+                    ),
+                    Text(
+                      'MS Ortho., D.Ortho',
+                      style: GoogleFonts.inter(
+                        fontSize: 9.5,
+                        fontWeight: FontWeight.w700,
+                        color: purple,
+                      ),
+                    ),
+                    Text(
+                      'Specialised in\nComplex trauma, Arthroplasty,\nDeformity Correction, Spine & Paediatrics',
+                      style: GoogleFonts.inter(
+                        fontSize: 8.8,
+                        fontWeight: FontWeight.w700,
+                        fontStyle: FontStyle.italic,
+                        color: purple,
+                        height: 1.25,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
           ),
-        ),
+          const SizedBox(height: 8),
+          Container(height: 2, color: purple),
+          const SizedBox(height: 2),
+          Container(height: 1, color: purple),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildRamprasathFooter() {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+      child: Column(
+        children: [
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 10),
+            color: const Color(0xFF52B74A),
+            child: Text(
+              'CHIEF ORTHOPAEDIC SURGEON - GOVT. STANLEY HOSPITAL, CHENNAI',
+              textAlign: TextAlign.center,
+              style: GoogleFonts.inter(
+                fontSize: 8.5,
+                fontWeight: FontWeight.w700,
+                color: Colors.white,
+              ),
+            ),
+          ),
+          const SizedBox(height: 2),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 10),
+            color: const Color(0xFF8561A8),
+            child: Text(
+              'CONSULTANT : GKM HOSPITAL, NOBLE HOSPITAL, VS HOSPITAL',
+              textAlign: TextAlign.center,
+              style: GoogleFonts.inter(
+                fontSize: 8.5,
+                fontWeight: FontWeight.w700,
+                color: Colors.white,
+              ),
+            ),
+          ),
+          const SizedBox(height: 2),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 12),
+            color: const Color(0xFF034DA2),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'X-RAY FACILITY AVAILABLE',
+                    style: GoogleFonts.inter(
+                      fontSize: 8,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white,
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+                  Text(
+                    'TIMING : 6.00 pm to 9.00 pm',
+                    style: GoogleFonts.inter(
+                      fontSize: 8,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white,
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+                  Text(
+                    'Appointment : +91 95660 24185',
+                    style: GoogleFonts.inter(
+                      fontSize: 8,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 5),
+          Text(
+            'Old No. 105/1, New No.106, B.B. Main Road, Perambur, Chennai - 600011',
+            textAlign: TextAlign.center,
+            style: GoogleFonts.inter(
+              fontSize: 8.8,
+              fontWeight: FontWeight.w700,
+              color: const Color(0xFF034DA2),
+            ),
+          ),
+        ],
       ),
     );
   }

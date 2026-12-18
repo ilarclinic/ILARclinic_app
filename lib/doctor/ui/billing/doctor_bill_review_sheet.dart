@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../core/utils/bill_category_detector.dart';
 import '../../../receptionist/data/models/bill_rx.dart';
 import '../../../receptionist/ui/breakpoints.dart';
 import '../../../receptionist/ui/shared/rx_formatters.dart';
 import '../../../receptionist/ui/shared/rx_ui.dart';
 import '../../providers/doctor_session_provider.dart';
 import '../../services/doctor_billing_service.dart';
+import 'minimal_bill_item_row.dart';
 
 class DoctorBillReviewSheet extends ConsumerStatefulWidget {
   final BillRx bill;
@@ -23,12 +25,16 @@ class DoctorBillReviewSheet extends ConsumerStatefulWidget {
       await showModalBottomSheet(
         context: context,
         isScrollControlled: true,
+        enableDrag: false,
         useSafeArea: true,
         backgroundColor: Colors.white,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
         ),
-        builder: (_) => DoctorBillReviewSheet(bill: bill),
+        builder: (ctx) => SizedBox(
+          height: MediaQuery.sizeOf(ctx).height * 0.92,
+          child: DoctorBillReviewSheet(bill: bill),
+        ),
       );
     } else {
       await showDialog(
@@ -124,10 +130,11 @@ class _DoctorBillReviewSheetState extends ConsumerState<DoctorBillReviewSheet> {
     final doctor = ref.read(doctorSessionProvider);
 
     final editedItems = _items.map((it) {
+      final itemName = it.nameCtrl.text.trim();
       return BillLineItem(
         id: it.id,
-        category: it.category,
-        name: it.nameCtrl.text.trim(),
+        category: BillCategoryDetector.detect(itemName),
+        name: itemName,
         amount: double.tryParse(it.amountCtrl.text.trim()) ?? 0.0,
       );
     }).toList();
@@ -340,72 +347,12 @@ class _DoctorBillReviewSheetState extends ConsumerState<DoctorBillReviewSheet> {
 
             ...List.generate(_items.length, (idx) {
               final draft = _items[idx];
-              return Container(
-                margin: const EdgeInsets.only(bottom: 12),
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
-                ),
-                child: Column(
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          flex: 4,
-                          child: DropdownButtonFormField<BillCategory>(
-                            initialValue: draft.category,
-                            decoration: InputDecoration(
-                              labelText: 'Category',
-                              contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-                            ),
-                            items: BillCategory.values.map((cat) {
-                              return DropdownMenuItem(
-                                value: cat,
-                                child: Text(cat.name[0].toUpperCase() + cat.name.substring(1)),
-                              );
-                            }).toList(),
-                            onChanged: (val) {
-                              if (val != null) setState(() => draft.category = val);
-                            },
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          flex: 3,
-                          child: TextFormField(
-                            controller: draft.amountCtrl,
-                            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                            decoration: InputDecoration(
-                              labelText: 'Amount (₹)',
-                              contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-                            ),
-                            onChanged: (_) => setState(() {}),
-                          ),
-                        ),
-                        if (_items.length > 1) ...[
-                          const SizedBox(width: 4),
-                          IconButton(
-                            icon: const Icon(Icons.delete_outline_rounded, color: Colors.redAccent, size: 20),
-                            onPressed: () => _removeItem(idx),
-                          ),
-                        ],
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                    TextFormField(
-                      controller: draft.nameCtrl,
-                      decoration: InputDecoration(
-                        labelText: 'Description',
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                        border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-                      ),
-                    ),
-                  ],
-                ),
+              return MinimalBillItemRow(
+                nameCtrl: draft.nameCtrl,
+                amountCtrl: draft.amountCtrl,
+                canDelete: _items.length > 1,
+                onDelete: () => _removeItem(idx),
+                onChanged: () => setState(() {}),
               );
             }),
             const SizedBox(height: 16),

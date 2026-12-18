@@ -3,8 +3,12 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../doctor/data/models/prescription_rx.dart';
+import '../../receptionist/data/models/bill_rx.dart';
+import '../../receptionist/providers/receptionist_providers.dart';
 import '../models/record_model.dart';
 import '../services/firestore_collections.dart';
+import 'session_provider.dart';
+import 'user_provider.dart';
 
 /// Provider for digital prescriptions.
 class PrescriptionsNotifier extends StateNotifier<List<Prescription>> {
@@ -125,119 +129,38 @@ final prescriptionsProvider =
   return PrescriptionsNotifier();
 });
 
-/// Provider for uploaded medical reports and lab results.
-class ReportsNotifier extends StateNotifier<List<MedicalReport>> {
-  ReportsNotifier() : super([]);
+/// Bills explicitly sent by the doctor to the currently logged-in patient.
+final patientBillsProvider = Provider<List<BillRx>>((ref) {
+  final allBills = ref.watch(billsStreamProvider).valueOrNull ?? const [];
+  final session = ref.watch(sessionProvider);
+  final user = ref.watch(userProvider);
 
-  /// Loads reports from Firestore medical_reports collection.
-  /// If any locally displayed report is not yet saved in Firestore, it is automatically
-  /// uploaded/saved to Firestore so no user uploads are lost.
-  Future<void> loadForPatient(String rawPhone, {String patientId = ''}) async {
-    final cleanDigits = rawPhone.replaceAll(RegExp(r'[^0-9]'), '');
-    final last10 = cleanDigits.length >= 10
-        ? cleanDigits.substring(cleanDigits.length - 10)
-        : cleanDigits;
-    final normalizedPhone = '+91$last10';
+  final userDigits = session.phone.replaceAll(RegExp(r'[^0-9]'), '');
+  final userLast10 = userDigits.length >= 10
+      ? userDigits.substring(userDigits.length - 10)
+      : userDigits;
+  final userName = user.fullName.trim().toLowerCase();
 
-    try {
-      final snap = await FirebaseFirestore.instance
-          .collection(FirestoreCollections.medicalReports)
-          .get();
+  final matched = allBills.where((bill) {
+    if (!bill.sentToPatient || bill.isRejected) return false;
 
-      final firestoreList = <MedicalReport>[];
-      final firestoreIds = <String>{};
+    final billDigits = bill.patientPhone.replaceAll(RegExp(r'[^0-9]'), '');
+    final billLast10 = billDigits.length >= 10
+        ? billDigits.substring(billDigits.length - 10)
+        : billDigits;
 
-      for (final doc in snap.docs) {
-        final data = doc.data();
-        final rep = MedicalReport.fromJson(data);
-        final pId = (rep.patientId ?? '').replaceAll(RegExp(r'[^0-9]'), '');
-
-        final matches = (last10.isNotEmpty && pId.contains(last10)) ||
-            (patientId.isNotEmpty && rep.patientId == patientId) ||
-            (rep.patientId == null || rep.patientId!.isEmpty);
-
-        if (matches) {
-          firestoreList.add(rep);
-          firestoreIds.add(rep.id);
-        }
-      }
-
-      // Check whether currently displayed reports are missing from Firestore
-      // If NOT stored, automatically back up to Firestore
-      final localUnstored = state.where((local) => !firestoreIds.contains(local.id)).toList();
-      if (localUnstored.isNotEmpty) {
-        debugPrint('Found ${localUnstored.length} local reports not in Firestore. Syncing to Firestore...');
-        for (final unsaved in localUnstored) {
-          final toSave = (unsaved.patientId == null || unsaved.patientId!.isEmpty)
-              ? unsaved.copyWith(patientId: normalizedPhone)
-              : unsaved;
-          await FirebaseFirestore.instance
-              .collection(FirestoreCollections.medicalReports)
-              .doc(toSave.id)
-              .set(toSave.toJson(), SetOptions(merge: true));
-          firestoreList.add(toSave);
-          firestoreIds.add(toSave.id);
-        }
-      }
-
-      firestoreList.sort((a, b) => b.uploadedAt.compareTo(a.uploadedAt));
-      state = firestoreList;
-      debugPrint('Synchronized ${firestoreList.length} medical reports for patient');
-    } catch (e) {
-      debugPrint('ReportsNotifier loadForPatient error: $e');
+    if (userLast10.isNotEmpty && billLast10.isNotEmpty) {
+      if (userLast10 == billLast10) return true;
     }
-  }
 
-  void addReport(MedicalReport report) {
-    state = [report, ...state];
-  }
-
-  void updateReportProgress(String id, double progress) {
-    state = [
-      for (final r in state)
-        if (r.id == id) r.copyWith(uploadProgress: progress) else r,
-    ];
-  }
-
-  void completeUpload(String id) {
-    state = [
-      for (final r in state)
-        if (r.id == id)
-          r.copyWith(status: UploadStatus.success, uploadProgress: 1.0)
-        else
-          r,
-    ];
-  }
-
-  void failUpload(String id) {
-    state = [
-      for (final r in state)
-        if (r.id == id) r.copyWith(status: UploadStatus.failed) else r,
-    ];
-  }
-
-  void renameReport(String id, String newName) {
-    state = [
-      for (final r in state)
-        if (r.id == id) r.copyWith(name: newName) else r,
-    ];
-  }
-
-  Future<void> deleteReport(String id) async {
-    state = state.where((r) => r.id != id).toList();
-    try {
-      await FirebaseFirestore.instance
-          .collection(FirestoreCollections.medicalReports)
-          .doc(id)
-          .delete();
-      debugPrint('Deleted medical report $id from Firestore');
-    } catch (e) {
-      debugPrint('ReportsNotifier deleteReport Firestore error: $e');
+    if (userName.isNotEmpty &&
+        bill.patientName.trim().toLowerCase() == userName) {
+      return true;
     }
-  }
-}
 
-final reportsProvider =
-    StateNotifierProvider<ReportsNotifier, List<MedicalReport>>((ref) {
-  return ReportsNotifier();
+    return false;
+  }).toList()
+    ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+
+  return matched;
 });

@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../../core/models/clinic_info_config.dart';
+import '../../../core/providers/clinic_live_config_provider.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../shared/widgets/app_logo.dart';
 import '../../../shared/widgets/info_row.dart';
 
 /// About ILAR Clinic screen with high-importance website redirection,
-/// senior consultant credentials, clinical specializations, and maps directions.
-class AboutClinicScreen extends StatelessWidget {
+/// senior consultant credentials, clinical specializations, and live clinic info.
+class AboutClinicScreen extends ConsumerWidget {
   const AboutClinicScreen({super.key});
 
   Future<void> _callPhone(String number) async {
@@ -19,25 +22,26 @@ class AboutClinicScreen extends StatelessWidget {
     }
   }
 
-  Future<void> _openDirections() async {
-    const address =
-        '106, 105/1, BB Rd, opp. Aavin Parlour, Chinnaiyan Colony, Perambur, Chennai 600011';
-    final query = Uri.encodeComponent(address);
-    final uri = Uri.parse('https://www.google.com/maps/search/?api=1&query=$query');
+  static const String _bbRoadMapUrl = 'https://maps.app.goo.gl/rGD4Yh23aTX3q3eF7';
+
+  Future<void> _openDirections(String address) async {
+    final uri = Uri.parse(_bbRoadMapUrl);
     if (await canLaunchUrl(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
   }
 
-  Future<void> _openWebsite() async {
-    final uri = Uri.parse('https://ilarclinic.com');
+  Future<void> _openWebsite(String websiteUrl) async {
+    final uri = Uri.parse(websiteUrl);
     if (await canLaunchUrl(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final info = ref.watch(clinicInfoStreamProvider).valueOrNull ??
+        const ClinicInfoConfig();
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
       appBar: AppBar(
@@ -97,7 +101,7 @@ class AboutClinicScreen extends StatelessWidget {
 
             // ── PROMINENT OFFICIAL WEBSITE HERO CARD ────────────────────────
             InkWell(
-              onTap: _openWebsite,
+              onTap: () => _openWebsite(info.websiteUrl),
               borderRadius: BorderRadius.circular(18),
               child: Container(
                 width: double.infinity,
@@ -168,7 +172,7 @@ class AboutClinicScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: 3),
                           Text(
-                            'https://ilarclinic.com',
+                            info.websiteUrl,
                             style: GoogleFonts.inter(
                               fontSize: 12.5,
                               color: Colors.white.withValues(alpha: 0.85),
@@ -277,20 +281,19 @@ class AboutClinicScreen extends StatelessWidget {
                   const SizedBox(height: 12),
                   InfoRow(
                     icon: Icons.location_on_rounded,
-                    text:
-                        '106, 105/1, BB Rd, opp. Aavin Parlour, Chinnaiyan Colony, Perambur, Chennai 600011',
+                    text: info.address,
                     iconColor: AppColors.primary,
                   ),
                   const SizedBox(height: 8),
                   InfoRow(
                     icon: Icons.access_time_rounded,
-                    text: 'Mon – Sat: 9:00 AM – 9:00 PM\n(Consultations by token & appointment)',
+                    text: info.timings,
                     iconColor: const Color(0xFF0284C7),
                   ),
                   const SizedBox(height: 8),
                   InfoRow(
                     icon: Icons.mail_outline_rounded,
-                    text: 'info@ilarclinic.com',
+                    text: info.clinicEmail,
                     iconColor: AppColors.textMuted,
                   ),
                 ],
@@ -344,7 +347,7 @@ class AboutClinicScreen extends StatelessWidget {
                         fontWeight: FontWeight.w700,
                       ),
                     ),
-                    onPressed: () => _callPhone('+919566024185'),
+                    onPressed: () => _callPhone(info.receptionPhone),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -367,7 +370,7 @@ class AboutClinicScreen extends StatelessWidget {
                         fontWeight: FontWeight.w700,
                       ),
                     ),
-                    onPressed: _openDirections,
+                    onPressed: () => _openDirections(info.address),
                   ),
                 ),
               ],

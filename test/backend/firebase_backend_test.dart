@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ilarclinic/core/models/record_model.dart';
 import 'package:ilarclinic/core/providers/session_provider.dart';
 import 'package:ilarclinic/core/services/firestore_collections.dart';
 import 'package:ilarclinic/core/utils/otp_validator.dart';
@@ -205,31 +204,6 @@ void main() {
       final restored = SurgeryRx.fromJson(json);
       expect(restored.procedureName, 'Total Knee Replacement');
       expect(restored.isAwaitingDate, isTrue);
-    });
-
-    test('MedicalReport converts to and from Json with patientId and storageUrl', () {
-      final now = DateTime.now();
-      final report = MedicalReport(
-        id: 'REP-001',
-        name: 'Knee_Xray.pdf',
-        extension: 'pdf',
-        uploadedAt: now,
-        fileSizeBytes: 2048500,
-        localPath: '/storage/Knee_Xray.pdf',
-        patientId: 'PAT-001',
-        storageUrl: 'https://storage.googleapis.com/reports/REP-001.pdf',
-      );
-
-      final json = report.toJson();
-      expect(json['id'], 'REP-001');
-      expect(json['patientId'], 'PAT-001');
-      expect(json['storageUrl'], 'https://storage.googleapis.com/reports/REP-001.pdf');
-
-      final restored = MedicalReport.fromJson(json);
-      expect(restored.id, 'REP-001');
-      expect(restored.name, 'Knee_Xray.pdf');
-      expect(restored.patientId, 'PAT-001');
-      expect(restored.storageUrl, 'https://storage.googleapis.com/reports/REP-001.pdf');
     });
 
     test('Doctor patient creation and duplicate phone detection via repository', () async {

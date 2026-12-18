@@ -21,7 +21,6 @@ class RxStrings {
   static const edit = 'Edit';
   static const delete = 'Delete';
   static const print = 'Print';
-  static const sendSms = 'Send SMS';
   static const markAsPaid = 'Mark as paid';
   static const add = 'Add';
   static const discardChanges = 'Discard changes?';
@@ -145,7 +144,6 @@ class RxStrings {
   static const paperSize = 'Paper size';
   static const includeLogo = 'Include clinic logo on prints';
   static const testPrint = 'Test print';
-  static const smsTemplates = 'SMS Templates';
   static const resetToDefault = 'Reset to default';
   static const clinicDetails = 'Clinic details';
   static const endOfDayReport = 'End-of-day report';

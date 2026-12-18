@@ -7,9 +7,12 @@ import '../../../core/providers/live_notifications_provider.dart';
 import '../../../core/providers/session_provider.dart';
 import '../../../core/routing/notification_route_resolver.dart';
 import '../../../core/services/notification_service.dart';
+import '../../../receptionist/providers/receptionist_providers.dart';
+import '../../providers/doctor_session_provider.dart';
+import 'doctor_booking_requests_panel.dart';
 
 /// Ultra-minimal, scannable, high-density Notification Tab for the Doctor module.
-/// Seamlessly embeds directly inside [DoctorShell] as a first-class navigation tab.
+/// Displays Notifications on the left and Future Booking Requests on the right (on wide screens).
 class DoctorNotificationsTab extends ConsumerStatefulWidget {
   const DoctorNotificationsTab({super.key});
 
@@ -20,13 +23,23 @@ class DoctorNotificationsTab extends ConsumerStatefulWidget {
 
 class _DoctorNotificationsTabState extends ConsumerState<DoctorNotificationsTab> {
   String _selectedFilter = 'All';
+  int _mobileSectionIndex = 0; // 0: Notifications, 1: Booking Requests
 
   @override
   Widget build(BuildContext context) {
     final session = ref.watch(sessionProvider);
+    final doctor = ref.watch(doctorSessionProvider);
     final allNotifs =
         ref.watch(liveNotificationsStreamProvider).valueOrNull ?? [];
+    final allVisits = ref.watch(visitsStreamProvider).valueOrNull ?? [];
     final isMuted = NotificationService().isMuted;
+
+    // Pending future booking requests count for mobile badge
+    final pendingRequestsCount = filterDoctorBookingRequests(
+      visits: allVisits,
+      doctorId: doctor.id,
+      filter: BookingDateFilter.all,
+    ).length;
 
     // Filter notifications relevant to Doctor
     final doctorNotifs = allNotifs.where((n) {
@@ -46,145 +59,240 @@ class _DoctorNotificationsTabState extends ConsumerState<DoctorNotificationsTab>
             n.type.contains('appointment') ||
             n.type.contains('follow_up');
       }
-      if (_selectedFilter == 'Reports') return n.type == 'report_uploaded';
       if (_selectedFilter == 'Billing') return n.type.startsWith('bill');
       return true;
     }).toList();
 
+    final notificationsPane = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // ── Minimal Top Header ──────────────────────────────────────────
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
+          child: Row(
+            children: [
+              Flexible(
+                child: Text(
+                  'Notifications',
+                  style: GoogleFonts.inter(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
+                    color: const Color(0xFF0F172A),
+                  ),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              if (unreadNotifs.isNotEmpty) ...[
+                const SizedBox(width: 8),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFEFF6FF),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: const Color(0xFFBFDBFE)),
+                  ),
+                  child: Text(
+                    '${unreadNotifs.length} new',
+                    style: GoogleFonts.inter(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      color: const Color(0xFF034DA2),
+                    ),
+                  ),
+                ),
+              ],
+              const Spacer(),
+              // Mute / Unmute
+              IconButton(
+                icon: Icon(
+                  isMuted
+                      ? Icons.notifications_off_rounded
+                      : Icons.notifications_outlined,
+                  color: isMuted
+                      ? const Color(0xFFDC2626)
+                      : const Color(0xFF64748B),
+                  size: 20,
+                ),
+                tooltip: isMuted ? 'Unmute Alerts' : 'Mute Alerts',
+                onPressed: () {
+                  setState(() {
+                    NotificationService().toggleMute(!isMuted);
+                  });
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        !isMuted
+                            ? 'Alert sounds muted.'
+                            : 'Alert sounds unmuted.',
+                      ),
+                      duration: const Duration(seconds: 1),
+                    ),
+                  );
+                },
+              ),
+              if (unreadNotifs.isNotEmpty)
+                TextButton.icon(
+                  icon: const Icon(Icons.done_all_rounded, size: 16),
+                  label: Text(
+                    'Mark all read',
+                    style: GoogleFonts.inter(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  style: TextButton.styleFrom(
+                    foregroundColor: const Color(0xFF034DA2),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  ),
+                  onPressed: () {
+                    ref.read(notificationsRepositoryProvider).markAllAsRead(
+                          role: 'doctor',
+                          recipientId: session.uid,
+                        );
+                  },
+                ),
+            ],
+          ),
+        ),
+
+        // ── Compact Filter Pills ─────────────────────────────────────────
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+          child: Row(
+            children: [
+              _filterPill('All', doctorNotifs.length),
+              const SizedBox(width: 8),
+              _filterPill('Unread', unreadNotifs.length),
+              const SizedBox(width: 8),
+              _filterPill('Appointments'),
+              const SizedBox(width: 8),
+              _filterPill('Billing'),
+            ],
+          ),
+        ),
+
+        const SizedBox(height: 8),
+        const Divider(height: 1, color: Color(0xFFE2E8F0)),
+
+        // ── Minimalist Notification Feed ─────────────────────────────────
+        Expanded(
+          child: filteredNotifs.isEmpty
+              ? _buildEmptyState()
+              : ListView.separated(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                  itemCount: filteredNotifs.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 8),
+                  itemBuilder: (context, index) {
+                    final notif = filteredNotifs[index];
+                    return _buildMinimalCard(notif);
+                  },
+                ),
+        ),
+      ],
+    );
+
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
       body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // ── Minimal Top Header ──────────────────────────────────────────
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
-              child: Row(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final isWide = constraints.maxWidth >= 840;
+
+            if (isWide) {
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Notifications',
-                    style: GoogleFonts.inter(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w700,
-                      color: const Color(0xFF0F172A),
-                    ),
+                  Expanded(flex: 5, child: notificationsPane),
+                  const VerticalDivider(
+                    width: 1,
+                    thickness: 1,
+                    color: Color(0xFFE2E8F0),
                   ),
-                  if (unreadNotifs.isNotEmpty) ...[
-                    const SizedBox(width: 8),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 2),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFEFF6FF),
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFBFDBFE)),
-                      ),
-                      child: Text(
-                        '${unreadNotifs.length} new',
-                        style: GoogleFonts.inter(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          color: const Color(0xFF034DA2),
-                        ),
-                      ),
+                  const Expanded(
+                    flex: 4,
+                    child: DoctorBookingRequestsPanel(),
+                  ),
+                ],
+              );
+            }
+
+            // Compact Mobile / Narrow Layout: clean 2-pill switcher
+            return Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                  child: Container(
+                    padding: const EdgeInsets.all(4),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFE2E8F0),
+                      borderRadius: BorderRadius.circular(10),
                     ),
-                  ],
-                  const Spacer(),
-                  // Mute / Unmute
-                  IconButton(
-                    icon: Icon(
-                      isMuted
-                          ? Icons.notifications_off_rounded
-                          : Icons.notifications_outlined,
-                      color: isMuted
-                          ? const Color(0xFFDC2626)
-                          : const Color(0xFF64748B),
-                      size: 20,
-                    ),
-                    tooltip: isMuted ? 'Unmute Alerts' : 'Mute Alerts',
-                    onPressed: () {
-                      setState(() {
-                        NotificationService().toggleMute(!isMuted);
-                      });
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(
-                            !isMuted
-                                ? 'Alert sounds muted.'
-                                : 'Alert sounds unmuted.',
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: _mobileTabPill(
+                            label: 'Notifications',
+                            isSelected: _mobileSectionIndex == 0,
+                            onTap: () =>
+                                setState(() => _mobileSectionIndex = 0),
                           ),
-                          duration: const Duration(seconds: 1),
                         ),
-                      );
-                    },
+                        Expanded(
+                          child: _mobileTabPill(
+                            label: pendingRequestsCount > 0
+                                ? 'Booking Requests ($pendingRequestsCount)'
+                                : 'Booking Requests',
+                            isSelected: _mobileSectionIndex == 1,
+                            onTap: () =>
+                                setState(() => _mobileSectionIndex = 1),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                  if (unreadNotifs.isNotEmpty)
-                    TextButton.icon(
-                      icon: const Icon(Icons.done_all_rounded, size: 16),
-                      label: Text(
-                        'Mark all read',
-                        style: GoogleFonts.inter(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      style: TextButton.styleFrom(
-                        foregroundColor: const Color(0xFF034DA2),
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 6),
-                      ),
-                      onPressed: () {
-                        ref
-                            .read(notificationsRepositoryProvider)
-                            .markAllAsRead(
-                              role: 'doctor',
-                              recipientId: session.uid,
-                            );
-                      },
-                    ),
-                ],
-              ),
-            ),
+                ),
+                Expanded(
+                  child: _mobileSectionIndex == 0
+                      ? notificationsPane
+                      : const DoctorBookingRequestsPanel(),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
 
-            // ── Compact Filter Pills ─────────────────────────────────────────
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
-              child: Row(
-                children: [
-                  _filterPill('All', doctorNotifs.length),
-                  const SizedBox(width: 8),
-                  _filterPill('Unread', unreadNotifs.length),
-                  const SizedBox(width: 8),
-                  _filterPill('Appointments'),
-                  const SizedBox(width: 8),
-                  _filterPill('Reports'),
-                  const SizedBox(width: 8),
-                  _filterPill('Billing'),
-                ],
-              ),
+  Widget _mobileTabPill({
+    required String label,
+    required bool isSelected,
+    required VoidCallback onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        decoration: BoxDecoration(
+          color: isSelected ? Colors.white : Colors.transparent,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Center(
+          child: Text(
+            label,
+            style: GoogleFonts.inter(
+              fontSize: 12,
+              fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+              color: isSelected
+                  ? const Color(0xFF034DA2)
+                  : const Color(0xFF475569),
             ),
-
-            const SizedBox(height: 8),
-            const Divider(height: 1, color: Color(0xFFE2E8F0)),
-
-            // ── Minimalist Notification Feed ─────────────────────────────────
-            Expanded(
-              child: filteredNotifs.isEmpty
-                  ? _buildEmptyState()
-                  : ListView.separated(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 20, vertical: 14),
-                      itemCount: filteredNotifs.length,
-                      separatorBuilder: (_, _) => const SizedBox(height: 8),
-                      itemBuilder: (context, index) {
-                        final notif = filteredNotifs[index];
-                        return _buildMinimalCard(notif);
-                      },
-                    ),
-            ),
-          ],
+            overflow: TextOverflow.ellipsis,
+          ),
         ),
       ),
     );

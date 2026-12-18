@@ -1,17 +1,13 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:file_picker/file_picker.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:image_picker/image_picker.dart';
-import 'package:intl/intl.dart';
-import 'package:url_launcher/url_launcher.dart';
 
-import '../../../core/models/record_model.dart';
-import '../../../core/providers/records_provider.dart';
+import '../../../shared/widgets/center_loading_overlay.dart';
+import '../../../core/services/clinic_notification_service.dart';
 import '../../../core/services/firestore_collections.dart';
+import '../../../core/services/prescription_pdf_service.dart';
 import '../../../receptionist/data/models/bill_rx.dart';
 import '../../../receptionist/data/models/patient_rx.dart';
 import '../../../receptionist/providers/receptionist_providers.dart';
@@ -23,8 +19,8 @@ import '../../providers/doctor_providers.dart';
 import '../../providers/doctor_session_provider.dart';
 import '../../providers/patient_bills_provider.dart';
 import '../../services/doctor_billing_service.dart';
+import '../billing/doctor_bill_card.dart';
 import '../billing/doctor_bill_creator_sheet.dart';
-import '../billing/doctor_bill_review_sheet.dart';
 import '../consultation/prescription_letterhead_widget.dart';
 
 class DoctorPatientDetailScreen extends ConsumerStatefulWidget {
@@ -45,11 +41,12 @@ class DoctorPatientDetailScreen extends ConsumerStatefulWidget {
 class _DoctorPatientDetailScreenState
     extends ConsumerState<DoctorPatientDetailScreen> {
   late int _selectedTab;
+  bool _onlyMyBills = true;
 
   @override
   void initState() {
     super.initState();
-    _selectedTab = widget.initialTabIndex;
+    _selectedTab = widget.initialTabIndex > 1 ? 1 : widget.initialTabIndex;
   }
 
   Future<void> _showEditClinicalInfoDialog(PatientRx patient) async {
@@ -65,7 +62,7 @@ class _DoctorPatientDetailScreenState
       'O-',
       'AB+',
       'AB-',
-      'Not Known'
+      'Not Known',
     ];
     if (!bloodGroups.contains(selectedBloodGroup)) {
       selectedBloodGroup = 'O+';
@@ -76,8 +73,9 @@ class _DoctorPatientDetailScreenState
       builder: (ctx) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
           backgroundColor: Colors.white,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
           title: Text(
             'Edit Clinical Info',
             style: GoogleFonts.inter(
@@ -111,8 +109,10 @@ class _DoctorPatientDetailScreenState
                       isExpanded: true,
                       value: selectedBloodGroup,
                       items: bloodGroups
-                          .map((bg) =>
-                              DropdownMenuItem(value: bg, child: Text(bg)))
+                          .map(
+                            (bg) =>
+                                DropdownMenuItem(value: bg, child: Text(bg)),
+                          )
                           .toList(),
                       onChanged: (val) {
                         if (val != null) {
@@ -138,11 +138,12 @@ class _DoctorPatientDetailScreenState
                   decoration: InputDecoration(
                     hintText: 'e.g. Penicillin, NSAIDs, Sulfa, Dust, or NKDA',
                     hintStyle: GoogleFonts.inter(
-                        fontSize: 13, color: RxTokens.textMuted),
+                      fontSize: 13,
+                      color: RxTokens.textMuted,
+                    ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
-                      borderSide:
-                          const BorderSide(color: Color(0xFFCBD5E1)),
+                      borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
                     ),
                     contentPadding: const EdgeInsets.all(12),
                   ),
@@ -153,8 +154,10 @@ class _DoctorPatientDetailScreenState
           actions: [
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(),
-              child: Text('Cancel',
-                  style: GoogleFonts.inter(color: RxTokens.textMuted)),
+              child: Text(
+                'Cancel',
+                style: GoogleFonts.inter(color: RxTokens.textMuted),
+              ),
             ),
             RxPrimaryButton(
               label: 'Save',
@@ -177,19 +180,21 @@ class _DoctorPatientDetailScreenState
                       .collection(FirestoreCollections.patients)
                       .doc(patient.id)
                       .set({
-                    'bloodGroup': selectedBloodGroup,
-                    'allergies': allergiesCtrl.text.trim().isEmpty
-                        ? 'None'
-                        : allergiesCtrl.text.trim(),
-                    'updatedAt': FieldValue.serverTimestamp(),
-                  }, SetOptions(merge: true));
+                        'bloodGroup': selectedBloodGroup,
+                        'allergies': allergiesCtrl.text.trim().isEmpty
+                            ? 'None'
+                            : allergiesCtrl.text.trim(),
+                        'updatedAt': FieldValue.serverTimestamp(),
+                      }, SetOptions(merge: true));
                 } catch (_) {}
 
                 if (mounted) {
                   scaffold.showSnackBar(
                     SnackBar(
-                        content: Text(
-                            'Clinical information updated for $patientName')),
+                      content: Text(
+                        'Clinical information updated for $patientName',
+                      ),
+                    ),
                   );
                 }
               },
@@ -198,265 +203,6 @@ class _DoctorPatientDetailScreenState
         ),
       ),
     );
-  }
-
-  Future<void> _handleUploadReport() async {
-    final source = await showModalBottomSheet<String>(
-      context: context,
-      backgroundColor: Colors.white,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (ctx) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Center(
-                child: Container(
-                  width: 40,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: Colors.grey.shade300,
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                'Add Patient Report / Photo',
-                style: GoogleFonts.inter(
-                  fontSize: 16.5,
-                  fontWeight: FontWeight.bold,
-                  color: const Color(0xFF0F172A),
-                ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                'Capture clinical symptoms or upload diagnostic records for this patient.',
-                style: GoogleFonts.inter(
-                  fontSize: 12.5,
-                  color: const Color(0xFF64748B),
-                ),
-              ),
-              const SizedBox(height: 16),
-              ListTile(
-                leading: Container(
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFEFF6FF),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: const Icon(Icons.camera_alt_rounded, color: Color(0xFF2563EB)),
-                ),
-                title: Text(
-                  'Take Photo (Camera)',
-                  style: GoogleFonts.inter(fontWeight: FontWeight.w600, fontSize: 14.5),
-                ),
-                subtitle: const Text('Capture clinical lesion, wound, or test paper in real-time'),
-                onTap: () => Navigator.pop(ctx, 'camera'),
-              ),
-              const Divider(height: 1),
-              ListTile(
-                leading: Container(
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFF0FDF4),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: const Icon(Icons.folder_open_rounded, color: Color(0xFF16A34A)),
-                ),
-                title: Text(
-                  'Choose Files or Gallery',
-                  style: GoogleFonts.inter(fontWeight: FontWeight.w600, fontSize: 14.5),
-                ),
-                subtitle: const Text('Select PDF reports, scans, or images from device'),
-                onTap: () => Navigator.pop(ctx, 'file'),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-
-    if (source == null) return;
-
-    if (source == 'camera') {
-      await _handleCaptureCameraPhoto();
-    } else {
-      await _handlePickFiles();
-    }
-  }
-
-  Future<void> _handleCaptureCameraPhoto() async {
-    try {
-      final picker = ImagePicker();
-      final photo = await picker.pickImage(
-        source: ImageSource.camera,
-        imageQuality: 85,
-      );
-      if (photo == null) return;
-
-      final bytes = await photo.readAsBytes();
-      final ext = photo.name.split('.').last.toLowerCase();
-      final safeExt = ext.isNotEmpty ? ext : 'jpg';
-
-      final customName = await _showRenameDialog(
-        'Clinical Photo ${DateFormat('dd MMM').format(DateTime.now())}',
-      );
-      if (customName == null || customName.trim().isEmpty) return;
-
-      final currentDoctor = ref.read(doctorSessionProvider);
-      final newRecord = MedicalReport(
-        id: 'REP-${DateTime.now().millisecondsSinceEpoch}',
-        name: '$customName.$safeExt',
-        extension: safeExt,
-        uploadedAt: DateTime.now(),
-        fileSizeBytes: bytes.length,
-        localPath: photo.path,
-        status: UploadStatus.success,
-        patientId: widget.patientId,
-        doctorId: currentDoctor.id,
-        doctorName: 'Dr. ${currentDoctor.name}',
-        uploadedByRole: 'doctor',
-        uploadedByName: 'Dr. ${currentDoctor.name}',
-        uploadedById: currentDoctor.id,
-      );
-
-      ref.read(reportsProvider.notifier).addReport(newRecord);
-
-      try {
-        await FirebaseFirestore.instance
-            .collection(FirestoreCollections.medicalReports)
-            .doc(newRecord.id)
-            .set(newRecord.toJson(), SetOptions(merge: true));
-      } catch (e) {
-        debugPrint('Firestore medicalReports save notice: $e');
-      }
-
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Clinical photo "$customName" captured and added!'),
-            backgroundColor: const Color(0xFF16A34A),
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
-      }
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Camera error: $e')),
-        );
-      }
-    }
-  }
-
-  Future<void> _handlePickFiles() async {
-    try {
-      final result = await FilePicker.platform.pickFiles(
-        type: FileType.custom,
-        allowedExtensions: ['pdf', 'png', 'jpg', 'jpeg', 'heic'],
-        allowMultiple: true,
-        withData: true,
-      );
-
-      if (result == null || result.files.isEmpty) return;
-
-      final filesToProcess = result.files.take(5).toList();
-
-      for (final file in filesToProcess) {
-        if (file.size > 10 * 1024 * 1024) {
-          if (mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('${file.name} exceeds 10 MB limit')),
-            );
-          }
-          continue;
-        }
-
-        final ext = file.extension ?? 'pdf';
-        final initialName = file.name.replaceAll('.$ext', '');
-
-        final customName = await _showRenameDialog(initialName);
-        if (customName == null || customName.trim().isEmpty) continue;
-
-        final currentDoctor = ref.read(doctorSessionProvider);
-        final newRecord = MedicalReport(
-          id: 'REP-${DateTime.now().millisecondsSinceEpoch}',
-          name: '$customName.$ext',
-          extension: ext.toLowerCase(),
-          uploadedAt: DateTime.now(),
-          fileSizeBytes: file.size,
-          localPath: kIsWeb ? '' : (file.path ?? ''),
-          status: UploadStatus.success,
-          patientId: widget.patientId,
-          doctorId: currentDoctor.id,
-          doctorName: 'Dr. ${currentDoctor.name}',
-          uploadedByRole: 'doctor',
-          uploadedByName: 'Dr. ${currentDoctor.name}',
-          uploadedById: currentDoctor.id,
-        );
-
-        ref.read(reportsProvider.notifier).addReport(newRecord);
-
-        try {
-          await FirebaseFirestore.instance
-              .collection(FirestoreCollections.medicalReports)
-              .doc(newRecord.id)
-              .set(newRecord.toJson(), SetOptions(merge: true));
-        } catch (_) {}
-      }
-
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Reports uploaded successfully!')),
-        );
-      }
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('Upload failed: $e')));
-      }
-    }
-  }
-
-  Future<void> _handleDeleteReport(MedicalReport doc) async {
-    final confirm = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Text('Delete Report?'),
-        content: Text('Are you sure you want to permanently delete "${doc.name}"?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
-          ),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFEF4444),
-              foregroundColor: Colors.white,
-            ),
-            onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Delete'),
-          ),
-        ],
-      ),
-    );
-    if (confirm == true) {
-      await ref.read(reportsProvider.notifier).deleteReport(doc.id);
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Report "${doc.name}" deleted.'),
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
-      }
-    }
   }
 
   Future<void> _handleUnsendPrescription(PrescriptionRx rx) async {
@@ -470,13 +216,19 @@ class _DoctorPatientDetailScreenState
             const SizedBox(width: 8),
             Text(
               'Undo Send Prescription?',
-              style: GoogleFonts.inter(fontSize: 16.5, fontWeight: FontWeight.bold),
+              style: GoogleFonts.inter(
+                fontSize: 16.5,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ],
         ),
         content: Text(
           'This will retract the prescription. It will be immediately hidden from the patient app until you send it again.',
-          style: GoogleFonts.inter(fontSize: 13.5, color: const Color(0xFF475569)),
+          style: GoogleFonts.inter(
+            fontSize: 13.5,
+            color: const Color(0xFF475569),
+          ),
         ),
         actions: [
           TextButton(
@@ -487,7 +239,9 @@ class _DoctorPatientDetailScreenState
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFFD97706),
               foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
             ),
             onPressed: () => Navigator.pop(ctx, true),
             child: const Text('Retract Rx'),
@@ -496,12 +250,18 @@ class _DoctorPatientDetailScreenState
       ),
     );
 
-    if (confirmed == true) {
-      await ref.read(prescriptionsRepositoryProvider).unsendPrescription(rx.id);
+    if (confirmed == true && mounted) {
+      await CenterLoadingOverlay.run(
+        context,
+        () => ref.read(prescriptionsRepositoryProvider).unsendPrescription(rx.id),
+        message: 'Updating prescription...',
+      );
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Prescription retracted. Hidden from patient until re-sent.'),
+            content: Text(
+              'Prescription retracted. Hidden from patient until re-sent.',
+            ),
             backgroundColor: Color(0xFFD97706),
             behavior: SnackBarBehavior.floating,
           ),
@@ -510,108 +270,44 @@ class _DoctorPatientDetailScreenState
     }
   }
 
-  Future<String?> _showRenameDialog(String initialValue) async {
-    final ctrl = TextEditingController(text: initialValue);
-    return showDialog<String>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Text(
-          'Name Medical Document',
-          style: GoogleFonts.inter(
-            fontSize: 18,
-            fontWeight: FontWeight.w700,
-            color: RxTokens.textDark,
-          ),
-        ),
-        content: RxInputContainer(
-          child: TextField(
-            controller: ctrl,
-            autofocus: true,
-            style: GoogleFonts.inter(fontSize: 14, color: RxTokens.textDark),
-            decoration: const InputDecoration(
-              hintText: 'e.g. Right Knee Standing X-Ray',
-              border: InputBorder.none,
-            ),
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: Text(
-              'Cancel',
-              style: GoogleFonts.inter(
-                fontWeight: FontWeight.w600,
-                color: RxTokens.textMuted,
-              ),
-            ),
-          ),
-          RxPrimaryButton(
-            label: 'Save & Upload',
-            height: 40,
-            onPressed: () => Navigator.of(ctx).pop(ctrl.text.trim()),
-          ),
-        ],
-      ),
-    );
-  }
-
   Future<void> _handleSendPrescription(
     PrescriptionRx rx,
     PatientRx patient,
   ) async {
-    await ref.read(prescriptionsRepositoryProvider).sendToPatient(rx.id);
+    await CenterLoadingOverlay.run(
+      context,
+      () async {
+        await ref.read(prescriptionsRepositoryProvider).sendToPatient(rx.id);
+
+        try {
+          await ClinicNotificationService.onRxIssued(
+            prescriptionId: rx.id,
+            visitId: rx.visitId,
+            patientName: patient.name,
+            patientPhone: patient.phone,
+            doctorId: rx.doctorId,
+            doctorName: rx.doctorName,
+            notifyPatient: true,
+            includeBillingNotification: false,
+          );
+        } catch (e) {
+          debugPrint('Send Rx notification notice: $e');
+        }
+      },
+      message: 'Sending prescription...',
+    );
 
     if (!mounted) return;
 
-    final triggerSms = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Text(
-          'Prescription Sent',
-          style: GoogleFonts.inter(
-            fontSize: 18,
-            fontWeight: FontWeight.w700,
-            color: RxTokens.textDark,
-          ),
-        ),
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
         content: Text(
-          'Prescription is now live in the patient app. Send an SMS notification to ${patient.phone}?',
-          style: GoogleFonts.inter(fontSize: 14, color: RxTokens.textMuted),
+          'Prescription sent to ${patient.name} in the patient app.',
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: Text(
-              'Skip SMS',
-              style: GoogleFonts.inter(
-                fontWeight: FontWeight.w600,
-                color: RxTokens.textMuted,
-              ),
-            ),
-          ),
-          RxPrimaryButton(
-            label: 'Send SMS',
-            height: 40,
-            onPressed: () => Navigator.of(ctx).pop(true),
-          ),
-        ],
+        backgroundColor: const Color(0xFF15803D),
+        behavior: SnackBarBehavior.floating,
       ),
     );
-
-    if (triggerSms == true) {
-      final msg =
-          'ILAR Clinic: Your prescription is ready. Open the ILAR Clinic app to view it.';
-      final uri = Uri.parse(
-        'sms:${patient.phone}?body=${Uri.encodeComponent(msg)}',
-      );
-      if (await canLaunchUrl(uri)) {
-        await launchUrl(uri);
-      }
-    }
   }
 
   void _showPrescriptionViewer(PrescriptionRx rx) {
@@ -622,7 +318,10 @@ class _DoctorPatientDetailScreenState
       builder: (_) => StatefulBuilder(
         builder: (ctx, setDialogState) => Dialog(
           backgroundColor: Colors.transparent,
-          insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+          insetPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 24,
+          ),
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 720, maxHeight: 880),
             child: Container(
@@ -635,9 +334,12 @@ class _DoctorPatientDetailScreenState
                 children: [
                   // Top control bar
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 10,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Row(
                           children: [
@@ -647,57 +349,42 @@ class _DoctorPatientDetailScreenState
                               color: Color(0xFF034DA2),
                             ),
                             const SizedBox(width: 8),
-                            Text(
-                              'Prescription · ${rx.date}',
-                              style: GoogleFonts.inter(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w700,
-                                color: const Color(0xFF0F172A),
+                            Expanded(
+                              child: Text(
+                                'Prescription · ${rx.date}',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: GoogleFonts.inter(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w700,
+                                  color: const Color(0xFF0F172A),
+                                ),
                               ),
                             ),
-                          ],
-                        ),
-                        Row(
-                          children: [
-                            // Language switcher chips for doctor
-                            Container(
-                              padding: const EdgeInsets.all(2),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(20),
-                                border: Border.all(color: const Color(0xFFCBD5E1)),
+                            IconButton(
+                              icon: const Icon(
+                                Icons.print_outlined,
+                                color: Color(0xFF034DA2),
                               ),
-                              child: Row(
-                                children: [
-                                  for (final lang in [
-                                    const {'code': 'en', 'label': 'EN'},
-                                    const {'code': 'ta', 'label': 'தமிழ்'},
-                                    const {'code': 'hi', 'label': 'हिन्दी'},
-                                    const {'code': 'ml', 'label': 'മലയാളം'},
-                                    const {'code': 'te', 'label': 'తెలుగు'},
-                                  ])
-                                    GestureDetector(
-                                      onTap: () => setDialogState(() => viewerLang = lang['code']!),
-                                      child: Container(
-                                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                                        decoration: BoxDecoration(
-                                          color: viewerLang == lang['code'] ? const Color(0xFF034DA2) : Colors.transparent,
-                                          borderRadius: BorderRadius.circular(16),
-                                        ),
-                                        child: Text(
-                                          lang['label']!,
-                                          style: GoogleFonts.inter(
-                                            fontSize: 10.5,
-                                            fontWeight: FontWeight.w700,
-                                            color: viewerLang == lang['code'] ? Colors.white : const Color(0xFF475569),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                ],
+                              onPressed: () =>
+                                  PrescriptionPdfService.printPrescriptionPdf(
+                                rx: rx,
+                                languageCode: viewerLang,
                               ),
+                              tooltip: 'Print Rx',
                             ),
-                            const SizedBox(width: 8),
+                            IconButton(
+                              icon: const Icon(
+                                Icons.share_outlined,
+                                color: Color(0xFF034DA2),
+                              ),
+                              onPressed: () =>
+                                  PrescriptionPdfService.sharePrescriptionPdf(
+                                rx: rx,
+                                languageCode: viewerLang,
+                              ),
+                              tooltip: 'Share PDF',
+                            ),
                             IconButton(
                               icon: const Icon(
                                 Icons.close_rounded,
@@ -707,6 +394,60 @@ class _DoctorPatientDetailScreenState
                               tooltip: 'Close',
                             ),
                           ],
+                        ),
+                        const SizedBox(height: 6),
+                        SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Container(
+                            padding: const EdgeInsets.all(2),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(20),
+                              border: Border.all(
+                                color: const Color(0xFFCBD5E1),
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                for (final lang in [
+                                  const {'code': 'en', 'label': 'EN'},
+                                  const {'code': 'ta', 'label': 'தமிழ்'},
+                                  const {'code': 'hi', 'label': 'हिन्दी'},
+                                  const {'code': 'ml', 'label': 'മലയാളം'},
+                                  const {'code': 'te', 'label': 'తెలుగు'},
+                                  const {'code': 'kn', 'label': 'ಕನ್ನಡ'},
+                                ])
+                                  GestureDetector(
+                                    onTap: () => setDialogState(
+                                      () => viewerLang = lang['code']!,
+                                    ),
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 8,
+                                        vertical: 4,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: viewerLang == lang['code']
+                                            ? const Color(0xFF034DA2)
+                                            : Colors.transparent,
+                                        borderRadius: BorderRadius.circular(16),
+                                      ),
+                                      child: Text(
+                                        lang['label']!,
+                                        style: GoogleFonts.inter(
+                                          fontSize: 10.5,
+                                          fontWeight: FontWeight.w700,
+                                          color: viewerLang == lang['code']
+                                              ? Colors.white
+                                              : const Color(0xFF475569),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
                         ),
                       ],
                     ),
@@ -734,11 +475,7 @@ class _DoctorPatientDetailScreenState
   Widget build(BuildContext context) {
     final allPatients = ref.watch(patientsStreamProvider).value ?? [];
     final allPrescriptions = ref.watch(prescriptionsStreamProvider).value ?? [];
-    final allRecords = ref.watch(reportsProvider);
     final doctor = ref.watch(doctorSessionProvider);
-    final doctorVisibleRecords = allRecords
-        .where((doc) => doc.isVisibleToDoctor(doctor.id))
-        .toList();
     final isDesktop = RxBreakpoints.isDesktop(context);
 
     final cleanDigits = widget.patientId.replaceAll(RegExp(r'[^0-9]'), '');
@@ -773,8 +510,7 @@ class _DoctorPatientDetailScreenState
         }
       }
       return false;
-    }).toList()
-      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    }).toList()..sort((a, b) => b.createdAt.compareTo(a.createdAt));
 
     if (patient == null) {
       return Scaffold(
@@ -810,13 +546,16 @@ class _DoctorPatientDetailScreenState
         final bPid10 = bPidDigits.length >= 10
             ? bPidDigits.substring(bPidDigits.length - 10)
             : bPidDigits;
-        if (bPhone10 == pPhone10 || bPhoneDigits.contains(pPhone10) || bPid10 == pPhone10) {
+        if (bPhone10 == pPhone10 ||
+            bPhoneDigits.contains(pPhone10) ||
+            bPid10 == pPhone10) {
           combinedBills[b.id] = b;
           continue;
         }
       }
       if (b.patientName.trim().isNotEmpty &&
-          b.patientName.trim().toLowerCase() == patient.name.trim().toLowerCase()) {
+          b.patientName.trim().toLowerCase() ==
+              patient.name.trim().toLowerCase()) {
         combinedBills[b.id] = b;
       }
     }
@@ -869,195 +608,210 @@ class _DoctorPatientDetailScreenState
               children: [
                 // ── Patient Banner Card ─────────────────────────────────────
                 RxCard(
-                  child: Row(
+                  padding: EdgeInsets.all(isDesktop ? 24 : 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      CircleAvatar(
-                        radius: 26,
-                        backgroundColor: RxTokens.softBluePill,
-                        child: Text(
-                          patient.name.isNotEmpty
-                              ? patient.name[0].toUpperCase()
-                              : 'P',
-                          style: GoogleFonts.inter(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                            color: RxTokens.primaryBlue,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              patient.name,
+                      Row(
+                        children: [
+                          CircleAvatar(
+                            radius: isDesktop ? 26 : 22,
+                            backgroundColor: RxTokens.softBluePill,
+                            child: Text(
+                              patient.name.isNotEmpty
+                                  ? patient.name[0].toUpperCase()
+                                  : 'P',
                               style: GoogleFonts.inter(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w800,
-                                color: RxTokens.textDark,
+                                fontSize: isDesktop ? 20 : 18,
+                                fontWeight: FontWeight.bold,
+                                color: RxTokens.primaryBlue,
                               ),
                             ),
-                            const SizedBox(height: 2),
-                            Builder(
-                              builder: (context) {
-                                final parts = <String>[];
-                                if (patient.ageLabel.trim().isNotEmpty) {
-                                  parts.add(patient.ageLabel.trim());
-                                }
-                                final g = patient.gender.name;
-                                if (g.isNotEmpty) {
-                                  parts.add('${g[0].toUpperCase()}${g.substring(1)}');
-                                }
-                                final p = RxFormatters.formatPhone(patient.phone).trim();
-                                if (p.isNotEmpty) {
-                                  parts.add(p);
-                                }
-                                return Text(
-                                  parts.join(' · '),
-                                  style: GoogleFonts.inter(
-                                    fontSize: 13.5,
-                                    color: RxTokens.textMuted,
-                                  ),
-                                );
-                              },
-                            ),
-                            const SizedBox(height: 8),
-                            Wrap(
-                              spacing: 8,
-                              runSpacing: 6,
-                              crossAxisAlignment: WrapCrossAlignment.center,
+                          ),
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFFEFF6FF),
-                                    borderRadius: BorderRadius.circular(6),
-                                    border: Border.all(color: const Color(0xFFBFDBFE)),
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      const Icon(Icons.water_drop_outlined, size: 14, color: RxTokens.primaryBlue),
-                                      const SizedBox(width: 4),
-                                      Text(
-                                        'Blood: ${patient.bloodGroup?.isNotEmpty == true ? patient.bloodGroup! : 'Not set'}',
-                                        style: GoogleFonts.inter(
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w600,
-                                          color: RxTokens.primaryBlue,
-                                        ),
-                                      ),
-                                    ],
+                                Text(
+                                  patient.name,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: GoogleFonts.inter(
+                                    fontSize: isDesktop ? 18 : 16.5,
+                                    fontWeight: FontWeight.w800,
+                                    color: RxTokens.textDark,
                                   ),
                                 ),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFFFEF2F2),
-                                    borderRadius: BorderRadius.circular(6),
-                                    border: Border.all(color: const Color(0xFFFECACA)),
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      const Icon(Icons.warning_amber_rounded, size: 14, color: Color(0xFFDC2626)),
-                                      const SizedBox(width: 4),
-                                      Text(
-                                        'Allergies: ${patient.allergies?.isNotEmpty == true ? patient.allergies! : 'None / NKDA'}',
-                                        style: GoogleFonts.inter(
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w600,
-                                          color: const Color(0xFFDC2626),
-                                        ),
+                                const SizedBox(height: 2),
+                                Builder(
+                                  builder: (context) {
+                                    final parts = <String>[];
+                                    if (patient.ageLabel.trim().isNotEmpty) {
+                                      parts.add(patient.ageLabel.trim());
+                                    }
+                                    final g = patient.gender.name;
+                                    if (g.isNotEmpty) {
+                                      parts.add(
+                                        '${g[0].toUpperCase()}${g.substring(1)}',
+                                      );
+                                    }
+                                    final p = RxFormatters.formatPhone(
+                                      patient.phone,
+                                    ).trim();
+                                    if (p.isNotEmpty) {
+                                      parts.add(p);
+                                    }
+                                    return Text(
+                                      parts.join(' · '),
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: GoogleFonts.inter(
+                                        fontSize: 13,
+                                        color: RxTokens.textMuted,
                                       ),
-                                    ],
-                                  ),
+                                    );
+                                  },
                                 ),
-                                InkWell(
-                                  onTap: () => _showEditClinicalInfoDialog(patient),
-                                  borderRadius: BorderRadius.circular(6),
-                                  child: Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                                    decoration: BoxDecoration(
-                                      color: RxTokens.cardBg,
-                                      borderRadius: BorderRadius.circular(6),
-                                      border: Border.all(color: RxTokens.borderLight),
-                                    ),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        const Icon(Icons.edit_outlined, size: 13, color: RxTokens.primaryBlue),
-                                        const SizedBox(width: 4),
-                                        Text(
-                                          'Edit Info',
-                                          style: GoogleFonts.inter(
-                                            fontSize: 11.5,
-                                            fontWeight: FontWeight.w700,
-                                            color: RxTokens.primaryBlue,
-                                          ),
-                                        ),
-                                      ],
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 6,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFEFF6FF),
+                              borderRadius: BorderRadius.circular(6),
+                              border: Border.all(
+                                color: const Color(0xFFBFDBFE),
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(
+                                  Icons.water_drop_outlined,
+                                  size: 14,
+                                  color: RxTokens.primaryBlue,
+                                ),
+                                const SizedBox(width: 4),
+                                Flexible(
+                                  child: Text(
+                                    'Blood: ${patient.bloodGroup?.isNotEmpty == true ? patient.bloodGroup! : 'Not set'}',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: GoogleFonts.inter(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w600,
+                                      color: RxTokens.primaryBlue,
                                     ),
                                   ),
                                 ),
                               ],
                             ),
-                          ],
-                        ),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFFEF2F2),
+                              borderRadius: BorderRadius.circular(6),
+                              border: Border.all(
+                                color: const Color(0xFFFECACA),
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(
+                                  Icons.warning_amber_rounded,
+                                  size: 14,
+                                  color: Color(0xFFDC2626),
+                                ),
+                                const SizedBox(width: 4),
+                                Flexible(
+                                  child: Text(
+                                    'Allergies: ${patient.allergies?.isNotEmpty == true ? patient.allergies! : 'None / NKDA'}',
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: GoogleFonts.inter(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w600,
+                                      color: const Color(0xFFDC2626),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          InkWell(
+                            onTap: () => _showEditClinicalInfoDialog(patient),
+                            borderRadius: BorderRadius.circular(6),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 4,
+                              ),
+                              decoration: BoxDecoration(
+                                color: RxTokens.cardBg,
+                                borderRadius: BorderRadius.circular(6),
+                                border: Border.all(
+                                  color: RxTokens.borderLight,
+                                ),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Icon(
+                                    Icons.edit_outlined,
+                                    size: 13,
+                                    color: RxTokens.primaryBlue,
+                                  ),
+                                  const SizedBox(width: 4),
+                                  Text(
+                                    'Edit Info',
+                                    style: GoogleFonts.inter(
+                                      fontSize: 11.5,
+                                      fontWeight: FontWeight.w700,
+                                      color: RxTokens.primaryBlue,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
                 ),
                 const SizedBox(height: 20),
 
-                // ── Tab Navigation (Old Rx | Reports | Bills) ─────────────────
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: [
-                      _buildTabPill(
-                        'Old Prescriptions (${patientPrescriptions.length})',
-                        0,
-                      ),
-                      const SizedBox(width: 8),
-                      _buildTabPill(
-                        'Reports (${doctorVisibleRecords.length})',
-                        1,
-                      ),
-                      const SizedBox(width: 8),
-                      _buildTabPill('Bills (${patientBills.length})', 2),
-                      const SizedBox(width: 12),
-                      if (_selectedTab == 1)
-                        ElevatedButton.icon(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: RxTokens.primaryBlue,
-                            foregroundColor: Colors.white,
-                            elevation: 0,
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 14,
-                              vertical: 10,
-                            ),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                          ),
-                          icon: const Icon(
-                            Icons.upload_file_rounded,
-                            size: 16,
-                            color: Colors.white,
-                          ),
-                          label: Text(
-                            'Add Report',
-                            style: GoogleFonts.inter(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          onPressed: _handleUploadReport,
-                        )
-                      else if (_selectedTab == 2)
-                        ElevatedButton.icon(
+                // ── Tab Navigation (Old Rx | Bills) ──────────────────────────
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 10,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    _buildTabPill(
+                      'Old Prescriptions (${patientPrescriptions.length})',
+                      0,
+                    ),
+                    _buildTabPill('Bills (${patientBills.length})', 1),
+                    if (_selectedTab == 1)
+                      ElevatedButton.icon(
                           style: ElevatedButton.styleFrom(
                             backgroundColor: RxTokens.primaryBlue,
                             foregroundColor: Colors.white,
@@ -1082,10 +836,10 @@ class _DoctorPatientDetailScreenState
                               fontWeight: FontWeight.w700,
                             ),
                           ),
-                          onPressed: () => DoctorBillCreatorSheet.show(context, patient),
+                          onPressed: () =>
+                              DoctorBillCreatorSheet.show(context, patient),
                         ),
-                    ],
-                  ),
+                  ],
                 ),
                 const SizedBox(height: 16),
 
@@ -1113,14 +867,19 @@ class _DoctorPatientDetailScreenState
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text(
-                                  rx.date,
-                                  style: GoogleFonts.inter(
-                                    fontSize: 13.5,
-                                    fontWeight: FontWeight.w700,
-                                    color: RxTokens.textDark,
+                                Flexible(
+                                  child: Text(
+                                    rx.date,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: GoogleFonts.inter(
+                                      fontSize: 13.5,
+                                      fontWeight: FontWeight.w700,
+                                      color: RxTokens.textDark,
+                                    ),
                                   ),
                                 ),
+                                const SizedBox(width: 8),
                                 RxStatusBadge(
                                   label: rx.isSent ? 'SENT' : 'SAVED',
                                   bgColor: rx.isSent
@@ -1150,7 +909,10 @@ class _DoctorPatientDetailScreenState
                               ),
                             ),
                             const SizedBox(height: 12),
-                            Row(
+                            Wrap(
+                              spacing: 8,
+                              runSpacing: 8,
+                              crossAxisAlignment: WrapCrossAlignment.center,
                               children: [
                                 ElevatedButton.icon(
                                   style: ElevatedButton.styleFrom(
@@ -1174,7 +936,60 @@ class _DoctorPatientDetailScreenState
                                   ),
                                   onPressed: () => _showPrescriptionViewer(rx),
                                 ),
-                                const SizedBox(width: 8),
+                                ElevatedButton.icon(
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: const Color(0xFFEFF6FF),
+                                    elevation: 0,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                  ),
+                                  icon: const Icon(
+                                    Icons.picture_as_pdf_outlined,
+                                    size: 16,
+                                    color: RxTokens.primaryBlue,
+                                  ),
+                                  label: Text(
+                                    'Share PDF',
+                                    style: GoogleFonts.inter(
+                                      fontSize: 12.5,
+                                      fontWeight: FontWeight.w600,
+                                      color: RxTokens.primaryBlue,
+                                    ),
+                                  ),
+                                  onPressed: () =>
+                                      PrescriptionPdfService.sharePrescriptionPdf(
+                                    rx: rx,
+                                    languageCode: 'en',
+                                  ),
+                                ),
+                                ElevatedButton.icon(
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: const Color(0xFFF0FDF4),
+                                    elevation: 0,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                  ),
+                                  icon: const Icon(
+                                    Icons.print_outlined,
+                                    size: 16,
+                                    color: Color(0xFF15803D),
+                                  ),
+                                  label: Text(
+                                    'Print',
+                                    style: GoogleFonts.inter(
+                                      fontSize: 12.5,
+                                      fontWeight: FontWeight.w600,
+                                      color: const Color(0xFF15803D),
+                                    ),
+                                  ),
+                                  onPressed: () =>
+                                      PrescriptionPdfService.printPrescriptionPdf(
+                                    rx: rx,
+                                    languageCode: 'en',
+                                  ),
+                                ),
                                 if (isAuthor) ...[
                                   ElevatedButton.icon(
                                     style: ElevatedButton.styleFrom(
@@ -1200,7 +1015,6 @@ class _DoctorPatientDetailScreenState
                                       '/doctor/consultation/${rx.visitId}',
                                     ),
                                   ),
-                                  const SizedBox(width: 8),
                                   if (!rx.isSent)
                                     RxPrimaryButton(
                                       label: 'Send to Patient',
@@ -1236,14 +1050,19 @@ class _DoctorPatientDetailScreenState
                                         ),
                                       ),
                                     ),
-                                    const SizedBox(width: 8),
                                     ElevatedButton.icon(
                                       style: ElevatedButton.styleFrom(
-                                        backgroundColor: const Color(0xFFFEF3C7),
-                                        foregroundColor: const Color(0xFFB45309),
+                                        backgroundColor: const Color(
+                                          0xFFFEF3C7,
+                                        ),
+                                        foregroundColor: const Color(
+                                          0xFFB45309,
+                                        ),
                                         elevation: 0,
                                         shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(8),
+                                          borderRadius: BorderRadius.circular(
+                                            8,
+                                          ),
                                         ),
                                         padding: const EdgeInsets.symmetric(
                                           horizontal: 10,
@@ -1276,664 +1095,255 @@ class _DoctorPatientDetailScreenState
                     }),
                 ],
 
-                // ── Tab 1: Reports ──────────────────────────────────────────
-                if (_selectedTab == 1) ...[
-                  if (doctorVisibleRecords.isEmpty)
-                    _buildEmptyTab(
-                      'No reports for Dr. ${doctor.name}',
-                      'Diagnostic reports and lab scans uploaded for Dr. ${doctor.name} or shared clinic-wide will appear here.',
-                    )
-                  else
-                    ...doctorVisibleRecords.map((doc) {
-                      final targetDoc = (doc.doctorName != null &&
-                              doc.doctorName!.isNotEmpty)
-                          ? doc.doctorName!
-                          : (doc.doctorId == 'anuradha'
-                              ? 'Dr. Anuradha'
-                              : (doc.doctorId == 'ramprasath'
-                                  ? 'Dr. Ramprasath'
-                                  : 'Both Doctors'));
-
-                      return Container(
-                        margin: const EdgeInsets.only(bottom: 12),
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(16),
-                          boxShadow: RxTokens.cardShadow,
+                // ── Tab 1: Bills ─────────────────────────────────────────────
+                if (_selectedTab == 1) ...() {
+                  final myBills = patientBills
+                      .where(
+                        (b) => DoctorBillingService.isBillOwnedByDoctor(
+                          b,
+                          doctor,
                         ),
-                        child: Row(
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.all(10),
-                              decoration: BoxDecoration(
-                                color: RxTokens.inputFill,
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                              child: const Icon(
-                                Icons.description_rounded,
-                                color: RxTokens.primaryBlue,
-                                size: 24,
+                      )
+                      .toList();
+                  final visibleBills = _onlyMyBills ? myBills : patientBills;
+
+                  return [
+                    if (patientBills.isNotEmpty) ...[
+                      Row(
+                        children: [
+                          ChoiceChip(
+                            label: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Text('My Bills'),
+                                const SizedBox(width: 6),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 6,
+                                    vertical: 1,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: _onlyMyBills
+                                        ? RxTokens.primaryBlue
+                                            .withValues(alpha: 0.14)
+                                        : const Color(0xFFF1F5F9),
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  child: Text(
+                                    '${myBills.length}',
+                                    style: GoogleFonts.inter(
+                                      fontSize: 10.5,
+                                      fontWeight: FontWeight.w700,
+                                      color: _onlyMyBills
+                                          ? RxTokens.primaryBlue
+                                          : RxTokens.textSubtle,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            selected: _onlyMyBills,
+                            selectedColor: const Color(0xFFEFF6FF),
+                            backgroundColor: Colors.white,
+                            showCheckmark: false,
+                            labelStyle: GoogleFonts.inter(
+                              fontSize: 12,
+                              fontWeight: _onlyMyBills
+                                  ? FontWeight.w700
+                                  : FontWeight.w500,
+                              color: _onlyMyBills
+                                  ? RxTokens.primaryBlue
+                                  : RxTokens.textDark,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16),
+                              side: BorderSide(
+                                color: _onlyMyBills
+                                    ? RxTokens.primaryBlue
+                                    : const Color(0xFFCBD5E1),
                               ),
                             ),
-                            const SizedBox(width: 14),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    doc.name,
+                            onSelected: (val) {
+                              if (val && !_onlyMyBills) {
+                                setState(() => _onlyMyBills = true);
+                              }
+                            },
+                          ),
+                          const SizedBox(width: 8),
+                          ChoiceChip(
+                            label: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Text('All Bills'),
+                                const SizedBox(width: 6),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 6,
+                                    vertical: 1,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: !_onlyMyBills
+                                        ? RxTokens.primaryBlue
+                                            .withValues(alpha: 0.14)
+                                        : const Color(0xFFF1F5F9),
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  child: Text(
+                                    '${patientBills.length}',
                                     style: GoogleFonts.inter(
-                                      fontSize: 14.5,
+                                      fontSize: 10.5,
                                       fontWeight: FontWeight.w700,
-                                      color: RxTokens.textDark,
+                                      color: !_onlyMyBills
+                                          ? RxTokens.primaryBlue
+                                          : RxTokens.textSubtle,
                                     ),
                                   ),
-                                  const SizedBox(height: 3),
+                                ),
+                              ],
+                            ),
+                            selected: !_onlyMyBills,
+                            selectedColor: const Color(0xFFEFF6FF),
+                            backgroundColor: Colors.white,
+                            showCheckmark: false,
+                            labelStyle: GoogleFonts.inter(
+                              fontSize: 12,
+                              fontWeight: !_onlyMyBills
+                                  ? FontWeight.w700
+                                  : FontWeight.w500,
+                              color: !_onlyMyBills
+                                  ? RxTokens.primaryBlue
+                                  : RxTokens.textDark,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16),
+                              side: BorderSide(
+                                color: !_onlyMyBills
+                                    ? RxTokens.primaryBlue
+                                    : const Color(0xFFCBD5E1),
+                              ),
+                            ),
+                            onSelected: (val) {
+                              if (val && _onlyMyBills) {
+                                setState(() => _onlyMyBills = false);
+                              }
+                            },
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                    ],
+                    if (visibleBills.isEmpty)
+                      Column(
+                        children: [
+                          _buildEmptyTab(
+                            _onlyMyBills && patientBills.isNotEmpty
+                                ? 'No bills created by ${doctor.name}'
+                                : 'No bills yet',
+                            _onlyMyBills && patientBills.isNotEmpty
+                                ? 'Switch to All Bills to view bills from other doctors (read-only).'
+                                : 'Bills created for ${patient.name} will appear here.',
+                          ),
+                          if (_onlyMyBills && patientBills.isNotEmpty)
+                            TextButton(
+                              onPressed: () =>
+                                  setState(() => _onlyMyBills = false),
+                              child: const Text('View All Bills'),
+                            ),
+                        ],
+                      )
+                    else
+                      ...() {
+                        final rxBills = visibleBills
+                            .where(
+                              (b) =>
+                                  b.billSource == 'rx_generated' ||
+                                  b.prescriptionId != null,
+                            )
+                            .toList();
+                        final manualBills = visibleBills
+                            .where((b) => !rxBills.contains(b))
+                            .toList();
+
+                      return [
+                        if (rxBills.isNotEmpty)
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.all(5),
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xFFDCFCE7),
+                                      borderRadius: BorderRadius.circular(6),
+                                    ),
+                                    child: const Icon(
+                                      Icons.receipt_long_rounded,
+                                      size: 15,
+                                      color: Color(0xFF16A34A),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
                                   Text(
-                                    '${RxFormatters.formatDateShort(doc.uploadedAt)} · ${doc.formattedSize}',
+                                    'Prescription & Consultation Bills (${rxBills.length})',
                                     style: GoogleFonts.inter(
-                                      fontSize: 12,
-                                      color: RxTokens.textMuted,
+                                      fontSize: 13.5,
+                                      fontWeight: FontWeight.w700,
+                                      color: const Color(0xFF0F172A),
                                     ),
-                                  ),
-                                  const SizedBox(height: 5),
-                                  Wrap(
-                                    spacing: 6,
-                                    runSpacing: 4,
-                                    children: [
-                                      Container(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 7,
-                                          vertical: 2.5,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: doc.uploadedByRole == 'doctor'
-                                              ? const Color(0xFFDCFCE7)
-                                              : (doc.uploadedByRole ==
-                                                      'receptionist'
-                                                  ? const Color(0xFFF3E8FF)
-                                                  : const Color(0xFFDBEAFE)),
-                                          borderRadius:
-                                              BorderRadius.circular(6),
-                                        ),
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            Icon(
-                                              doc.uploadedByRole == 'doctor'
-                                                  ? Icons
-                                                      .medical_services_outlined
-                                                  : (doc.uploadedByRole ==
-                                                          'receptionist'
-                                                      ? Icons
-                                                          .support_agent_rounded
-                                                      : Icons
-                                                          .person_outline_rounded),
-                                              size: 11,
-                                              color: doc.uploadedByRole ==
-                                                      'doctor'
-                                                  ? const Color(0xFF15803D)
-                                                  : (doc.uploadedByRole ==
-                                                          'receptionist'
-                                                      ? const Color(0xFF7E22CE)
-                                                      : const Color(
-                                                          0xFF1D4ED8)),
-                                            ),
-                                            const SizedBox(width: 4),
-                                            Text(
-                                              'By ${doc.uploadedByName}',
-                                              style: GoogleFonts.inter(
-                                                fontSize: 10.5,
-                                                fontWeight: FontWeight.w600,
-                                                color: doc.uploadedByRole ==
-                                                        'doctor'
-                                                    ? const Color(0xFF15803D)
-                                                    : (doc.uploadedByRole ==
-                                                            'receptionist'
-                                                        ? const Color(
-                                                            0xFF7E22CE)
-                                                        : const Color(
-                                                            0xFF1D4ED8)),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                      Container(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 7,
-                                          vertical: 2.5,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: const Color(0xFFF1F5F9),
-                                          borderRadius:
-                                              BorderRadius.circular(6),
-                                        ),
-                                        child: Text(
-                                          'Access: $targetDoc',
-                                          style: GoogleFonts.inter(
-                                            fontSize: 10.5,
-                                            fontWeight: FontWeight.w600,
-                                            color: const Color(0xFF475569),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
                                   ),
                                 ],
                               ),
-                            ),
-                            IconButton(
-                              icon: const Icon(
-                                Icons.open_in_new_rounded,
-                                size: 20,
-                                color: RxTokens.primaryBlue,
+                              const SizedBox(height: 10),
+                              ...rxBills.map(
+                                (bill) => DoctorBillCard(bill: bill),
                               ),
-                              tooltip: 'Open Document',
-                              onPressed: () {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text('Opening ${doc.name}...'),
+                              const SizedBox(height: 14),
+                            ],
+                          ),
+                        if (manualBills.isNotEmpty)
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.all(5),
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xFFDBEAFE),
+                                      borderRadius: BorderRadius.circular(6),
+                                    ),
+                                    child: const Icon(
+                                      Icons.note_alt_rounded,
+                                      size: 15,
+                                      color: Color(0xFF034DA2),
+                                    ),
                                   ),
-                                );
-                              },
-                            ),
-                            IconButton(
-                              icon: const Icon(
-                                Icons.delete_outline_rounded,
-                                size: 20,
-                                color: Color(0xFFEF4444),
+                                  const SizedBox(width: 8),
+                                  Text(
+                                    'Custom & Procedure Bills (${manualBills.length})',
+                                    style: GoogleFonts.inter(
+                                      fontSize: 13.5,
+                                      fontWeight: FontWeight.w700,
+                                      color: const Color(0xFF0F172A),
+                                    ),
+                                  ),
+                                ],
                               ),
-                              tooltip: 'Delete Report',
-                              onPressed: () => _handleDeleteReport(doc),
-                            ),
-                          ],
-                        ),
-                      );
-                    }),
-                ],
-
-                // ── Tab 2: Bills ─────────────────────────────────────────────
-                if (_selectedTab == 2) ...[
-                  if (patientBills.isEmpty)
-                    _buildEmptyTab(
-                      'No bills yet',
-                      'Bills created for ${patient.name} will appear here.',
-                    )
-                  else ...() {
-                    final rxBills = patientBills
-                        .where((b) =>
-                            b.billSource == 'rx_generated' ||
-                            b.prescriptionId != null)
-                        .toList();
-                    final manualBills = patientBills
-                        .where((b) => !rxBills.contains(b))
-                        .toList();
-
-                    return [
-                      if (rxBills.isNotEmpty)
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.all(5),
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFFDCFCE7),
-                                    borderRadius: BorderRadius.circular(6),
-                                  ),
-                                  child: const Icon(Icons.receipt_long_rounded,
-                                      size: 15, color: Color(0xFF16A34A)),
-                                ),
-                                const SizedBox(width: 8),
-                                Text(
-                                  'Prescription & Consultation Bills (${rxBills.length})',
-                                  style: GoogleFonts.inter(
-                                    fontSize: 13.5,
-                                    fontWeight: FontWeight.w700,
-                                    color: const Color(0xFF0F172A),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 10),
-                            ...rxBills.map(
-                              (bill) =>
-                                  _buildPatientBillCard(bill, patient, doctor),
-                            ),
-                            const SizedBox(height: 14),
-                          ],
-                        ),
-                      if (manualBills.isNotEmpty)
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.all(5),
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFFDBEAFE),
-                                    borderRadius: BorderRadius.circular(6),
-                                  ),
-                                  child: const Icon(Icons.note_alt_rounded,
-                                      size: 15, color: Color(0xFF034DA2)),
-                                ),
-                                const SizedBox(width: 8),
-                                Text(
-                                  'Custom & Procedure Bills (${manualBills.length})',
-                                  style: GoogleFonts.inter(
-                                    fontSize: 13.5,
-                                    fontWeight: FontWeight.w700,
-                                    color: const Color(0xFF0F172A),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 10),
-                            ...manualBills.map(
-                              (bill) =>
-                                  _buildPatientBillCard(bill, patient, doctor),
-                            ),
-                          ],
-                        ),
-                    ];
-                  }(),
-                ],
+                              const SizedBox(height: 10),
+                              ...manualBills.map(
+                                (bill) => DoctorBillCard(bill: bill),
+                              ),
+                            ],
+                          ),
+                      ];
+                    }(),
+                  ];
+                }(),
               ],
             ),
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _buildPatientBillCard(
-    BillRx bill,
-    PatientRx patient,
-    dynamic doctor,
-  ) {
-    final isAuthor = bill.doctorName == doctor.name || bill.createdByRole == 'doctor';
-    final isAwaitingReview = bill.isPendingReview;
-    final isRejected = bill.isRejected;
-    final isPaid = bill.isPaid;
-
-    String sourceLabel;
-    if (bill.billSource == 'doctor_manual') {
-      sourceLabel = 'Doctor Manual';
-    } else if (bill.billSource == 'receptionist_created') {
-      sourceLabel = 'Receptionist';
-    } else {
-      sourceLabel = 'Rx Consultation';
-    }
-
-    return Container(
-      margin: const EdgeInsets.only(bottom: 14),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: RxTokens.cardShadow,
-        border: isAwaitingReview
-            ? Border.all(color: const Color(0xFFFDE68A), width: 1.5)
-            : null,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Top row: ID, Date, Badges
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Text(
-                          bill.id,
-                          style: GoogleFonts.inter(
-                            fontSize: 14.5,
-                            fontWeight: FontWeight.w800,
-                            color: RxTokens.textDark,
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 6,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFF1F5F9),
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: Text(
-                            sourceLabel,
-                            style: GoogleFonts.inter(
-                              fontSize: 10.5,
-                              fontWeight: FontWeight.w600,
-                              color: RxTokens.textMuted,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      '${bill.date} · Created by ${bill.createdByRole == 'receptionist' ? 'Receptionist' : bill.doctorName}',
-                      style: GoogleFonts.inter(
-                        fontSize: 12,
-                        color: RxTokens.textMuted,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  RxStatusBadge(
-                    label: isPaid ? 'PAID' : 'PENDING',
-                    bgColor: isPaid
-                        ? const Color(0xFFDCFCE7)
-                        : const Color(0xFFFEF3C7),
-                    textColor: isPaid
-                        ? const Color(0xFF15803D)
-                        : const Color(0xFFB45309),
-                  ),
-                  if (isAwaitingReview) ...[
-                    const SizedBox(height: 4),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 6,
-                        vertical: 2,
-                      ),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFFEF3C7),
-                        borderRadius: BorderRadius.circular(4),
-                        border: Border.all(color: const Color(0xFFFDE68A)),
-                      ),
-                      child: Text(
-                        'REVIEW NEEDED',
-                        style: GoogleFonts.inter(
-                          fontSize: 10,
-                          fontWeight: FontWeight.w800,
-                          color: const Color(0xFFB45309),
-                        ),
-                      ),
-                    ),
-                  ] else if (isRejected) ...[
-                    const SizedBox(height: 4),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 6,
-                        vertical: 2,
-                      ),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFFEE2E2),
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                      child: Text(
-                        'REJECTED',
-                        style: GoogleFonts.inter(
-                          fontSize: 10,
-                          fontWeight: FontWeight.w800,
-                          color: const Color(0xFFDC2626),
-                        ),
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ],
-          ),
-
-          if (bill.rejectionReason != null &&
-              bill.rejectionReason!.isNotEmpty) ...[
-            const SizedBox(height: 8),
-            Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: const Color(0xFFFEF2F2),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Text(
-                'Reason: ${bill.rejectionReason}',
-                style: GoogleFonts.inter(
-                  fontSize: 12,
-                  color: const Color(0xFFDC2626),
-                ),
-              ),
-            ),
-          ],
-
-          const SizedBox(height: 12),
-          const Divider(height: 1, color: Color(0xFFF1F5F9)),
-          const SizedBox(height: 10),
-
-          // Items breakdown
-          ...bill.items.map((item) {
-            return Padding(
-              padding: const EdgeInsets.symmetric(vertical: 2.5),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: Text(
-                      item.name,
-                      style: GoogleFonts.inter(
-                        fontSize: 13,
-                        color: RxTokens.textDark,
-                      ),
-                    ),
-                  ),
-                  Text(
-                    RxFormatters.formatCurrency(item.amount),
-                    style: GoogleFonts.inter(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: RxTokens.textDark,
-                    ),
-                  ),
-                ],
-              ),
-            );
-          }),
-
-          const SizedBox(height: 8),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Total Amount',
-                style: GoogleFonts.inter(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  color: RxTokens.textDark,
-                ),
-              ),
-              Text(
-                RxFormatters.formatCurrency(bill.totalAmount),
-                style: GoogleFonts.inter(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w800,
-                  color: RxTokens.primaryBlue,
-                ),
-              ),
-            ],
-          ),
-
-          const SizedBox(height: 14),
-
-          // Actions
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              if (isAwaitingReview)
-                ElevatedButton.icon(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: RxTokens.primaryBlue,
-                    foregroundColor: Colors.white,
-                    elevation: 0,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 8,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                  ),
-                  icon: const Icon(Icons.rate_review_outlined, size: 16),
-                  label: Text(
-                    'Review Bill',
-                    style: GoogleFonts.inter(
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  onPressed: () => DoctorBillReviewSheet.show(context, bill),
-                ),
-
-              // Toggle payment status
-              OutlinedButton.icon(
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: isPaid
-                      ? const Color(0xFFB45309)
-                      : const Color(0xFF15803D),
-                  side: BorderSide(
-                    color: isPaid
-                        ? const Color(0xFFFDE68A)
-                        : const Color(0xFFBBF7D0),
-                  ),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 8,
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                ),
-                icon: Icon(
-                  isPaid
-                      ? Icons.undo_rounded
-                      : Icons.check_circle_outline_rounded,
-                  size: 16,
-                ),
-                label: Text(
-                  isPaid ? 'Mark Unpaid' : 'Mark Paid',
-                  style: GoogleFonts.inter(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                onPressed: () async {
-                  await ref
-                      .read(doctorBillingServiceProvider)
-                      .togglePaymentStatus(bill);
-                  if (mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(
-                          isPaid
-                              ? 'Bill marked as Unpaid'
-                              : 'Bill marked as Paid!',
-                        ),
-                      ),
-                    );
-                  }
-                },
-              ),
-
-              // Send SMS button (Deferred per requirements)
-              OutlinedButton.icon(
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: RxTokens.primaryBlue,
-                  side: const BorderSide(color: Color(0xFFBFDBFE)),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 8,
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                ),
-                icon: const Icon(Icons.sms_outlined, size: 16),
-                label: Text(
-                  'Send SMS (coming soon)',
-                  style: GoogleFonts.inter(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        'Bill receipt SMS will be sent to ${bill.patientPhone} (coming soon).',
-                      ),
-                    ),
-                  );
-                },
-              ),
-
-              // Delete bill if author
-              if (isAuthor)
-                IconButton(
-                  tooltip: 'Delete Bill',
-                  icon: const Icon(
-                    Icons.delete_outline_rounded,
-                    color: Colors.redAccent,
-                    size: 20,
-                  ),
-                  onPressed: () async {
-                    final confirm = await showDialog<bool>(
-                      context: context,
-                      builder: (ctx) => AlertDialog(
-                        title: const Text('Delete Bill'),
-                        content: Text(
-                          'Are you sure you want to delete bill ${bill.id}? This cannot be undone.',
-                        ),
-                        actions: [
-                          TextButton(
-                            onPressed: () => Navigator.of(ctx).pop(false),
-                            child: const Text('Cancel'),
-                          ),
-                          ElevatedButton(
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFFDC2626),
-                            ),
-                            onPressed: () => Navigator.of(ctx).pop(true),
-                            child: const Text(
-                              'Delete',
-                              style: TextStyle(color: Colors.white),
-                            ),
-                          ),
-                        ],
-                      ),
-                    );
-
-                    if (confirm == true) {
-                      await ref
-                          .read(doctorBillingServiceProvider)
-                          .deleteBill(bill.id);
-                      if (mounted) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('Bill ${bill.id} deleted')),
-                        );
-                      }
-                    }
-                  },
-                ),
-            ],
-          ),
-        ],
       ),
     );
   }

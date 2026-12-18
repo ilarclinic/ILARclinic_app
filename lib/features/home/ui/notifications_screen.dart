@@ -100,7 +100,6 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
       if (_selectedFilter == 'Appointments') {
         return n.type.startsWith('booking') || n.type.contains('follow_up');
       }
-      if (_selectedFilter == 'Reports') return n.type == 'report_uploaded';
       if (_selectedFilter == 'Rx') return n.type == 'rx_issued';
       if (_selectedFilter == 'Bills') return n.type.startsWith('bill');
       if (_selectedFilter == 'Staff Alerts') {
@@ -137,14 +136,14 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     }
 
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: context.isDarkMode ? context.canvasBg : AppColors.surface,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.cardBg,
         elevation: 0.5,
         scrolledUnderElevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
-          color: AppColors.textDark,
+          color: context.textPrimary,
           tooltip: 'Back',
           onPressed: () {
             if (Navigator.of(context).canPop()) {
@@ -366,8 +365,6 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                     const SizedBox(width: 6),
                     _buildFilterChip('Appointments'),
                     const SizedBox(width: 6),
-                    _buildFilterChip('Reports'),
-                    const SizedBox(width: 6),
                     _buildFilterChip('Rx'),
                     const SizedBox(width: 6),
                     _buildFilterChip('Bills'),
@@ -575,9 +572,14 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     );
 
     if (reason != null && reason.trim().isNotEmpty) {
-      await ref
-          .read(appointmentsProvider.notifier)
-          .cancelAppointment(apt.id, reason: reason.trim());
+      await ref.read(appointmentsProvider.notifier).rejectAppointmentByDoctor(
+            apt.id,
+            reason: reason.trim(),
+            patientPhone: apt.patientPhone,
+            doctorId: apt.doctor.id,
+            appointmentDateTime: apt.dateTime,
+            bookingRef: apt.bookingRef,
+          );
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -751,7 +753,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      'You will see updates about appointments, follow-ups, prescriptions, and reports here.',
+                      'You will see updates about appointments, follow-ups, and prescriptions here.',
                       textAlign: TextAlign.center,
                       style: GoogleFonts.inter(
                         fontSize: 13,

@@ -1,29 +1,199 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
+import '../../../core/providers/session_provider.dart';
+import '../../../core/providers/user_provider.dart';
+import '../../../core/services/account_deletion_service.dart';
+import '../../../core/services/message_central_otp_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
+import '../../backend/auth_service.dart';
 
 /// Screen explaining account deletion consequences and processing deletion.
-class DeleteAccountScreen extends StatefulWidget {
+class DeleteAccountScreen extends ConsumerStatefulWidget {
   const DeleteAccountScreen({super.key});
 
   @override
-  State<DeleteAccountScreen> createState() => _DeleteAccountScreenState();
+  ConsumerState<DeleteAccountScreen> createState() =>
+      _DeleteAccountScreenState();
 }
 
-class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
+class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
   bool _confirmed = false;
   bool _isProcessing = false;
 
+  Future<bool> _verifyOtpBeforeDeletion(String phone) async {
+    final otpService = MessageCentralOtpService();
+    final sendRes = await otpService.sendOtp(rawPhone: phone);
+    if (!mounted) return false;
+    if (!sendRes.success || (sendRes.verificationId ?? '').isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            sendRes.errorMessage ??
+                'Could not send verification OTP. Please try again.',
+          ),
+          backgroundColor: AppColors.error,
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+      return false;
+    }
+
+    String currentVerifId = sendRes.verificationId!;
+    final otpCtrl = TextEditingController();
+    String? inlineError;
+    bool isVerifying = false;
+
+    final verified = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => StatefulBuilder(
+        builder: (dialogCtx, setDialogState) {
+          return AlertDialog(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(18),
+            ),
+            title: Text(
+              'Confirm with OTP',
+              style: GoogleFonts.inter(
+                fontSize: 17,
+                fontWeight: FontWeight.w800,
+                color: AppColors.textDark,
+              ),
+            ),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Enter the 6-digit OTP sent to $phone to confirm account deletion.',
+                  style: AppTextStyles.caption.copyWith(
+                    fontSize: 13,
+                    color: AppColors.textMuted,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: otpCtrl,
+                  keyboardType: TextInputType.number,
+                  maxLength: 6,
+                  decoration: InputDecoration(
+                    labelText: '6-digit OTP',
+                    counterText: '',
+                    errorText: inlineError,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton(
+                    onPressed: isVerifying
+                        ? null
+                        : () async {
+                            final resend =
+                                await otpService.sendOtp(rawPhone: phone);
+                            if (resend.success &&
+                                (resend.verificationId ?? '').isNotEmpty) {
+                              currentVerifId = resend.verificationId!;
+                              setDialogState(() => inlineError = null);
+                            }
+                          },
+                    child: const Text('Resend OTP'),
+                  ),
+                ),
+              ],
+            ),
+            actions: [
+              TextButton(
+                onPressed:
+                    isVerifying ? null : () => Navigator.of(dialogCtx).pop(false),
+                child: const Text('Cancel'),
+              ),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.error,
+                  foregroundColor: Colors.white,
+                ),
+                onPressed: isVerifying
+                    ? null
+                    : () async {
+                        final code = otpCtrl.text.trim();
+                        if (code.length < 4) {
+                          setDialogState(
+                            () => inlineError = 'Enter valid OTP',
+                          );
+                          return;
+                        }
+                        setDialogState(() {
+                          isVerifying = true;
+                          inlineError = null;
+                        });
+                        final res = await otpService.verifyOtp(
+                          verificationId: currentVerifId,
+                          otp: code,
+                          rawPhone: phone,
+                        );
+                        if (!dialogCtx.mounted) return;
+                        if (res.success) {
+                          Navigator.of(dialogCtx).pop(true);
+                        } else {
+                          setDialogState(() {
+                            isVerifying = false;
+                            inlineError =
+                                res.errorMessage ?? 'Invalid OTP. Try again.';
+                          });
+                        }
+                      },
+                child: isVerifying
+                    ? const SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
+                    : const Text('Verify & Delete'),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+    otpCtrl.dispose();
+    return verified == true;
+  }
+
   void _onDeleteAccount() async {
     setState(() => _isProcessing = true);
-    await Future.delayed(const Duration(milliseconds: 1000));
+    final session = ref.read(sessionProvider);
+    if (session.phone.trim().isNotEmpty) {
+      final ok = await _verifyOtpBeforeDeletion(session.phone);
+      if (!ok) {
+        if (mounted) setState(() => _isProcessing = false);
+        return;
+      }
+    }
+    final scheduledAt = await AccountDeletionService().scheduleAccountDeletion(
+      phone: session.phone,
+      uid: session.uid.isNotEmpty ? session.uid : AuthService().currentUid,
+    );
+    await ref.read(sessionProvider.notifier).signOut();
+    ref.read(userProvider.notifier).reset();
+    await AuthService().signOut();
     if (!mounted) return;
 
+    final dateLabel = DateFormat('d MMM yyyy').format(scheduledAt);
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Your account and portal data have been deleted.'),
+      SnackBar(
+        content: Text(
+          'Deletion scheduled for $dateLabel. Log in within 30 days to restore your account.',
+        ),
         backgroundColor: AppColors.error,
         behavior: SnackBarBehavior.floating,
       ),
@@ -77,7 +247,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
-                          'Permanently Delete Account',
+                          'Schedule Account Deletion (30 Days)',
                           style: GoogleFonts.inter(
                             fontSize: 15,
                             fontWeight: FontWeight.w700,
@@ -93,9 +263,11 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                     style: AppTextStyles.titleSmall.copyWith(fontSize: 13.5),
                   ),
                   const SizedBox(height: 6),
-                  _buildBullet('Your mobile login credentials and patient profile.'),
-                  _buildBullet('Uploaded diagnostic files and personal settings.'),
-                  _buildBullet('Active notifications and booking reminders.'),
+                  _buildBullet('Your mobile login credentials and patient portal profile.'),
+                  _buildBullet(
+                    '30-day recovery window: log back in within 30 days to restore your account before permanent deletion.',
+                  ),
+                  _buildBullet('Active notifications, FCM tokens, and booking reminders.'),
                   const SizedBox(height: 14),
                   Divider(height: 1, color: AppColors.divider),
                   const SizedBox(height: 14),
@@ -123,7 +295,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                 activeColor: AppColors.error,
                 onChanged: (val) => setState(() => _confirmed = val ?? false),
                 title: Text(
-                  'I understand that this action is irreversible.',
+                  'I understand my account will be deactivated now and permanently deleted after 30 days unless restored.',
                   style: GoogleFonts.inter(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
@@ -154,7 +326,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                       ),
                     )
                   : Text(
-                      'Permanently Delete Account',
+                      'Schedule Account Deletion (30 Days)',
                       style: GoogleFonts.inter(
                         fontSize: 14.5,
                         fontWeight: FontWeight.w700,

@@ -12,6 +12,7 @@ class Appointment {
   final DateTime dateTime;
   final String locationName;
   final String locationAddress;
+  final String mapUrl;
   final String? reasonForVisit;
   final AppointmentStatus status;
   final String? cancelReason;
@@ -26,6 +27,7 @@ class Appointment {
     required this.dateTime,
     required this.locationName,
     required this.locationAddress,
+    this.mapUrl = '',
     this.reasonForVisit,
     this.status = AppointmentStatus.confirmed,
     this.cancelReason,
@@ -34,6 +36,28 @@ class Appointment {
     this.patientPhone = '',
   });
 
+  static const Duration pastGraceWindow = Duration(hours: 2);
+
+  /// True when the appointment is closed by doctor/staff action
+  /// (`completed`, `cancelled`, `noShow`) OR when its scheduled time
+  /// has passed beyond [pastGraceWindow].
+  bool isEffectivelyPast({DateTime? now}) {
+    final isClosedStatus = status == AppointmentStatus.completed ||
+        status == AppointmentStatus.cancelled ||
+        status == AppointmentStatus.noShow;
+    if (isClosedStatus) return true;
+    final cutoff = (now ?? DateTime.now()).subtract(pastGraceWindow);
+    return dateTime.isBefore(cutoff);
+  }
+
+  /// True when the appointment is still active (`pending` or `confirmed`)
+  /// and has not yet passed into [isEffectivelyPast].
+  bool isEffectivelyUpcoming({DateTime? now}) {
+    if (isEffectivelyPast(now: now)) return false;
+    return status == AppointmentStatus.confirmed ||
+        status == AppointmentStatus.pending;
+  }
+
   Appointment copyWith({
     String? id,
     String? bookingRef,
@@ -41,6 +65,7 @@ class Appointment {
     DateTime? dateTime,
     String? locationName,
     String? locationAddress,
+    String? mapUrl,
     String? reasonForVisit,
     AppointmentStatus? status,
     String? cancelReason,
@@ -55,6 +80,7 @@ class Appointment {
       dateTime: dateTime ?? this.dateTime,
       locationName: locationName ?? this.locationName,
       locationAddress: locationAddress ?? this.locationAddress,
+      mapUrl: mapUrl ?? this.mapUrl,
       reasonForVisit: reasonForVisit ?? this.reasonForVisit,
       status: status ?? this.status,
       cancelReason: cancelReason ?? this.cancelReason,
@@ -73,6 +99,7 @@ class Appointment {
         'dateTime': dateTime.toIso8601String(),
         'locationName': locationName,
         'locationAddress': locationAddress,
+        'mapUrl': mapUrl,
         'reasonForVisit': reasonForVisit,
         'status': status.name,
         'cancelReason': cancelReason,
@@ -106,6 +133,7 @@ class Appointment {
       dateTime: parsedDate,
       locationName: json['locationName'] as String? ?? '',
       locationAddress: json['locationAddress'] as String? ?? '',
+      mapUrl: json['mapUrl'] as String? ?? '',
       reasonForVisit: json['reasonForVisit'] as String?,
       status: status,
       cancelReason: json['cancelReason'] as String?,

@@ -13,7 +13,7 @@ abstract class StaffRepository {
 class InMemoryStaffRepository implements StaffRepository {
   StaffRx _staff = const StaffRx(
     id: 'STAFF-001',
-    name: 'Priya',
+    name: 'Receptionist',
     phone: '+91 98765 43210',
     role: 'Receptionist',
     language: 'English',
@@ -60,7 +60,7 @@ class InMemoryStaffRepository implements StaffRepository {
   Future<void> clear() async {
     _staff = const StaffRx(
       id: 'STAFF-001',
-      name: 'Priya',
+      name: 'Receptionist',
       phone: '+91 98765 43210',
       role: 'Receptionist',
     );

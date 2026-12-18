@@ -5,11 +5,12 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../../core/data/doctors_data.dart';
 import '../../../core/localization/app_localizations.dart';
 import '../../../core/models/appointment_model.dart';
 import '../../../core/models/doctor_model.dart';
 import '../../../core/providers/appointments_provider.dart';
+import '../../../core/providers/clinic_live_config_provider.dart';
+import '../../../core/providers/doctors_schedule_provider.dart';
 import '../../../core/providers/live_notifications_provider.dart';
 import '../../../core/providers/records_provider.dart';
 import '../../../core/providers/session_provider.dart';
@@ -54,14 +55,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 
   Future<void> _callClinic(BuildContext context) async {
-    final uri = Uri.parse('tel:9566024185');
+    final phone =
+        ref.read(clinicInfoStreamProvider).valueOrNull?.receptionPhone ??
+            '9566024185';
+    final clean = phone.replaceAll(RegExp(r'[^0-9+]'), '');
+    final uri = Uri.parse('tel:${clean.isNotEmpty ? clean : "9566024185"}');
     if (await canLaunchUrl(uri)) {
       await launchUrl(uri);
     } else {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Could not open phone dialler for 9566024185'),
+          SnackBar(
+            content: Text('Could not open phone dialler for $phone'),
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -94,11 +99,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         : user.fullName.trim().split(' ').first;
 
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: context.isDarkMode ? context.canvasBg : AppColors.surface,
       body: SafeArea(
         bottom: false,
         child: RefreshIndicator(
-          color: AppColors.primary,
+          color: context.primaryAccent,
           onRefresh: () async {
             final session = ref.read(sessionProvider);
             final userCurrent = ref.read(userProvider);
@@ -108,7 +113,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     session.phone,
                     patientName: userCurrent.fullName,
                   ),
-              ref.read(reportsProvider.notifier).loadForPatient(session.phone),
             ]);
           },
           child: SingleChildScrollView(
@@ -133,7 +137,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           style: GoogleFonts.inter(
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
-                            color: AppColors.textMuted,
+                            color: context.textMuted,
                             letterSpacing: 1.2,
                           ),
                         ),
@@ -143,7 +147,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           style: GoogleFonts.inter(
                             fontSize: 17,
                             fontWeight: FontWeight.w700,
-                            color: AppColors.textDark,
+                            color: context.textPrimary,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -157,15 +161,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       width: 44,
                       height: 44,
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: context.cardBg,
                         shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.05),
-                            blurRadius: 10,
-                            offset: const Offset(0, 3),
-                          ),
-                        ],
+                        border: context.isDarkMode
+                            ? Border.all(color: context.borderColor)
+                            : null,
+                        boxShadow: context.isDarkMode
+                            ? null
+                            : [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.05),
+                                  blurRadius: 10,
+                                  offset: const Offset(0, 3),
+                                ),
+                              ],
                       ),
                       child: Stack(
                         alignment: Alignment.center,
@@ -206,35 +215,43 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
               // ── Section 3: Quick Action Circles (from reference screenshot) ─
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _QuickCircleItem(
-                    icon: Icons.bookmark_rounded,
-                    label: 'Book Visit',
-                    bgColor: AppColors.quickCirclePurple,
-                    iconColor: AppColors.quickCirclePurpleIcon,
-                    onTap: () => context.push('/book'),
+                  Expanded(
+                    child: _QuickCircleItem(
+                      icon: Icons.bookmark_rounded,
+                      label: 'Book Visit',
+                      bgColor: AppColors.quickCirclePurple,
+                      iconColor: AppColors.quickCirclePurpleIcon,
+                      onTap: () => context.push('/book'),
+                    ),
                   ),
-                  _QuickCircleItem(
-                    icon: Icons.description_rounded,
-                    label: 'Prescriptions',
-                    bgColor: AppColors.quickCircleBlue,
-                    iconColor: AppColors.quickCircleBlueIcon,
-                    onTap: () => context.go('/records'),
+                  Expanded(
+                    child: _QuickCircleItem(
+                      icon: Icons.description_rounded,
+                      label: 'Prescriptions',
+                      bgColor: AppColors.quickCircleBlue,
+                      iconColor: AppColors.quickCircleBlueIcon,
+                      onTap: () => context.go('/records'),
+                    ),
                   ),
-                  _QuickCircleItem(
-                    icon: Icons.phone_in_talk_rounded,
-                    label: 'Call Clinic',
-                    bgColor: AppColors.quickCirclePink,
-                    iconColor: AppColors.quickCirclePinkIcon,
-                    onTap: () => _callClinic(context),
+                  Expanded(
+                    child: _QuickCircleItem(
+                      icon: Icons.phone_in_talk_rounded,
+                      label: 'Call Clinic',
+                      bgColor: AppColors.quickCirclePink,
+                      iconColor: AppColors.quickCirclePinkIcon,
+                      onTap: () => _callClinic(context),
+                    ),
                   ),
-                  _QuickCircleItem(
-                    icon: Icons.upload_file_rounded,
-                    label: 'Upload',
-                    bgColor: AppColors.quickCircleOrange,
-                    iconColor: AppColors.quickCircleOrangeIcon,
-                    onTap: () => context.go('/records?tab=1&shake=true'),
+                  Expanded(
+                    child: _QuickCircleItem(
+                      icon: Icons.calendar_month_rounded,
+                      label: 'Bookings',
+                      bgColor: AppColors.quickCircleOrange,
+                      iconColor: AppColors.quickCircleOrangeIcon,
+                      onTap: () => context.go('/appointments'),
+                    ),
                   ),
                 ],
               ),
@@ -244,7 +261,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               Text(l10n.ourDoctors, style: AppTextStyles.titleMedium),
               const SizedBox(height: 12),
 
-              ...DoctorsData.all.map((doctor) {
+              ...ref.watch(liveDoctorsProvider).map((doctor) {
                 return _DoctorListTile(
                   doctor: doctor,
                   onTap: () => context.push('/doctors/${doctor.id}'),
@@ -265,15 +282,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.cardBg,
         borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 14,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        border: context.isDarkMode
+            ? Border.all(color: context.borderColor)
+            : null,
+        boxShadow: context.isDarkMode
+            ? null
+            : [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.04),
+                  blurRadius: 14,
+                  offset: const Offset(0, 4),
+                ),
+              ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -294,13 +316,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ),
               ),
               const SizedBox(width: 10),
-              Text(
-                'NO ACTIVE APPOINTMENTS',
-                style: GoogleFonts.inter(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.primary,
-                  letterSpacing: 0.8,
+              Expanded(
+                child: Text(
+                  'NO ACTIVE APPOINTMENTS',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.inter(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.primary,
+                    letterSpacing: 0.8,
+                  ),
                 ),
               ),
             ],
@@ -311,7 +337,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             style: GoogleFonts.inter(
               fontSize: 21,
               fontWeight: FontWeight.w800,
-              color: AppColors.textDark,
+              color: context.textPrimary,
               letterSpacing: -0.2,
             ),
           ),
@@ -320,7 +346,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             'Select your preferred specialist and consultation slot in seconds.',
             style: AppTextStyles.caption.copyWith(
               fontSize: 13,
-              color: AppColors.textMuted,
+              color: context.textMuted,
               height: 1.4,
             ),
           ),
@@ -328,7 +354,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ElevatedButton.icon(
             onPressed: () => context.push('/book'),
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.buttonDark,
+              backgroundColor: context.primaryButtonBg,
               foregroundColor: Colors.white,
               elevation: 0,
               minimumSize: const Size.fromHeight(48),
@@ -362,15 +388,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.cardBg,
         borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 14,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        border: context.isDarkMode
+            ? Border.all(color: context.borderColor)
+            : null,
+        boxShadow: context.isDarkMode
+            ? null
+            : [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.04),
+                  blurRadius: 14,
+                  offset: const Offset(0, 4),
+                ),
+              ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -423,19 +454,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           InfoRow(
             icon: Icons.calendar_today_rounded,
             text: '$dateStr · $timeStr',
-            iconColor: AppColors.primary,
+            iconColor: context.primaryAccent,
             textStyle: AppTextStyles.body.copyWith(
               fontSize: 13,
               fontWeight: FontWeight.w600,
+              color: context.textPrimary,
             ),
           ),
           InfoRow(
             icon: Icons.location_on_rounded,
             text: apt.locationName,
-            iconColor: AppColors.secondary,
+            iconColor: context.secondaryAccent,
             textStyle: AppTextStyles.body.copyWith(
               fontSize: 12.5,
-              color: AppColors.textDark.withValues(alpha: 0.8),
+              color: context.textPrimary.withValues(alpha: 0.8),
             ),
           ),
           const SizedBox(height: 10),
@@ -450,7 +482,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   style: GoogleFonts.inter(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.primary,
+                    color: context.primaryAccent,
                   ),
                 ),
               ),
@@ -492,10 +524,13 @@ class _QuickCircleItem extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
             style: GoogleFonts.inter(
               fontSize: 12,
               fontWeight: FontWeight.w600,
-              color: AppColors.textDark,
+              color: context.textPrimary,
             ),
           ),
         ],
@@ -515,16 +550,22 @@ class _DoctorListTile extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.cardBg,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.cardBorder.withValues(alpha: 0.7)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
+        border: Border.all(
+          color: context.isDarkMode
+              ? context.borderColor
+              : AppColors.cardBorder.withValues(alpha: 0.7),
+        ),
+        boxShadow: context.isDarkMode
+            ? null
+            : [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.02),
+                  blurRadius: 8,
+                  offset: const Offset(0, 2),
+                ),
+              ],
       ),
       child: Material(
         color: Colors.transparent,
@@ -568,13 +609,39 @@ class _DoctorListTile extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        doctor.name,
-                        style: GoogleFonts.inter(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.textDark,
-                        ),
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 4,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(
+                            doctor.name,
+                            style: GoogleFonts.inter(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w700,
+                              color: context.textPrimary,
+                            ),
+                          ),
+                          if (doctor.roleTag.trim().isNotEmpty)
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 7,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.primary.withValues(alpha: 0.1),
+                                borderRadius: BorderRadius.circular(999),
+                              ),
+                              child: Text(
+                                doctor.roleTag.trim(),
+                                style: GoogleFonts.inter(
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.primary,
+                                ),
+                              ),
+                            ),
+                        ],
                       ),
                       const SizedBox(height: 3),
                       Text(
@@ -585,6 +652,18 @@ class _DoctorListTile extends StatelessWidget {
                           color: AppColors.primary,
                         ),
                       ),
+                      if (doctor.credentials.trim().isNotEmpty) ...[
+                        const SizedBox(height: 2),
+                        Text(
+                          doctor.credentials.trim(),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: GoogleFonts.inter(
+                            fontSize: 11.5,
+                            color: AppColors.textMuted,
+                          ),
+                        ),
+                      ],
                     ],
                   ),
                 ),

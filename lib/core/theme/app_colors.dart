@@ -54,3 +54,78 @@ class AppColors {
   static const Color initialsPurpleText= Color(0xFF7B1FA2);
 }
 
+/// Clinical dark mode palette using deep navy-slate surfaces and desaturated
+/// accents to prevent optical halation and reduce eye fatigue.
+class AppColorsDark {
+  AppColorsDark._();
+
+  static const Color background      = Color(0xFF0B1220);
+  static const Color card            = Color(0xFF131C2E);
+  static const Color elevated        = Color(0xFF1B263B);
+  static const Color surfaceTint     = Color(0xFF162238);
+  static const Color textPrimary     = Color(0xFFE2E8F0);
+  static const Color textMuted       = Color(0xFF94A3B8);
+  static const Color border          = Color(0xFF243247);
+  static const Color divider         = Color(0xFF1F2D42);
+  static const Color primaryAccent   = Color(0xFF60A5FA);
+  static const Color primaryButtonBg = Color(0xFF2563EB);
+  static const Color secondaryAccent = Color(0xFFA78BFA);
+  static const Color navPill         = Color(0xFF162238);
+  static const Color success         = Color(0xFF34D399);
+  static const Color warning         = Color(0xFFFBBF24);
+  static const Color error           = Color(0xFFF87171);
+}
+
+extension AppThemeColorsX on BuildContext {
+  bool get isDarkMode => Theme.of(this).brightness == Brightness.dark;
+
+  Color get canvasBg =>
+      isDarkMode ? AppColorsDark.background : AppColors.background;
+
+  Color get cardBg =>
+      isDarkMode ? AppColorsDark.card : Colors.white;
+
+  Color get elevatedBg =>
+      isDarkMode ? AppColorsDark.elevated : AppColors.surface;
+
+  Color get surfaceTint =>
+      isDarkMode ? AppColorsDark.surfaceTint : AppColors.surface;
+
+  Color get textPrimary =>
+      isDarkMode ? AppColorsDark.textPrimary : AppColors.textDark;
+
+  Color get textMuted =>
+      isDarkMode ? AppColorsDark.textMuted : AppColors.textMuted;
+
+  Color get borderColor =>
+      isDarkMode ? AppColorsDark.border : AppColors.cardBorder;
+
+  Color get dividerColor =>
+      isDarkMode ? AppColorsDark.divider : AppColors.divider;
+
+  Color get primaryAccent =>
+      isDarkMode ? AppColorsDark.primaryAccent : AppColors.primary;
+
+  Color get primaryButtonBg =>
+      isDarkMode ? AppColorsDark.primaryButtonBg : AppColors.primary;
+
+  Color get secondaryAccent =>
+      isDarkMode ? AppColorsDark.secondaryAccent : AppColors.secondary;
+
+  Color get navPillBg =>
+      isDarkMode ? AppColorsDark.navPill : AppColors.darkPillNav;
+
+  Color get successFg =>
+      isDarkMode ? AppColorsDark.success : AppColors.success;
+
+  Color get warningFg =>
+      isDarkMode ? AppColorsDark.warning : AppColors.warning;
+
+  Color get errorFg =>
+      isDarkMode ? AppColorsDark.error : AppColors.error;
+
+  Color get inputFill =>
+      isDarkMode ? AppColorsDark.elevated : AppColors.surface;
+}
+
+

@@ -14,6 +14,9 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 }
 
 class NotificationService {
+  static const String highPriorityChannelId = 'ilar_clinic_high_priority';
+  static const String defaultChannelId = 'ilar_default_channel';
+
   static final NotificationService _instance = NotificationService._internal();
   factory NotificationService() => _instance;
   NotificationService._internal();
@@ -23,8 +26,68 @@ class NotificationService {
 
   bool _isInitialized = false;
   bool _isMuted = false;
+  String? _activeRole;
+  String? _activeRecipientId;
+  void Function(String route)? onNotificationRouteTap;
+  StreamSubscription<String>? _tokenRefreshSub;
 
   bool get isMuted => _isMuted;
+  String? get activeRole => _activeRole;
+  String? get activeRecipientId => _activeRecipientId;
+
+  void setActiveRecipient({String? role, String? recipientId}) {
+    _activeRole = role;
+    _activeRecipientId = recipientId;
+  }
+
+  /// Returns true only if an incoming FCM foreground message is intended for
+  /// the currently active signed-in role/recipient on this device.
+  @visibleForTesting
+  bool shouldDisplayForegroundPush(Map<String, dynamic> data) {
+    final activeRole = _activeRole;
+    if (activeRole == null || activeRole.isEmpty) {
+      return false;
+    }
+
+    final targetRole = data['recipientRole']?.toString().trim() ?? '';
+    final targetId = data['recipientId']?.toString().trim() ?? '';
+
+    if (targetRole.isNotEmpty) {
+      if (activeRole == 'admin') {
+        return true;
+      }
+      if (targetRole == 'all_staff') {
+        return activeRole == 'doctor' || activeRole == 'receptionist';
+      }
+      if (targetRole != 'all' && targetRole != activeRole) {
+        return false;
+      }
+    }
+
+    if (targetId.isNotEmpty && targetId != 'all' && targetId != 'both') {
+      final activeId = _activeRecipientId ?? '';
+      if (activeRole == 'patient') {
+        final cleanActive = activeId.replaceAll(RegExp(r'\D'), '');
+        final cleanTarget = targetId.replaceAll(RegExp(r'\D'), '');
+        if (cleanActive.isEmpty || cleanTarget.isEmpty) return false;
+        if (cleanActive.length >= 10 && cleanTarget.length >= 10) {
+          return cleanActive.substring(cleanActive.length - 10) ==
+              cleanTarget.substring(cleanTarget.length - 10);
+        }
+        return cleanActive == cleanTarget;
+      }
+      if (activeRole == 'doctor') {
+        final a = activeId.toLowerCase().trim();
+        final t = targetId.toLowerCase().trim();
+        if (a.isEmpty) return false;
+        return a == t ||
+            (a.contains('ramprasath') && t.contains('ramprasath')) ||
+            (a.contains('anuradha') && t.contains('anuradha'));
+      }
+    }
+
+    return true;
+  }
 
   void toggleMute(bool muted) {
     _isMuted = muted;
@@ -63,7 +126,36 @@ class NotificationService {
         initSettings,
         onDidReceiveNotificationResponse: (response) {
           debugPrint('Notification clicked with payload: ${response.payload}');
+          final payload = response.payload;
+          if (payload != null && payload.startsWith('/')) {
+            onNotificationRouteTap?.call(payload);
+          }
         },
+      );
+
+      final androidPlugin =
+          _localNotifs.resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin>();
+      await androidPlugin?.createNotificationChannel(
+        const AndroidNotificationChannel(
+          highPriorityChannelId,
+          'ILAR Clinic Alerts',
+          description:
+              'High-priority appointment, prescription, and clinic notifications.',
+          importance: Importance.max,
+          playSound: true,
+          enableVibration: true,
+        ),
+      );
+      await androidPlugin?.createNotificationChannel(
+        const AndroidNotificationChannel(
+          defaultChannelId,
+          'General Clinic Updates',
+          description:
+              'General clinic updates, reminders, and appointment notifications.',
+          importance: Importance.defaultImportance,
+          playSound: true,
+        ),
       );
     } catch (e) {
       debugPrint('Local notifications initialize notice: $e');
@@ -82,8 +174,19 @@ class NotificationService {
           sound: true,
           provisional: false,
         );
+        await messaging.setForegroundNotificationPresentationOptions(
+          alert: true,
+          badge: true,
+          sound: true,
+        );
 
         FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+          if (!shouldDisplayForegroundPush(message.data)) {
+            debugPrint(
+              'Suppressed foreground FCM push for mismatched role: ${message.data['recipientRole']}',
+            );
+            return;
+          }
           if (message.notification != null) {
             showLocalNotification(
               title: message.notification!.title ?? 'ILAR Clinic',
@@ -92,6 +195,21 @@ class NotificationService {
             );
           }
         });
+
+        FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
+          final route = message.data['actionRoute']?.toString();
+          if (route != null && route.isNotEmpty) {
+            onNotificationRouteTap?.call(route);
+          }
+        });
+
+        final initialMsg = await messaging.getInitialMessage();
+        if (initialMsg != null) {
+          final route = initialMsg.data['actionRoute']?.toString();
+          if (route != null && route.isNotEmpty) {
+            onNotificationRouteTap?.call(route);
+          }
+        }
       } catch (e) {
         debugPrint('FCM initialization notice: $e');
       }
@@ -105,6 +223,66 @@ class NotificationService {
     required String role,
     required String recipientId,
   }) async {
+    _activeRole = role;
+    _activeRecipientId = recipientId;
+
+    if (kIsWeb ||
+        (defaultTargetPlatform != TargetPlatform.android &&
+            defaultTargetPlatform != TargetPlatform.iOS)) {
+      return;
+    }
+
+    try {
+      final normalizedRecipient = role == 'patient'
+          ? (() {
+              final d = recipientId.replaceAll(RegExp(r'\D'), '');
+              return d.length >= 10 ? d.substring(d.length - 10) : d;
+            })()
+          : recipientId;
+
+      Future<void> upsertToken(String token) async {
+        await FirebaseFirestore.instance
+            .collection(FirestoreCollections.fcmTokens)
+            .doc(token)
+            .set({
+          'token': token,
+          'role': role,
+          'recipientId': normalizedRecipient,
+          'platform': defaultTargetPlatform.name,
+          'updatedAt': FieldValue.serverTimestamp(),
+        }, SetOptions(merge: true));
+      }
+
+      final token = await FirebaseMessaging.instance.getToken();
+      if (token != null) {
+        await upsertToken(token);
+        debugPrint('Synced FCM token for $role:$normalizedRecipient');
+      }
+
+      await _tokenRefreshSub?.cancel();
+      _tokenRefreshSub =
+          FirebaseMessaging.instance.onTokenRefresh.listen((newToken) {
+        upsertToken(newToken);
+      });
+    } catch (e) {
+      debugPrint('syncFcmToken notice: $e');
+    }
+  }
+
+  /// Clears device FCM registration, active role state, mute flag, and
+  /// pending local notifications when signing out so a subsequent user on
+  /// the same device never receives the previous user's notifications.
+  Future<void> clearOnSignOut() async {
+    _activeRole = null;
+    _activeRecipientId = null;
+    _isMuted = false;
+
+    try {
+      await _localNotifs.cancelAll();
+    } catch (e) {
+      debugPrint('cancelAll local notifications notice: $e');
+    }
+
     if (kIsWeb ||
         (defaultTargetPlatform != TargetPlatform.android &&
             defaultTargetPlatform != TargetPlatform.iOS)) {
@@ -117,17 +295,10 @@ class NotificationService {
         await FirebaseFirestore.instance
             .collection(FirestoreCollections.fcmTokens)
             .doc(token)
-            .set({
-          'token': token,
-          'role': role,
-          'recipientId': recipientId,
-          'platform': defaultTargetPlatform.name,
-          'updatedAt': FieldValue.serverTimestamp(),
-        }, SetOptions(merge: true));
-        debugPrint('Synced FCM token for $role:$recipientId');
+            .delete();
       }
     } catch (e) {
-      debugPrint('syncFcmToken notice: $e');
+      debugPrint('clearOnSignOut fcm token notice: $e');
     }
   }
 
@@ -148,10 +319,10 @@ class NotificationService {
 
     // High Priority Channels (Call bell, New Booking) include heads-up and vibration
     final androidDetails = AndroidNotificationDetails(
-      isHigh ? 'ilar_high_priority_channel' : 'ilar_default_channel',
-      isHigh ? 'High Priority Clinic Alerts' : 'General Clinic Updates',
+      isHigh ? highPriorityChannelId : defaultChannelId,
+      isHigh ? 'ILAR Clinic Alerts' : 'General Clinic Updates',
       channelDescription:
-          'Real-time notifications for ILAR Clinic appointments, call bell, and reports',
+          'Real-time notifications for ILAR Clinic appointments, call bell, and updates',
       importance: isHigh ? Importance.max : Importance.defaultImportance,
       priority: isHigh ? Priority.high : Priority.defaultPriority,
       showWhen: true,
@@ -195,10 +366,10 @@ class NotificationService {
         priority == NotificationPriority.critical;
 
     final androidDetails = AndroidNotificationDetails(
-      isHigh ? 'ilar_high_priority_channel' : 'ilar_default_channel',
-      isHigh ? 'High Priority Clinic Alerts' : 'General Clinic Updates',
+      isHigh ? highPriorityChannelId : defaultChannelId,
+      isHigh ? 'ILAR Clinic Alerts' : 'General Clinic Updates',
       channelDescription:
-          'Real-time notifications for ILAR Clinic appointments, call bell, and reports',
+          'Real-time notifications for ILAR Clinic appointments, call bell, and updates',
       importance: isHigh ? Importance.max : Importance.defaultImportance,
       priority: isHigh ? Priority.high : Priority.defaultPriority,
       showWhen: true,
@@ -211,17 +382,33 @@ class NotificationService {
 
     try {
       final tzScheduled = tz.TZDateTime.from(scheduledDate, tz.local);
-      await _localNotifs.zonedSchedule(
-        id,
-        title,
-        body,
-        tzScheduled,
-        notificationDetails,
-        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-        uiLocalNotificationDateInterpretation:
-            UILocalNotificationDateInterpretation.absoluteTime,
-        payload: payload,
-      );
+      try {
+        await _localNotifs.zonedSchedule(
+          id,
+          title,
+          body,
+          tzScheduled,
+          notificationDetails,
+          androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+          uiLocalNotificationDateInterpretation:
+              UILocalNotificationDateInterpretation.absoluteTime,
+          payload: payload,
+        );
+      } catch (exactErr) {
+        debugPrint(
+            'Exact alarm fallback to inexact for #$id: $exactErr');
+        await _localNotifs.zonedSchedule(
+          id,
+          title,
+          body,
+          tzScheduled,
+          notificationDetails,
+          androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+          uiLocalNotificationDateInterpretation:
+              UILocalNotificationDateInterpretation.absoluteTime,
+          payload: payload,
+        );
+      }
       debugPrint('Scheduled reminder #$id for $scheduledDate');
     } catch (e) {
       debugPrint('scheduleLocalNotification notice: $e');

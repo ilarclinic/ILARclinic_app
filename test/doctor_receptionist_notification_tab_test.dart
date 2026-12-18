@@ -5,6 +5,8 @@ import 'package:ilarclinic/core/models/notification_item_rx.dart';
 import 'package:ilarclinic/core/providers/live_notifications_provider.dart';
 import 'package:ilarclinic/core/routing/notification_route_resolver.dart';
 import 'package:ilarclinic/doctor/ui/notifications/doctor_notifications_tab.dart';
+import 'package:ilarclinic/receptionist/data/models/visit_rx.dart';
+import 'package:ilarclinic/receptionist/providers/receptionist_providers.dart';
 import 'package:ilarclinic/receptionist/ui/notifications/receptionist_notifications_screen.dart';
 
 void main() {
@@ -62,6 +64,9 @@ void main() {
             liveNotificationsStreamProvider.overrideWith(
               (ref) => Stream.value(<NotificationItemRx>[]),
             ),
+            visitsStreamProvider.overrideWith(
+              (ref) => Stream.value(<VisitRx>[]),
+            ),
           ],
           child: const MaterialApp(
             home: Scaffold(body: DoctorNotificationsTab()),
@@ -70,12 +75,12 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Notifications'), findsOneWidget);
+      expect(find.text('Notifications'), findsWidgets);
       expect(find.text('All caught up'), findsOneWidget);
       expect(find.text('All'), findsOneWidget);
       expect(find.text('Unread'), findsOneWidget);
       expect(find.text('Appointments'), findsOneWidget);
-      expect(find.text('Reports'), findsOneWidget);
+      expect(find.text('Reports'), findsNothing);
     });
 
     testWidgets('ReceptionistNotificationsScreen renders minimal header and empty state when no notifs',
@@ -119,6 +124,9 @@ void main() {
           overrides: [
             liveNotificationsStreamProvider.overrideWith(
               (ref) => Stream.value([sampleNotif]),
+            ),
+            visitsStreamProvider.overrideWith(
+              (ref) => Stream.value(<VisitRx>[]),
             ),
           ],
           child: const MaterialApp(

@@ -479,8 +479,6 @@ class _DoctorPatientsScreenState extends ConsumerState<DoctorPatientsScreen> {
                         onNewRx: () => _handleNewRx(p),
                         onOldRx: () =>
                             context.push('/doctor/patients/${p.id}?tab=0'),
-                        onReports: () =>
-                            context.push('/doctor/patients/${p.id}?tab=1'),
                         onBilling: () => _openDoctorBillingDialog(p),
                       );
                     },
@@ -535,7 +533,6 @@ class _DoctorPatientCard extends StatelessWidget {
   final VoidCallback onTap;
   final VoidCallback onNewRx;
   final VoidCallback onOldRx;
-  final VoidCallback onReports;
   final VoidCallback onBilling;
 
   const _DoctorPatientCard({
@@ -543,17 +540,19 @@ class _DoctorPatientCard extends StatelessWidget {
     required this.onTap,
     required this.onNewRx,
     required this.onOldRx,
-    required this.onReports,
     required this.onBilling,
   });
 
   @override
   Widget build(BuildContext context) {
+    final isPhone = RxBreakpoints.isPhone(context);
+
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
+      margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
         boxShadow: RxTokens.cardShadow,
       ),
       child: Material(
@@ -562,7 +561,7 @@ class _DoctorPatientCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.all(16),
+            padding: EdgeInsets.all(isPhone ? 12 : 16),
             child: LayoutBuilder(
               builder: (context, constraints) {
                 final isWide = constraints.maxWidth >= 680;
@@ -570,7 +569,7 @@ class _DoctorPatientCard extends StatelessWidget {
                 final infoBlock = Row(
                   children: [
                     CircleAvatar(
-                      radius: 20,
+                      radius: isPhone ? 18 : 20,
                       backgroundColor: RxTokens.softBluePill,
                       child: Text(
                         patient.name.isNotEmpty
@@ -578,20 +577,22 @@ class _DoctorPatientCard extends StatelessWidget {
                             : 'P',
                         style: GoogleFonts.inter(
                           fontWeight: FontWeight.w700,
-                          fontSize: 14,
+                          fontSize: isPhone ? 13 : 14,
                           color: RxTokens.primaryBlue,
                         ),
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: 10),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             patient.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: GoogleFonts.inter(
-                              fontSize: 15.5,
+                              fontSize: isPhone ? 14.5 : 15.5,
                               fontWeight: FontWeight.w700,
                               color: RxTokens.textDark,
                             ),
@@ -599,8 +600,10 @@ class _DoctorPatientCard extends StatelessWidget {
                           const SizedBox(height: 2),
                           Text(
                             '${patient.ageLabel} · ${patient.gender.name[0].toUpperCase()}${patient.gender.name.substring(1)} · ${RxFormatters.formatPhone(patient.phone)}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: GoogleFonts.inter(
-                              fontSize: 12.5,
+                              fontSize: isPhone ? 12 : 12.5,
                               color: RxTokens.textMuted,
                             ),
                           ),
@@ -610,64 +613,56 @@ class _DoctorPatientCard extends StatelessWidget {
                   ],
                 );
 
-                // 4 Action Buttons: New Rx, Old Rx, Reports, Billing
-                final actionsBlock = Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    RxPrimaryButton(
-                      label: 'New Rx',
-                      icon: Icons.edit_note_rounded,
-                      height: 36,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 8,
-                      ),
-                      onPressed: onNewRx,
-                    ),
-                    _buildSubtleBtn(
-                      label: 'Old Rx',
-                      icon: Icons.history_rounded,
-                      onTap: onOldRx,
-                    ),
-                    _buildSubtleBtn(
-                      label: 'Reports',
-                      icon: Icons.folder_open_rounded,
-                      onTap: onReports,
-                    ),
-                    // 4th Button: Billing
-                    ElevatedButton.icon(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFFE8F1FC),
-                        foregroundColor: const Color(0xFF034DA2),
-                        elevation: 0,
+                if (isWide) {
+                  final actionsBlock = Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      RxPrimaryButton(
+                        label: 'New Rx',
+                        icon: Icons.edit_note_rounded,
+                        height: 36,
                         padding: const EdgeInsets.symmetric(
                           horizontal: 14,
                           vertical: 8,
                         ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
+                        onPressed: onNewRx,
+                      ),
+                      _buildSubtleBtn(
+                        label: 'Old Rx',
+                        icon: Icons.history_rounded,
+                        onTap: onOldRx,
+                      ),
+                      ElevatedButton.icon(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFFE8F1FC),
+                          foregroundColor: const Color(0xFF034DA2),
+                          elevation: 0,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 8,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
                         ),
-                      ),
-                      icon: const Icon(
-                        Icons.receipt_long_rounded,
-                        size: 16,
-                        color: Color(0xFF034DA2),
-                      ),
-                      label: Text(
-                        'Billing',
-                        style: GoogleFonts.inter(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
+                        icon: const Icon(
+                          Icons.receipt_long_rounded,
+                          size: 16,
                           color: Color(0xFF034DA2),
                         ),
+                        label: Text(
+                          'Billing',
+                          style: GoogleFonts.inter(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                            color: const Color(0xFF034DA2),
+                          ),
+                        ),
+                        onPressed: onBilling,
                       ),
-                      onPressed: onBilling,
-                    ),
-                  ],
-                );
-
-                if (isWide) {
+                    ],
+                  );
                   return Row(
                     children: [
                       Expanded(child: infoBlock),
@@ -677,18 +672,92 @@ class _DoctorPatientCard extends StatelessWidget {
                   );
                 }
 
+                // Mobile: Minimal 1-row 3-button action bar
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     infoBlock,
-                    const SizedBox(height: 14),
-                    const Divider(height: 1, color: RxTokens.borderLight),
                     const SizedBox(height: 10),
-                    actionsBlock,
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _buildCompactCardBtn(
+                            label: 'New Rx',
+                            icon: Icons.edit_note_rounded,
+                            bg: RxTokens.primaryBlue,
+                            fg: Colors.white,
+                            onTap: onNewRx,
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: _buildCompactCardBtn(
+                            label: 'Old Rx',
+                            icon: Icons.history_rounded,
+                            bg: RxTokens.inputFill,
+                            fg: RxTokens.textDark,
+                            onTap: onOldRx,
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: _buildCompactCardBtn(
+                            label: 'Billing',
+                            icon: Icons.receipt_long_rounded,
+                            bg: const Color(0xFFE8F1FC),
+                            fg: const Color(0xFF034DA2),
+                            onTap: onBilling,
+                          ),
+                        ),
+                      ],
+                    ),
                   ],
                 );
               },
             ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCompactCardBtn({
+    required String label,
+    required IconData icon,
+    required Color bg,
+    required Color fg,
+    required VoidCallback onTap,
+  }) {
+    return SizedBox(
+      height: 34,
+      child: ElevatedButton(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: bg,
+          foregroundColor: fg,
+          elevation: 0,
+          padding: const EdgeInsets.symmetric(horizontal: 6),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
+        ),
+        onPressed: onTap,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 15, color: fg),
+              const SizedBox(width: 4),
+              Text(
+                label,
+                maxLines: 1,
+                style: GoogleFonts.inter(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: fg,
+                ),
+              ),
+            ],
           ),
         ),
       ),

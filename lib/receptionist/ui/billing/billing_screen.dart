@@ -1,21 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import '../../data/models/bill_rx.dart';
 import '../../data/models/clinic_config_rx.dart';
 import '../../data/models/patient_rx.dart';
-import '../../data/models/sms_log_rx.dart';
 import '../../data/models/staff_rx.dart';
-import '../../providers/billing_provider.dart';
 import '../../providers/billing_service.dart';
+import '../../providers/receptionist_doctor_scope_provider.dart';
 import '../../providers/receptionist_providers.dart';
 import '../breakpoints.dart';
 import '../shared/rx_formatters.dart';
 import '../shared/rx_ui.dart';
-import '../shared/sms_send_dialog.dart';
 import 'bill_print_service.dart';
 import 'billing_controller.dart';
+import '../../../core/services/bill_pdf_service.dart';
+import '../../../core/utils/bill_line_item_deduplicator.dart';
 import '../../../doctor/services/doctor_billing_service.dart';
+import '../../../shared/widgets/center_loading_overlay.dart';
 
 class BillingScreen extends ConsumerStatefulWidget {
   const BillingScreen({super.key});
@@ -51,7 +53,9 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
         context: context,
         builder: (_) => Dialog(
           backgroundColor: Colors.white,
-          shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(20))),
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(Radius.circular(20)),
+          ),
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 640, maxHeight: 760),
             child: const _CreateBillEditor(),
@@ -69,7 +73,9 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
       builder: (ctx) => StatefulBuilder(
         builder: (context, setDlgState) => AlertDialog(
           backgroundColor: Colors.white,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
           title: Text(
             'Record Payment',
             style: GoogleFonts.inter(
@@ -84,7 +90,10 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
             children: [
               Text(
                 'Collect payment for ${bill.patientName} (${bill.id}).',
-                style: GoogleFonts.inter(fontSize: 14, color: RxTokens.textMuted),
+                style: GoogleFonts.inter(
+                  fontSize: 14,
+                  color: RxTokens.textMuted,
+                ),
               ),
               const SizedBox(height: 16),
               Container(
@@ -127,17 +136,32 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
               const SizedBox(height: 8),
               Row(
                 children: [
-                  _buildPaymentMethodChip('Cash', PaymentMethod.cash, selectedMethod, (m) {
-                    setDlgState(() => selectedMethod = m);
-                  }),
+                  _buildPaymentMethodChip(
+                    'Cash',
+                    PaymentMethod.cash,
+                    selectedMethod,
+                    (m) {
+                      setDlgState(() => selectedMethod = m);
+                    },
+                  ),
                   const SizedBox(width: 8),
-                  _buildPaymentMethodChip('UPI', PaymentMethod.upi, selectedMethod, (m) {
-                    setDlgState(() => selectedMethod = m);
-                  }),
+                  _buildPaymentMethodChip(
+                    'UPI',
+                    PaymentMethod.upi,
+                    selectedMethod,
+                    (m) {
+                      setDlgState(() => selectedMethod = m);
+                    },
+                  ),
                   const SizedBox(width: 8),
-                  _buildPaymentMethodChip('Card', PaymentMethod.card, selectedMethod, (m) {
-                    setDlgState(() => selectedMethod = m);
-                  }),
+                  _buildPaymentMethodChip(
+                    'Card',
+                    PaymentMethod.card,
+                    selectedMethod,
+                    (m) {
+                      setDlgState(() => selectedMethod = m);
+                    },
+                  ),
                 ],
               ),
             ],
@@ -147,7 +171,11 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
               onPressed: () => Navigator.of(ctx).pop(),
               child: Text(
                 'Cancel',
-                style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600, color: RxTokens.textMuted),
+                style: GoogleFonts.inter(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: RxTokens.textMuted,
+                ),
               ),
             ),
             RxPrimaryButton(
@@ -157,11 +185,23 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
               onPressed: () async {
                 final nav = Navigator.of(ctx);
                 final messenger = ScaffoldMessenger.of(context);
-                await ref.read(billingControllerProvider.notifier).markAsPaid(bill.id, selectedMethod);
+                nav.pop();
+                await CenterLoadingOverlay.run(
+                  context,
+                  () => ref
+                      .read(doctorBillingServiceProvider)
+                      .togglePaymentStatus(bill, selectedMethod),
+                  message: 'Recording payment...',
+                );
                 if (mounted) {
-                  nav.pop();
                   messenger.showSnackBar(
-                    const SnackBar(content: Text('Payment recorded! Bill is locked.')),
+                    const SnackBar(
+                      content: Text(
+                        'Payment recorded & synced with Doctor and Patient!',
+                      ),
+                      backgroundColor: Color(0xFF16A34A),
+                      behavior: SnackBarBehavior.floating,
+                    ),
                   );
                 }
               },
@@ -202,33 +242,77 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
     );
   }
 
-  void _sendBillSms(BillRx bill) {
-    final billingProv = ref.read(billingProvider);
-    final smsText = billingProv.formatSmsReceipt(bill);
-
-    SmsSendDialog.show(
-      context,
-      recipients: [
-        SmsRecipient(
-          patientId: bill.patientId,
-          patientName: bill.patientName,
-          phone: bill.patientPhone,
-          doctorName: bill.doctorName,
-          date: RxFormatters.formatDateShort(DateTime.tryParse(bill.date) ?? DateTime.now()),
-        ),
-      ],
-      kind: SmsKind.bill,
-      initialTemplate: smsText,
-    );
-  }
-
   void _printBill(BillRx bill) async {
-    final config = ref.read(clinicConfigStreamProvider).value ?? const ClinicConfig();
-    final staff = ref.read(staffStreamProvider).value ?? const StaffRx(id: '', name: '', phone: '');
+    final selectedSize = await showDialog<PaperSize>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        title: Text(
+          'Select Bill Paper Size',
+          style: GoogleFonts.inter(
+            fontSize: 16.5,
+            fontWeight: FontWeight.w800,
+            color: RxTokens.textDark,
+          ),
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+                side: const BorderSide(color: Color(0xFFE2E8F0)),
+              ),
+              leading: const Icon(
+                Icons.description_outlined,
+                color: RxTokens.primaryBlue,
+              ),
+              title: Text(
+                'A4 Sheet',
+                style: GoogleFonts.inter(fontWeight: FontWeight.w700),
+              ),
+              subtitle: Text(
+                'Standard full-page invoice',
+                style: GoogleFonts.inter(fontSize: 12),
+              ),
+              onTap: () => Navigator.of(ctx).pop(PaperSize.a4),
+            ),
+            const SizedBox(height: 10),
+            ListTile(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+                side: const BorderSide(color: Color(0xFFE2E8F0)),
+              ),
+              leading: const Icon(
+                Icons.receipt_long_outlined,
+                color: RxTokens.primaryBlue,
+              ),
+              title: Text(
+                '80mm Roll',
+                style: GoogleFonts.inter(fontWeight: FontWeight.w700),
+              ),
+              subtitle: Text(
+                'Thermal POS receipt roll',
+                style: GoogleFonts.inter(fontSize: 12),
+              ),
+              onTap: () => Navigator.of(ctx).pop(PaperSize.receipt80mm),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (selectedSize == null) return;
+
+    final config =
+        ref.read(clinicConfigStreamProvider).value ?? const ClinicConfig();
+    final staff =
+        ref.read(staffStreamProvider).value ??
+        const StaffRx(id: '', name: '', phone: '');
     await BillPrintService.printBill(
       bill: bill,
       config: config,
-      settings: staff.settings,
+      settings: staff.settings.copyWith(paperSize: selectedSize),
     );
   }
 
@@ -243,7 +327,9 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
 
     BillRx? selectedBill;
     if (billingState.selectedBillId != null) {
-      selectedBill = filteredBills.where((b) => b.id == billingState.selectedBillId).firstOrNull;
+      selectedBill = filteredBills
+          .where((b) => b.id == billingState.selectedBillId)
+          .firstOrNull;
     }
     selectedBill ??= filteredBills.firstOrNull;
 
@@ -282,7 +368,41 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
                           onPressed: _openCreateBillSheet,
                         ),
                 ),
-                const SizedBox(height: 18),
+                const SizedBox(height: 12),
+                Builder(
+                  builder: (context) {
+                    final summary = ctrl.computeSummary(filteredBills);
+                    return RxMobileKpiStrip(
+                      stats: [
+                        RxKpiStat(
+                          label: 'Billed (${filteredBills.length})',
+                          value: RxFormatters.formatCurrency(
+                            summary.totalBilled,
+                          ),
+                          accentColor: RxTokens.primaryBlue,
+                          icon: Icons.receipt_long_rounded,
+                        ),
+                        RxKpiStat(
+                          label: 'Collected',
+                          value: RxFormatters.formatCurrency(
+                            summary.totalCollected,
+                          ),
+                          accentColor: const Color(0xFF15803D),
+                          icon: Icons.check_circle_outline_rounded,
+                        ),
+                        RxKpiStat(
+                          label: 'Pending',
+                          value: RxFormatters.formatCurrency(
+                            summary.totalPending,
+                          ),
+                          accentColor: const Color(0xFFB45309),
+                          icon: Icons.hourglass_top_rounded,
+                        ),
+                      ],
+                    );
+                  },
+                ),
+                const SizedBox(height: 12),
 
                 // 3 Options: Search, Calendar, and Create Bill
                 LayoutBuilder(
@@ -299,13 +419,20 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
                           final picked = await showDatePicker(
                             context: context,
                             initialDate: billingState.selectedDate,
-                            firstDate: DateTime.now().subtract(const Duration(days: 90)),
-                            lastDate: DateTime.now().add(const Duration(days: 90)),
+                            firstDate: DateTime.now().subtract(
+                              const Duration(days: 90),
+                            ),
+                            lastDate: DateTime.now().add(
+                              const Duration(days: 90),
+                            ),
                           );
                           if (picked != null) ctrl.setDate(picked);
                         },
                         child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 12,
+                          ),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(10),
                             boxShadow: RxTokens.cardShadow,
@@ -313,14 +440,22 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const Icon(Icons.calendar_month_rounded, size: 18, color: RxTokens.primaryBlue),
+                              const Icon(
+                                Icons.calendar_month_rounded,
+                                size: 18,
+                                color: RxTokens.primaryBlue,
+                              ),
                               const SizedBox(width: 8),
-                              Text(
-                                RxFormatters.formatDateShort(billingState.selectedDate),
-                                style: GoogleFonts.inter(
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 13.5,
-                                  color: RxTokens.textDark,
+                              Flexible(
+                                child: Text(
+                                  _formatCalendarLabel(billingState),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: GoogleFonts.inter(
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 13.5,
+                                    color: RxTokens.textDark,
+                                  ),
                                 ),
                               ),
                             ],
@@ -332,25 +467,41 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
                     final searchField = RxInputContainer(
                       child: Row(
                         children: [
-                          const Icon(Icons.search_rounded, size: 20, color: RxTokens.textHint),
+                          const Icon(
+                            Icons.search_rounded,
+                            size: 20,
+                            color: RxTokens.textHint,
+                          ),
                           const SizedBox(width: 8),
                           Expanded(
                             child: TextField(
                               controller: _searchCtrl,
-                              style: GoogleFonts.inter(fontSize: 14, color: RxTokens.textDark),
+                              style: GoogleFonts.inter(
+                                fontSize: 14,
+                                color: RxTokens.textDark,
+                              ),
                               decoration: InputDecoration(
                                 hintText: 'Search bill ID, patient or phone...',
-                                hintStyle: GoogleFonts.inter(fontSize: 14, color: RxTokens.textHint),
+                                hintStyle: GoogleFonts.inter(
+                                  fontSize: 14,
+                                  color: RxTokens.textHint,
+                                ),
                                 border: InputBorder.none,
                                 isDense: true,
-                                contentPadding: const EdgeInsets.symmetric(vertical: 12),
+                                contentPadding: const EdgeInsets.symmetric(
+                                  vertical: 12,
+                                ),
                               ),
                               onChanged: (val) => ctrl.setSearchQuery(val),
                             ),
                           ),
                           if (billingState.searchQuery.isNotEmpty)
                             IconButton(
-                              icon: const Icon(Icons.close_rounded, size: 18, color: RxTokens.textMuted),
+                              icon: const Icon(
+                                Icons.close_rounded,
+                                size: 18,
+                                color: RxTokens.textMuted,
+                              ),
                               onPressed: () {
                                 _searchCtrl.clear();
                                 ctrl.setSearchQuery('');
@@ -364,6 +515,10 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
                       label: 'Create Bill',
                       icon: Icons.add_rounded,
                       height: 42,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 10,
+                      ),
                       onPressed: _openCreateBillSheet,
                     );
 
@@ -376,7 +531,7 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
                             children: [
                               Expanded(child: calendarBtn),
                               const SizedBox(width: 10),
-                              mobileCreateBtn,
+                              Expanded(child: mobileCreateBtn),
                             ],
                           ),
                         ],
@@ -396,6 +551,8 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
                     );
                   },
                 ),
+                const SizedBox(height: 12),
+                _buildVarietyFilterBar(billingState, allBills, ctrl),
               ],
             ),
           ),
@@ -403,32 +560,302 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
           // ── Main Content Area ─────────────────────────────────────────────
           Expanded(
             child: filteredBills.isEmpty
-                ? _buildEmptyState()
+                ? _buildEmptyState(billingState, ctrl)
                 : (isDesktop
-                    ? _buildTwoPaneLayout(filteredBills, selectedBill)
-                    : _buildSingleListLayout(filteredBills)),
+                      ? _buildTwoPaneLayout(filteredBills, selectedBill)
+                      : _buildSingleListLayout(filteredBills)),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildEmptyState() {
-    return Center(
-      child: Column(
+  String _formatCalendarLabel(BillingState billingState) {
+    final d = billingState.selectedDate;
+    switch (billingState.effectiveDateScope) {
+      case BillingDateScope.day:
+        return RxFormatters.formatDateShort(d);
+      case BillingDateScope.week:
+        final start = d.subtract(Duration(days: d.weekday - 1));
+        final end = start.add(const Duration(days: 6));
+        return '${start.day}/${start.month} - ${end.day}/${end.month}';
+      case BillingDateScope.month:
+        const months = [
+          'Jan',
+          'Feb',
+          'Mar',
+          'Apr',
+          'May',
+          'Jun',
+          'Jul',
+          'Aug',
+          'Sep',
+          'Oct',
+          'Nov',
+          'Dec',
+        ];
+        return '${months[d.month - 1]} ${d.year}';
+      case BillingDateScope.all:
+        return 'All Dates';
+    }
+  }
+
+  Widget _buildVarietyFilterBar(
+    BillingState billingState,
+    List<BillRx> allBills,
+    BillingController ctrl,
+  ) {
+    final doctorNames = <String>{
+      'L. V. Anuradha',
+      'D. R. Ramprasath',
+      ...allBills.map((b) => b.doctorName.trim()).where((n) => n.isNotEmpty),
+    }.toList()..sort();
+
+    final patientNames =
+        allBills
+            .map((b) => b.patientName.trim())
+            .where((n) => n.isNotEmpty)
+            .toSet()
+            .toList()
+          ..sort();
+
+    final scope = billingState.effectiveDateScope;
+    final hasCustomFilter =
+        scope != BillingDateScope.day ||
+        billingState.filterStatus != BillingFilterStatus.all ||
+        billingState.selectedDoctor != null ||
+        billingState.selectedPatient != null ||
+        billingState.searchQuery.trim().isNotEmpty;
+
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          // 1. Date Range Scope Chips: Day | Week | Month | All
+          _buildScopeChip(
+            label: 'Day',
+            selected: scope == BillingDateScope.day,
+            onTap: () => ctrl.setDateScope(BillingDateScope.day),
+          ),
+          const SizedBox(width: 6),
+          _buildScopeChip(
+            label: 'Week',
+            selected: scope == BillingDateScope.week,
+            onTap: () => ctrl.setDateScope(BillingDateScope.week),
+          ),
+          const SizedBox(width: 6),
+          _buildScopeChip(
+            label: 'Month',
+            selected: scope == BillingDateScope.month,
+            onTap: () => ctrl.setDateScope(BillingDateScope.month),
+          ),
+          const SizedBox(width: 6),
+          _buildScopeChip(
+            label: 'All Dates',
+            selected: scope == BillingDateScope.all,
+            onTap: () => ctrl.setDateScope(BillingDateScope.all),
+          ),
+          const SizedBox(width: 10),
+
+          // 2. Doctor Filter Dropdown
+          PopupMenuButton<String>(
+            tooltip: 'Filter by Doctor',
+            onSelected: (val) =>
+                ctrl.setDoctorFilter(val == '__ALL__' ? null : val),
+            itemBuilder: (_) => [
+              const PopupMenuItem(value: '__ALL__', child: Text('All Doctors')),
+              ...doctorNames.map(
+                (name) => PopupMenuItem(value: name, child: Text('Dr. $name')),
+              ),
+            ],
+            child: _buildDropdownFilterPill(
+              icon: Icons.medical_services_outlined,
+              label: billingState.selectedDoctor != null
+                  ? 'Dr. ${billingState.selectedDoctor}'
+                  : 'All Doctors',
+              isActive: billingState.selectedDoctor != null,
+            ),
+          ),
+          const SizedBox(width: 8),
+
+          // 3. Patient Filter Dropdown
+          PopupMenuButton<String>(
+            tooltip: 'Filter by Patient',
+            onSelected: (val) =>
+                ctrl.setPatientFilter(val == '__ALL__' ? null : val),
+            itemBuilder: (_) => [
+              const PopupMenuItem(
+                value: '__ALL__',
+                child: Text('All Patients'),
+              ),
+              ...patientNames.map(
+                (name) => PopupMenuItem(value: name, child: Text(name)),
+              ),
+            ],
+            child: _buildDropdownFilterPill(
+              icon: Icons.person_outline_rounded,
+              label: billingState.selectedPatient ?? 'All Patients',
+              isActive: billingState.selectedPatient != null,
+            ),
+          ),
+          const SizedBox(width: 8),
+
+          // 4. Payment Status Dropdown
+          PopupMenuButton<BillingFilterStatus>(
+            tooltip: 'Filter by Payment Status',
+            onSelected: ctrl.setFilterStatus,
+            itemBuilder: (_) => const [
+              PopupMenuItem(
+                value: BillingFilterStatus.all,
+                child: Text('All Status'),
+              ),
+              PopupMenuItem(
+                value: BillingFilterStatus.pending,
+                child: Text('Pending'),
+              ),
+              PopupMenuItem(
+                value: BillingFilterStatus.paid,
+                child: Text('Paid'),
+              ),
+            ],
+            child: _buildDropdownFilterPill(
+              icon: Icons.payments_outlined,
+              label: billingState.filterStatus == BillingFilterStatus.all
+                  ? 'All Status'
+                  : (billingState.filterStatus == BillingFilterStatus.paid
+                        ? 'Paid'
+                        : 'Pending'),
+              isActive: billingState.filterStatus != BillingFilterStatus.all,
+            ),
+          ),
+
+          if (hasCustomFilter) ...[
+            const SizedBox(width: 8),
+            ActionChip(
+              avatar: const Icon(
+                Icons.refresh_rounded,
+                size: 15,
+                color: Color(0xFFDC2626),
+              ),
+              label: Text(
+                'Reset',
+                style: GoogleFonts.inter(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: const Color(0xFFDC2626),
+                ),
+              ),
+              backgroundColor: const Color(0xFFFEF2F2),
+              side: const BorderSide(color: Color(0xFFFECACA)),
+              onPressed: () {
+                _searchCtrl.clear();
+                ctrl.clearAllFilters();
+              },
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildScopeChip({
+    required String label,
+    required bool selected,
+    required VoidCallback onTap,
+  }) {
+    return ChoiceChip(
+      label: Text(
+        label,
+        style: GoogleFonts.inter(
+          fontSize: 12,
+          fontWeight: FontWeight.w700,
+          color: selected ? Colors.white : RxTokens.textLabel,
+        ),
+      ),
+      selected: selected,
+      selectedColor: RxTokens.primaryBlue,
+      backgroundColor: Colors.white,
+      showCheckmark: false,
+      side: BorderSide(
+        color: selected ? RxTokens.primaryBlue : const Color(0xFFE2E8F0),
+      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      onSelected: (_) => onTap(),
+    );
+  }
+
+  Widget _buildDropdownFilterPill({
+    required IconData icon,
+    required String label,
+    required bool isActive,
+  }) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
+      decoration: BoxDecoration(
+        color: isActive ? RxTokens.softBluePill : Colors.white,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(
+          color: isActive ? RxTokens.primaryBlue : const Color(0xFFE2E8F0),
+        ),
+      ),
+      child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
+          Icon(
+            icon,
+            size: 15,
+            color: isActive ? RxTokens.primaryBlue : RxTokens.textMuted,
+          ),
+          const SizedBox(width: 6),
+          Text(
+            label,
+            style: GoogleFonts.inter(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: isActive ? RxTokens.primaryBlue : RxTokens.textDark,
+            ),
+          ),
+          const SizedBox(width: 4),
+          Icon(
+            Icons.keyboard_arrow_down_rounded,
+            size: 16,
+            color: isActive ? RxTokens.primaryBlue : RxTokens.textMuted,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildEmptyState(BillingState billingState, BillingController ctrl) {
+    final hasFilter =
+        billingState.effectiveDateScope != BillingDateScope.day ||
+        billingState.selectedDoctor != null ||
+        billingState.selectedPatient != null ||
+        billingState.filterStatus != BillingFilterStatus.all ||
+        billingState.searchQuery.trim().isNotEmpty;
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
           Container(
             padding: const EdgeInsets.all(20),
             decoration: const BoxDecoration(
               color: RxTokens.inputFill,
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.receipt_long_outlined, size: 48, color: RxTokens.textMuted),
+            child: const Icon(
+              Icons.receipt_long_outlined,
+              size: 48,
+              color: RxTokens.textMuted,
+            ),
           ),
           const SizedBox(height: 16),
           Text(
-            'No bills for this date',
+            hasFilter
+                ? 'No bills match these filters'
+                : 'No bills for this date',
             style: GoogleFonts.inter(
               fontSize: 17,
               fontWeight: FontWeight.w700,
@@ -437,16 +864,36 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
           ),
           const SizedBox(height: 6),
           Text(
-            'Tap "Create Bill" to itemize clinic services.',
+            hasFilter
+                ? 'Try switching to Week, Month, All Dates, or reset filters.'
+                : 'Tap "Create Bill" to itemize clinic services.',
+            textAlign: TextAlign.center,
             style: GoogleFonts.inter(fontSize: 14, color: RxTokens.textMuted),
           ),
           const SizedBox(height: 20),
-          RxPrimaryButton(
-            label: 'Create Bill Now',
-            icon: Icons.add_rounded,
-            onPressed: _openCreateBillSheet,
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            alignment: WrapAlignment.center,
+            children: [
+              if (hasFilter)
+                OutlinedButton.icon(
+                  onPressed: () {
+                    _searchCtrl.clear();
+                    ctrl.clearAllFilters();
+                  },
+                  icon: const Icon(Icons.refresh_rounded, size: 18),
+                  label: const Text('Reset Filters'),
+                ),
+              RxPrimaryButton(
+                label: 'Create Bill Now',
+                icon: Icons.add_rounded,
+                onPressed: _openCreateBillSheet,
+              ),
+            ],
           ),
         ],
+        ),
       ),
     );
   }
@@ -461,9 +908,10 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
           bill: bill,
           isSelected: false,
           onTap: () => _showBillDetailBottomSheet(context, bill),
-          onMarkAsPaid: () => _showMarkAsPaidDialog(bill),
+          onMarkAsPaid: () => _handleTogglePayment(bill),
+          onToggleSendToPatient: () => _handleToggleSendToPatient(bill),
+          onSharePdf: () => _shareBillPdf(bill),
           onPrint: () => _printBill(bill),
-          onSendSms: () => _sendBillSms(bill),
         );
       },
     );
@@ -476,26 +924,114 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
       useSafeArea: true,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
-      builder: (_) => DraggableScrollableSheet(
-        initialChildSize: 0.75,
-        minChildSize: 0.4,
-        maxChildSize: 0.95,
-        expand: false,
-        builder: (ctx, scrollCtrl) => SingleChildScrollView(
-          controller: scrollCtrl,
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: _ModernBillDetailPanel(
-              bill: bill,
-              onMarkAsPaid: () => _showMarkAsPaidDialog(bill),
-              onPrint: () => _printBill(bill),
-              onSendSms: () => _sendBillSms(bill),
+      builder: (_) => Consumer(
+        builder: (ctx, sheetRef, _) {
+          final liveBill = sheetRef
+                  .watch(billsStreamProvider)
+                  .value
+                  ?.where((b) => b.id == bill.id)
+                  .firstOrNull ??
+              bill;
+          return DraggableScrollableSheet(
+            initialChildSize: 0.72,
+            minChildSize: 0.4,
+            maxChildSize: 0.95,
+            expand: false,
+            builder: (ctx, scrollCtrl) => Column(
+              children: [
+                const SizedBox(height: 10),
+                Container(
+                  width: 40,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFCBD5E1),
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+                Expanded(
+                  child: SingleChildScrollView(
+                    controller: scrollCtrl,
+                    padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+                    child: _ModernBillDetailPanel(
+                      bill: liveBill,
+                      onMarkAsPaid: () => _handleTogglePayment(liveBill),
+                      onToggleSendToPatient: () =>
+                          _handleToggleSendToPatient(liveBill),
+                      onSharePdf: () => _shareBillPdf(liveBill),
+                      onPrint: () => _printBill(liveBill),
+                    ),
+                  ),
+                ),
+              ],
             ),
-          ),
-        ),
+          );
+        },
       ),
+    );
+  }
+
+  Future<void> _handleTogglePayment(BillRx bill) async {
+    if (!bill.isPaid) {
+      _showMarkAsPaidDialog(bill);
+      return;
+    }
+    await CenterLoadingOverlay.run(
+      context,
+      () => ref.read(doctorBillingServiceProvider).togglePaymentStatus(bill),
+      message: 'Updating payment status...',
+    );
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Bill marked Pending & synced'),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
+  Future<void> _handleToggleSendToPatient(BillRx bill) async {
+    final messenger = ScaffoldMessenger.of(context);
+    if (bill.sentToPatient) {
+      await CenterLoadingOverlay.run(
+        context,
+        () => ref
+            .read(doctorBillingServiceProvider)
+            .retractBillFromPatient(bill.id),
+        message: 'Retracting from patient...',
+      );
+      if (!mounted) return;
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text('Bill retracted from patient app'),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    } else {
+      await CenterLoadingOverlay.run(
+        context,
+        () => ref
+            .read(doctorBillingServiceProvider)
+            .sendBillToPatient(bill: bill, doctorName: bill.doctorName),
+        message: 'Sending bill to patient...',
+      );
+      if (!mounted) return;
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text('Bill sent to patient & synced!'),
+          backgroundColor: Color(0xFF16A34A),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    }
+  }
+
+  Future<void> _shareBillPdf(BillRx bill) async {
+    await CenterLoadingOverlay.run(
+      context,
+      () => BillPdfService.shareBillPdf(bill: bill),
+      message: 'Generating bill PDF...',
     );
   }
 
@@ -518,11 +1054,14 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
                   bill: b,
                   isSelected: isSel,
                   onTap: () {
-                    ref.read(billingControllerProvider.notifier).selectBill(b.id);
+                    ref
+                        .read(billingControllerProvider.notifier)
+                        .selectBill(b.id);
                   },
-                  onMarkAsPaid: () => _showMarkAsPaidDialog(b),
+                  onMarkAsPaid: () => _handleTogglePayment(b),
+                  onToggleSendToPatient: () => _handleToggleSendToPatient(b),
+                  onSharePdf: () => _shareBillPdf(b),
                   onPrint: () => _printBill(b),
-                  onSendSms: () => _sendBillSms(b),
                 );
               },
             ),
@@ -537,17 +1076,24 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
                     child: Center(
                       child: Text(
                         'Select a bill to view particulars',
-                        style: GoogleFonts.inter(fontSize: 14, color: RxTokens.textMuted),
+                        style: GoogleFonts.inter(
+                          fontSize: 14,
+                          color: RxTokens.textMuted,
+                        ),
                       ),
                     ),
                   )
                 : RxCard(
                     padding: const EdgeInsets.all(24),
-                    child: _ModernBillDetailPanel(
-                      bill: selected,
-                      onMarkAsPaid: () => _showMarkAsPaidDialog(selected),
-                      onPrint: () => _printBill(selected),
-                      onSendSms: () => _sendBillSms(selected),
+                    child: SingleChildScrollView(
+                      child: _ModernBillDetailPanel(
+                        bill: selected,
+                        onMarkAsPaid: () => _handleTogglePayment(selected),
+                        onToggleSendToPatient: () =>
+                            _handleToggleSendToPatient(selected),
+                        onSharePdf: () => _shareBillPdf(selected),
+                        onPrint: () => _printBill(selected),
+                      ),
                     ),
                   ),
           ),
@@ -562,16 +1108,18 @@ class _ModernBillCard extends StatelessWidget {
   final bool isSelected;
   final VoidCallback onTap;
   final VoidCallback onMarkAsPaid;
+  final VoidCallback onToggleSendToPatient;
+  final VoidCallback onSharePdf;
   final VoidCallback onPrint;
-  final VoidCallback onSendSms;
 
   const _ModernBillCard({
     required this.bill,
     required this.isSelected,
     required this.onTap,
     required this.onMarkAsPaid,
+    required this.onToggleSendToPatient,
+    required this.onSharePdf,
     required this.onPrint,
-    required this.onSendSms,
   });
 
   @override
@@ -601,16 +1149,23 @@ class _ModernBillCard extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
                       decoration: BoxDecoration(
-                        color: isSelected ? RxTokens.primaryBlue : RxTokens.softBluePill,
+                        color: isSelected
+                            ? RxTokens.primaryBlue
+                            : RxTokens.softBluePill,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
                         bill.id,
                         style: GoogleFonts.firaCode(
                           fontWeight: FontWeight.w700,
-                          color: isSelected ? Colors.white : RxTokens.primaryBlue,
+                          color: isSelected
+                              ? Colors.white
+                              : RxTokens.primaryBlue,
                           fontSize: 12.5,
                         ),
                       ),
@@ -623,13 +1178,19 @@ class _ModernBillCard extends StatelessWidget {
                   children: [
                     CircleAvatar(
                       radius: 18,
-                      backgroundColor: isSelected ? RxTokens.primaryBlue : RxTokens.softBluePill,
+                      backgroundColor: isSelected
+                          ? RxTokens.primaryBlue
+                          : RxTokens.softBluePill,
                       child: Text(
-                        bill.patientName.isNotEmpty ? bill.patientName[0].toUpperCase() : 'P',
+                        bill.patientName.isNotEmpty
+                            ? bill.patientName[0].toUpperCase()
+                            : 'P',
                         style: GoogleFonts.inter(
                           fontWeight: FontWeight.w700,
                           fontSize: 13,
-                          color: isSelected ? Colors.white : RxTokens.primaryBlue,
+                          color: isSelected
+                              ? Colors.white
+                              : RxTokens.primaryBlue,
                         ),
                       ),
                     ),
@@ -651,7 +1212,10 @@ class _ModernBillCard extends StatelessWidget {
                           const SizedBox(height: 2),
                           Text(
                             '${RxFormatters.formatPhone(bill.patientPhone)} · Dr. ${bill.doctorName}',
-                            style: GoogleFonts.inter(fontSize: 12.5, color: RxTokens.textMuted),
+                            style: GoogleFonts.inter(
+                              fontSize: 12.5,
+                              color: RxTokens.textMuted,
+                            ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -667,7 +1231,10 @@ class _ModernBillCard extends StatelessWidget {
                     Expanded(
                       child: Text(
                         bill.items.map((i) => i.name).join(', '),
-                        style: GoogleFonts.inter(fontSize: 12, color: RxTokens.textLabel),
+                        style: GoogleFonts.inter(
+                          fontSize: 12,
+                          color: RxTokens.textLabel,
+                        ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -707,7 +1274,9 @@ class _ModernBillCard extends StatelessWidget {
       );
     }
     if (bill.isPaid) {
-      final mStr = bill.paymentMethod != null ? ' · ${bill.paymentMethod!.name.toUpperCase()}' : '';
+      final mStr = bill.paymentMethod != null
+          ? ' · ${bill.paymentMethod!.name.toUpperCase()}'
+          : '';
       return RxStatusBadge(
         label: 'PAID$mStr',
         bgColor: const Color(0xFFDCFCE7),
@@ -725,14 +1294,16 @@ class _ModernBillCard extends StatelessWidget {
 class _ModernBillDetailPanel extends StatelessWidget {
   final BillRx bill;
   final VoidCallback onMarkAsPaid;
+  final VoidCallback onToggleSendToPatient;
+  final VoidCallback onSharePdf;
   final VoidCallback onPrint;
-  final VoidCallback onSendSms;
 
   const _ModernBillDetailPanel({
     required this.bill,
     required this.onMarkAsPaid,
+    required this.onToggleSendToPatient,
+    required this.onSharePdf,
     required this.onPrint,
-    required this.onSendSms,
   });
 
   @override
@@ -743,24 +1314,34 @@ class _ModernBillDetailPanel extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Invoice & Receipt',
-                  style: GoogleFonts.inter(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                    color: RxTokens.textDark,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Invoice & Receipt',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.inter(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                      color: RxTokens.textDark,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  '${bill.id} · ${bill.date}',
-                  style: GoogleFonts.inter(fontSize: 13, color: RxTokens.textMuted),
-                ),
-              ],
+                  const SizedBox(height: 2),
+                  Text(
+                    '${bill.id} · ${bill.date}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.inter(
+                      fontSize: 13,
+                      color: RxTokens.textMuted,
+                    ),
+                  ),
+                ],
+              ),
             ),
+            const SizedBox(width: 8),
             _buildPaymentBadge(bill),
           ],
         ),
@@ -779,8 +1360,14 @@ class _ModernBillDetailPanel extends StatelessWidget {
                 radius: 22,
                 backgroundColor: RxTokens.primaryBlue,
                 child: Text(
-                  bill.patientName.isNotEmpty ? bill.patientName[0].toUpperCase() : 'P',
-                  style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                  bill.patientName.isNotEmpty
+                      ? bill.patientName[0].toUpperCase()
+                      : 'P',
+                  style: GoogleFonts.inter(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
                 ),
               ),
               const SizedBox(width: 14),
@@ -799,7 +1386,10 @@ class _ModernBillDetailPanel extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       '${RxFormatters.formatPhone(bill.patientPhone)} · Dr. ${bill.doctorName}',
-                      style: GoogleFonts.inter(fontSize: 13, color: RxTokens.textMuted),
+                      style: GoogleFonts.inter(
+                        fontSize: 13,
+                        color: RxTokens.textMuted,
+                      ),
                     ),
                   ],
                 ),
@@ -840,18 +1430,30 @@ class _ModernBillDetailPanel extends StatelessWidget {
                           children: [
                             Text(
                               it.name,
-                              style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600, color: RxTokens.textDark),
+                              style: GoogleFonts.inter(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                                color: RxTokens.textDark,
+                              ),
                             ),
                             Text(
                               it.category.name.toUpperCase(),
-                              style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: RxTokens.textMuted),
+                              style: GoogleFonts.inter(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                                color: RxTokens.textMuted,
+                              ),
                             ),
                           ],
                         ),
                       ),
                       Text(
                         RxFormatters.formatCurrency(it.amount),
-                        style: GoogleFonts.firaCode(fontSize: 14, fontWeight: FontWeight.w600, color: RxTokens.textDark),
+                        style: GoogleFonts.firaCode(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: RxTokens.textDark,
+                        ),
                       ),
                     ],
                   ),
@@ -863,7 +1465,11 @@ class _ModernBillDetailPanel extends StatelessWidget {
                 children: [
                   Text(
                     'TOTAL DUE',
-                    style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w800, color: RxTokens.textDark),
+                    style: GoogleFonts.inter(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w800,
+                      color: RxTokens.textDark,
+                    ),
                   ),
                   Text(
                     RxFormatters.formatCurrency(bill.totalAmount),
@@ -891,7 +1497,11 @@ class _ModernBillDetailPanel extends StatelessWidget {
             ),
             child: Row(
               children: [
-                const Icon(Icons.hourglass_top_rounded, color: Color(0xFFB45309), size: 22),
+                const Icon(
+                  Icons.hourglass_top_rounded,
+                  color: Color(0xFFB45309),
+                  size: 22,
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -908,7 +1518,10 @@ class _ModernBillDetailPanel extends StatelessWidget {
                       const SizedBox(height: 2),
                       Text(
                         'Dr. ${bill.doctorName} must approve this bill before it can be collected, stored in patient details, or sent to the patient.',
-                        style: GoogleFonts.inter(fontSize: 12.5, color: const Color(0xFFB45309)),
+                        style: GoogleFonts.inter(
+                          fontSize: 12.5,
+                          color: const Color(0xFFB45309),
+                        ),
                       ),
                     ],
                   ),
@@ -926,7 +1539,11 @@ class _ModernBillDetailPanel extends StatelessWidget {
             ),
             child: Row(
               children: [
-                const Icon(Icons.cancel_outlined, color: Color(0xFFDC2626), size: 22),
+                const Icon(
+                  Icons.cancel_outlined,
+                  color: Color(0xFFDC2626),
+                  size: 22,
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -943,7 +1560,10 @@ class _ModernBillDetailPanel extends StatelessWidget {
                       const SizedBox(height: 2),
                       Text(
                         'Reason: "${bill.rejectionReason ?? 'No reason provided'}". Please verify charges with the doctor.',
-                        style: GoogleFonts.inter(fontSize: 12.5, color: const Color(0xFFB91C1C)),
+                        style: GoogleFonts.inter(
+                          fontSize: 12.5,
+                          color: const Color(0xFFB91C1C),
+                        ),
                       ),
                     ],
                   ),
@@ -952,45 +1572,97 @@ class _ModernBillDetailPanel extends StatelessWidget {
             ),
           ),
         ] else ...[
-          Row(
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
             children: [
-              if (bill.isPending) ...[
-                RxPrimaryButton(
-                  label: 'Mark as Paid',
-                  icon: Icons.check_circle_outline_rounded,
-                  height: 42,
-                  onPressed: onMarkAsPaid,
+              RxPrimaryButton(
+                label: bill.isPaid ? 'Mark Pending' : 'Mark as Paid',
+                icon: bill.isPaid
+                    ? Icons.undo_rounded
+                    : Icons.check_circle_outline_rounded,
+                height: 42,
+                onPressed: onMarkAsPaid,
+              ),
+              Tooltip(
+                message: bill.sentToPatient
+                    ? 'Sent to Patient ✓'
+                    : 'Send to Patient',
+                child: IconButton(
+                  style: IconButton.styleFrom(
+                    backgroundColor: bill.sentToPatient
+                        ? const Color(0xFFDCFCE7)
+                        : RxTokens.primaryBlue,
+                    foregroundColor: bill.sentToPatient
+                        ? const Color(0xFF15803D)
+                        : Colors.white,
+                    padding: const EdgeInsets.all(11),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                  icon: Icon(
+                    bill.sentToPatient
+                        ? Icons.check_rounded
+                        : Icons.share_rounded,
+                    size: 18,
+                  ),
+                  onPressed: onToggleSendToPatient,
                 ),
-                const SizedBox(width: 10),
-              ],
+              ),
               ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: RxTokens.inputFill,
                   elevation: 0,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 12,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                 ),
-                icon: const Icon(Icons.print_outlined, size: 18, color: RxTokens.textDark),
+                icon: const Icon(
+                  Icons.share_outlined,
+                  size: 18,
+                  color: RxTokens.primaryBlue,
+                ),
+                label: Text(
+                  'Share PDF',
+                  style: GoogleFonts.inter(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: RxTokens.primaryBlue,
+                  ),
+                ),
+                onPressed: onSharePdf,
+              ),
+              ElevatedButton.icon(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: RxTokens.inputFill,
+                  elevation: 0,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 12,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+                icon: const Icon(
+                  Icons.print_outlined,
+                  size: 18,
+                  color: RxTokens.textDark,
+                ),
                 label: Text(
                   'Print Receipt',
-                  style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: RxTokens.textDark),
+                  style: GoogleFonts.inter(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: RxTokens.textDark,
+                  ),
                 ),
                 onPressed: onPrint,
-              ),
-              const SizedBox(width: 10),
-              ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: RxTokens.inputFill,
-                  elevation: 0,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                ),
-                icon: const Icon(Icons.sms_outlined, size: 18, color: RxTokens.textDark),
-                label: Text(
-                  'Send SMS',
-                  style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: RxTokens.textDark),
-                ),
-                onPressed: onSendSms,
               ),
             ],
           ),
@@ -1015,7 +1687,9 @@ class _ModernBillDetailPanel extends StatelessWidget {
       );
     }
     if (bill.isPaid) {
-      final mStr = bill.paymentMethod != null ? ' · ${bill.paymentMethod!.name.toUpperCase()}' : '';
+      final mStr = bill.paymentMethod != null
+          ? ' · ${bill.paymentMethod!.name.toUpperCase()}'
+          : '';
       return RxStatusBadge(
         label: 'PAID$mStr',
         bgColor: const Color(0xFFDCFCE7),
@@ -1048,7 +1722,12 @@ class _CreateBillEditorState extends ConsumerState<_CreateBillEditor> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final config = ref.read(clinicConfigStreamProvider).value;
-      if (config != null && config.doctors.isNotEmpty) {
+      final scopeDocId = ref.read(receptionistDoctorScopeProvider).doctorId;
+      if (scopeDocId != null && scopeDocId.isNotEmpty) {
+        setState(() {
+          _selectedDoctorId = scopeDocId;
+        });
+      } else if (config != null && config.doctors.isNotEmpty) {
         setState(() {
           _selectedDoctorId = config.doctors.first.id;
         });
@@ -1057,6 +1736,18 @@ class _CreateBillEditorState extends ConsumerState<_CreateBillEditor> {
   }
 
   void _addItem(BillCategory cat, String name, double amount) {
+    if (BillLineItemDeduplicator.containsName(
+      _items.map((i) => i.name),
+      name,
+    )) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('"$name" is already added to this bill'),
+          duration: const Duration(seconds: 2),
+        ),
+      );
+      return;
+    }
     setState(() {
       _items.add(
         BillLineItem(
@@ -1079,10 +1770,33 @@ class _CreateBillEditorState extends ConsumerState<_CreateBillEditor> {
   }
 
   Future<void> _saveBill() async {
-    if (_selectedPatient == null || _selectedDoctorId == null || _items.isEmpty) return;
+    if (_selectedPatient == null ||
+        _selectedDoctorId == null ||
+        _items.isEmpty) {
+      return;
+    }
 
-    final config = ref.read(clinicConfigStreamProvider).value ?? const ClinicConfig();
-    final doc = config.doctors.firstWhere((d) => d.id == _selectedDoctorId, orElse: () => config.doctors.first);
+    final duplicate = BillLineItemDeduplicator.findFirstDuplicate(
+      _items.map((i) => i.name),
+    );
+    if (duplicate != null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Duplicate item "$duplicate" is not allowed. Please remove or rename it.',
+          ),
+          backgroundColor: const Color(0xFFDC2626),
+        ),
+      );
+      return;
+    }
+
+    final config =
+        ref.read(clinicConfigStreamProvider).value ?? const ClinicConfig();
+    final doc = config.doctors.firstWhere(
+      (d) => d.id == _selectedDoctorId,
+      orElse: () => config.doctors.first,
+    );
     final todayYMD = DateTime.now().toIso8601String().split('T')[0];
 
     final billingService = ref.read(billingServiceProvider);
@@ -1109,10 +1823,14 @@ class _CreateBillEditorState extends ConsumerState<_CreateBillEditor> {
     );
 
     await billingService.createBill(newBill);
-    await ref.read(doctorBillingServiceProvider).sendBillForDoctorReview(bill: newBill);
+    await ref
+        .read(doctorBillingServiceProvider)
+        .sendBillForDoctorReview(bill: newBill);
 
     if (_items.any((i) => i.category == BillCategory.registration)) {
-      await ref.read(patientsRepositoryProvider).markRegistrationFeeBilled(_selectedPatient!.id);
+      await ref
+          .read(patientsRepositoryProvider)
+          .markRegistrationFeeBilled(_selectedPatient!.id);
     }
 
     if (mounted) {
@@ -1128,7 +1846,8 @@ class _CreateBillEditorState extends ConsumerState<_CreateBillEditor> {
 
   @override
   Widget build(BuildContext context) {
-    final config = ref.watch(clinicConfigStreamProvider).value ?? const ClinicConfig();
+    final config =
+        ref.watch(clinicConfigStreamProvider).value ?? const ClinicConfig();
     final allPatients = ref.watch(patientsStreamProvider).value ?? [];
 
     return Padding(
@@ -1159,12 +1878,18 @@ class _CreateBillEditorState extends ConsumerState<_CreateBillEditor> {
                   const SizedBox(height: 2),
                   Text(
                     'Itemize clinic fees & consultation charges',
-                    style: GoogleFonts.inter(fontSize: 13, color: RxTokens.textMuted),
+                    style: GoogleFonts.inter(
+                      fontSize: 13,
+                      color: RxTokens.textMuted,
+                    ),
                   ),
                 ],
               ),
               IconButton(
-                icon: const Icon(Icons.close_rounded, color: RxTokens.textMuted),
+                icon: const Icon(
+                  Icons.close_rounded,
+                  color: RxTokens.textMuted,
+                ),
                 onPressed: () => Navigator.of(context).pop(),
               ),
             ],
@@ -1181,15 +1906,25 @@ class _CreateBillEditorState extends ConsumerState<_CreateBillEditor> {
                   // Patient selection
                   Text(
                     'Patient *',
-                    style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: RxTokens.textLabel),
+                    style: GoogleFonts.inter(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: RxTokens.textLabel,
+                    ),
                   ),
                   const SizedBox(height: 6),
                   if (_selectedPatient == null) ...[
                     RxInputContainer(
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 2,
+                      ),
                       child: DropdownButtonFormField<PatientRx>(
                         isExpanded: true,
-                        icon: const Icon(Icons.keyboard_arrow_down_rounded, color: RxTokens.textMuted),
+                        icon: const Icon(
+                          Icons.keyboard_arrow_down_rounded,
+                          color: RxTokens.textMuted,
+                        ),
                         decoration: const InputDecoration(
                           hintText: 'Select registered patient...',
                           border: InputBorder.none,
@@ -1199,16 +1934,26 @@ class _CreateBillEditorState extends ConsumerState<_CreateBillEditor> {
                         items: allPatients.map((p) {
                           return DropdownMenuItem(
                             value: p,
-                            child: Text('${p.name} (${RxFormatters.formatPhone(p.phone)})'),
+                            child: Text(
+                              '${p.name} (${RxFormatters.formatPhone(p.phone)})',
+                            ),
                           );
                         }).toList(),
                         onChanged: (p) {
                           setState(() {
                             _selectedPatient = p;
                             if (_items.isEmpty) {
-                              _addItem(BillCategory.consultation, 'Consultation Fee', config.fees.consultationOrthopaedics);
+                              _addItem(
+                                BillCategory.consultation,
+                                'Consultation Fee',
+                                config.fees.consultationOrthopaedics,
+                              );
                               if (p != null && !p.registrationFeeBilled) {
-                                _addItem(BillCategory.registration, 'First Visit Registration', config.fees.registration);
+                                _addItem(
+                                  BillCategory.registration,
+                                  'First Visit Registration',
+                                  config.fees.registration,
+                                );
                               }
                             }
                           });
@@ -1228,8 +1973,13 @@ class _CreateBillEditorState extends ConsumerState<_CreateBillEditor> {
                             radius: 18,
                             backgroundColor: RxTokens.primaryBlue,
                             child: Text(
-                              _selectedPatient!.name.isNotEmpty ? _selectedPatient!.name[0] : 'P',
-                              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                              _selectedPatient!.name.isNotEmpty
+                                  ? _selectedPatient!.name[0]
+                                  : 'P',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
                           const SizedBox(width: 12),
@@ -1246,17 +1996,26 @@ class _CreateBillEditorState extends ConsumerState<_CreateBillEditor> {
                                   ),
                                 ),
                                 Text(
-                                  RxFormatters.formatPhone(_selectedPatient!.phone),
-                                  style: GoogleFonts.inter(fontSize: 12.5, color: RxTokens.textMuted),
+                                  RxFormatters.formatPhone(
+                                    _selectedPatient!.phone,
+                                  ),
+                                  style: GoogleFonts.inter(
+                                    fontSize: 12.5,
+                                    color: RxTokens.textMuted,
+                                  ),
                                 ),
                               ],
                             ),
                           ),
                           TextButton(
-                            onPressed: () => setState(() => _selectedPatient = null),
+                            onPressed: () =>
+                                setState(() => _selectedPatient = null),
                             child: Text(
                               'Change',
-                              style: GoogleFonts.inter(fontWeight: FontWeight.w600, color: RxTokens.primaryBlue),
+                              style: GoogleFonts.inter(
+                                fontWeight: FontWeight.w600,
+                                color: RxTokens.primaryBlue,
+                              ),
                             ),
                           ),
                         ],
@@ -1268,21 +2027,34 @@ class _CreateBillEditorState extends ConsumerState<_CreateBillEditor> {
                   // Doctor selection
                   Text(
                     'Consulting Doctor *',
-                    style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: RxTokens.textLabel),
+                    style: GoogleFonts.inter(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: RxTokens.textLabel,
+                    ),
                   ),
                   const SizedBox(height: 6),
                   RxInputContainer(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 2,
+                    ),
                     child: DropdownButtonFormField<String>(
                       initialValue: _selectedDoctorId,
-                      icon: const Icon(Icons.keyboard_arrow_down_rounded, color: RxTokens.textMuted),
+                      icon: const Icon(
+                        Icons.keyboard_arrow_down_rounded,
+                        color: RxTokens.textMuted,
+                      ),
                       decoration: const InputDecoration(
                         border: InputBorder.none,
                         isDense: true,
                         contentPadding: EdgeInsets.symmetric(vertical: 10),
                       ),
                       items: config.doctors.map((d) {
-                        return DropdownMenuItem(value: d.id, child: Text(d.name));
+                        return DropdownMenuItem(
+                          value: d.id,
+                          child: Text(d.name),
+                        );
                       }).toList(),
                       onChanged: (v) => setState(() => _selectedDoctorId = v),
                     ),
@@ -1292,37 +2064,69 @@ class _CreateBillEditorState extends ConsumerState<_CreateBillEditor> {
                   // Quick Add Category Pills
                   Text(
                     'Quick Add Items:',
-                    style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: RxTokens.textLabel),
+                    style: GoogleFonts.inter(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: RxTokens.textLabel,
+                    ),
                   ),
                   const SizedBox(height: 8),
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
                     children: [
-                      if (_selectedPatient != null && !_selectedPatient!.registrationFeeBilled && !_items.any((i) => i.category == BillCategory.registration))
+                      if (_selectedPatient != null &&
+                          !_selectedPatient!.registrationFeeBilled &&
+                          !_items.any(
+                            (i) => i.category == BillCategory.registration,
+                          ))
                         _buildQuickAddChip(
                           'Registration (₹${config.fees.registration.toInt()})',
-                          () => _addItem(BillCategory.registration, 'First Visit Registration', config.fees.registration),
+                          () => _addItem(
+                            BillCategory.registration,
+                            'First Visit Registration',
+                            config.fees.registration,
+                          ),
                         ),
                       _buildQuickAddChip(
                         'Consultation (₹${config.fees.consultationOrthopaedics.toInt()})',
-                        () => _addItem(BillCategory.consultation, 'Consultation Fee', config.fees.consultationOrthopaedics),
+                        () => _addItem(
+                          BillCategory.consultation,
+                          'Consultation Fee',
+                          config.fees.consultationOrthopaedics,
+                        ),
                       ),
                       _buildQuickAddChip(
                         'Procedure (₹${config.fees.procedure.toInt()})',
-                        () => _addItem(BillCategory.procedure, 'Dressing / Minor Procedure', config.fees.procedure),
+                        () => _addItem(
+                          BillCategory.procedure,
+                          'Dressing / Minor Procedure',
+                          config.fees.procedure,
+                        ),
                       ),
                       _buildQuickAddChip(
                         'X-Ray (₹${config.fees.xray.toInt()})',
-                        () => _addItem(BillCategory.xray, 'X-Ray Standing View', config.fees.xray),
+                        () => _addItem(
+                          BillCategory.xray,
+                          'X-Ray Standing View',
+                          config.fees.xray,
+                        ),
                       ),
                       _buildQuickAddChip(
                         'Medicine Fee',
-                        () => _addItem(BillCategory.medicine, 'Prescription Medicines', 350.0),
+                        () => _addItem(
+                          BillCategory.medicine,
+                          'Prescription Medicines',
+                          350.0,
+                        ),
                       ),
                       _buildQuickAddChip(
                         'Custom Item',
-                        () => _addItem(BillCategory.others, 'Additional Service', 100.0),
+                        () => _addItem(
+                          BillCategory.others,
+                          'Additional Service',
+                          100.0,
+                        ),
                       ),
                     ],
                   ),
@@ -1355,23 +2159,36 @@ class _CreateBillEditorState extends ConsumerState<_CreateBillEditor> {
                   if (_items.isEmpty)
                     Container(
                       width: double.infinity,
-                      padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 24,
+                        horizontal: 16,
+                      ),
                       decoration: BoxDecoration(
                         color: RxTokens.inputFill,
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Column(
                         children: [
-                          const Icon(Icons.playlist_add_rounded, size: 36, color: RxTokens.textHint),
+                          const Icon(
+                            Icons.playlist_add_rounded,
+                            size: 36,
+                            color: RxTokens.textHint,
+                          ),
                           const SizedBox(height: 8),
                           Text(
                             'No items added yet',
-                            style: GoogleFonts.inter(fontWeight: FontWeight.w600, color: RxTokens.textDark),
+                            style: GoogleFonts.inter(
+                              fontWeight: FontWeight.w600,
+                              color: RxTokens.textDark,
+                            ),
                           ),
                           const SizedBox(height: 4),
                           Text(
                             'Tap the quick add category chips above to populate items.',
-                            style: GoogleFonts.inter(fontSize: 13, color: RxTokens.textMuted),
+                            style: GoogleFonts.inter(
+                              fontSize: 13,
+                              color: RxTokens.textMuted,
+                            ),
                             textAlign: TextAlign.center,
                           ),
                         ],
@@ -1393,11 +2210,17 @@ class _CreateBillEditorState extends ConsumerState<_CreateBillEditor> {
                               flex: 3,
                               child: TextFormField(
                                 initialValue: item.name,
-                                style: GoogleFonts.inter(fontSize: 13.5, color: RxTokens.textDark),
+                                style: GoogleFonts.inter(
+                                  fontSize: 13.5,
+                                  color: RxTokens.textDark,
+                                ),
                                 decoration: const InputDecoration(
                                   border: InputBorder.none,
                                   isDense: true,
-                                  contentPadding: EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                                  contentPadding: EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 8,
+                                  ),
                                 ),
                                 onChanged: (val) {
                                   _items[idx] = item.copyWith(name: val);
@@ -1410,12 +2233,19 @@ class _CreateBillEditorState extends ConsumerState<_CreateBillEditor> {
                               child: TextFormField(
                                 initialValue: item.amount.toStringAsFixed(0),
                                 keyboardType: TextInputType.number,
-                                style: GoogleFonts.inter(fontSize: 13.5, fontWeight: FontWeight.w600, color: RxTokens.textDark),
+                                style: GoogleFonts.inter(
+                                  fontSize: 13.5,
+                                  fontWeight: FontWeight.w600,
+                                  color: RxTokens.textDark,
+                                ),
                                 decoration: const InputDecoration(
                                   prefixText: '₹ ',
                                   border: InputBorder.none,
                                   isDense: true,
-                                  contentPadding: EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                                  contentPadding: EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 8,
+                                  ),
                                 ),
                                 onChanged: (val) {
                                   final amt = double.tryParse(val) ?? 0;
@@ -1426,7 +2256,11 @@ class _CreateBillEditorState extends ConsumerState<_CreateBillEditor> {
                               ),
                             ),
                             IconButton(
-                              icon: const Icon(Icons.delete_outline_rounded, color: Color(0xFFEF4444), size: 18),
+                              icon: const Icon(
+                                Icons.delete_outline_rounded,
+                                color: Color(0xFFEF4444),
+                                size: 18,
+                              ),
                               onPressed: () {
                                 setState(() => _items.removeAt(idx));
                               },
@@ -1444,13 +2278,19 @@ class _CreateBillEditorState extends ConsumerState<_CreateBillEditor> {
           const SizedBox(height: 14),
 
           // Footer
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Column(
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final isNarrow = constraints.maxWidth < 380;
+              final totalCol = Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Total Bill Amount', style: GoogleFonts.inter(fontSize: 12, color: RxTokens.textMuted)),
+                  Text(
+                    'Total Bill Amount',
+                    style: GoogleFonts.inter(
+                      fontSize: 12,
+                      color: RxTokens.textMuted,
+                    ),
+                  ),
                   Text(
                     RxFormatters.formatCurrency(_totalAmount),
                     style: GoogleFonts.firaCode(
@@ -1460,15 +2300,36 @@ class _CreateBillEditorState extends ConsumerState<_CreateBillEditor> {
                     ),
                   ),
                 ],
-              ),
-              RxPrimaryButton(
+              );
+              final submitBtn = RxPrimaryButton(
                 label: 'Send to Doctor for Review',
                 icon: Icons.send_rounded,
-                onPressed: _selectedPatient != null && _items.isNotEmpty && _totalAmount > 0
+                onPressed:
+                    _selectedPatient != null &&
+                        _items.isNotEmpty &&
+                        _totalAmount > 0
                     ? _saveBill
                     : null,
-              ),
-            ],
+              );
+              if (isNarrow) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    totalCol,
+                    const SizedBox(height: 10),
+                    submitBtn,
+                  ],
+                );
+              }
+              return Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  totalCol,
+                  const SizedBox(width: 12),
+                  Flexible(child: submitBtn),
+                ],
+              );
+            },
           ),
         ],
       ),
@@ -1488,7 +2349,11 @@ class _CreateBillEditorState extends ConsumerState<_CreateBillEditor> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.add_rounded, size: 16, color: RxTokens.primaryBlue),
+            const Icon(
+              Icons.add_rounded,
+              size: 16,
+              color: RxTokens.primaryBlue,
+            ),
             const SizedBox(width: 4),
             Text(
               label,

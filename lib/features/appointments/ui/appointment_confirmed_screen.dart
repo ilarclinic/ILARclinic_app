@@ -222,16 +222,19 @@ class _AppointmentConfirmedScreenState
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 24, top: 2),
-                      child: Text(
-                        apt.locationAddress,
-                        style: AppTextStyles.caption.copyWith(
-                          fontSize: 11.5,
-                          color: AppColors.textMuted,
+                    if (apt.locationAddress.isNotEmpty &&
+                        apt.locationAddress != apt.locationName &&
+                        !apt.locationAddress.startsWith('http'))
+                      Padding(
+                        padding: const EdgeInsets.only(left: 24, top: 2),
+                        child: Text(
+                          apt.locationAddress,
+                          style: AppTextStyles.caption.copyWith(
+                            fontSize: 11.5,
+                            color: AppColors.textMuted,
+                          ),
                         ),
                       ),
-                    ),
                     const SizedBox(height: 6),
                     InfoRow(
                       icon: Icons.badge_outlined,

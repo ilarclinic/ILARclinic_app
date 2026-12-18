@@ -8,7 +8,6 @@ abstract class BillsRepository {
   Future<BillRx> createBill(BillRx bill);
   Future<void> updateItems(String billId, List<BillLineItem> items);
   Future<void> markAsPaid(String billId, PaymentMethod method);
-  Future<void> markSmsSent(String billId);
   Future<void> markSeen(String billId);
   Future<BillRx?> getById(String billId);
   Future<void> deleteBill(String billId);
@@ -18,6 +17,7 @@ abstract class BillsRepository {
     String? rejectionReason,
     bool? storedInPatient,
   });
+  Future<void> setSentToPatient(String billId, bool sent);
   Future<void> clear();
 }
 
@@ -119,15 +119,6 @@ class InMemoryBillsRepository implements BillsRepository {
   }
 
   @override
-  Future<void> markSmsSent(String billId) async {
-    final idx = _bills.indexWhere((b) => b.id == billId);
-    if (idx >= 0) {
-      _bills[idx] = _bills[idx].copyWith(smsSent: true);
-      _emit();
-    }
-  }
-
-  @override
   Future<void> markSeen(String billId) async {
     final idx = _bills.indexWhere((b) => b.id == billId);
     if (idx >= 0 && !_bills[idx].isSeenByReceptionist) {
@@ -163,6 +154,18 @@ class InMemoryBillsRepository implements BillsRepository {
         reviewStatus: reviewStatus,
         rejectionReason: rejectionReason,
         storedInPatient: storedInPatient ?? _bills[idx].storedInPatient,
+      );
+      _emit();
+    }
+  }
+
+  @override
+  Future<void> setSentToPatient(String billId, bool sent) async {
+    final idx = _bills.indexWhere((b) => b.id == billId);
+    if (idx >= 0) {
+      _bills[idx] = _bills[idx].copyWith(
+        sentToPatient: sent,
+        storedInPatient: sent ? true : _bills[idx].storedInPatient,
       );
       _emit();
     }

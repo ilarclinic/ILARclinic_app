@@ -20,11 +20,10 @@ void main() {
       expect(l10nEn.markAllRead, 'Mark all read');
       expect(l10nEn.markReadShort, 'Mark read');
 
-      expect(l10nEn.records, 'Medical Records');
+      expect(l10nEn.records, 'Prescriptions');
       expect(l10nEn.prescriptionsTab, 'Prescriptions');
-      expect(l10nEn.reportsTab, 'Reports');
-      expect(l10nEn.deleteMinsLeft(5), 'Delete (5m left)');
-      expect(l10nEn.lockedDoctorOnly, 'Locked (Doctor only)');
+      expect(l10nEn.shareAsPdf, 'Share as PDF');
+      expect(l10nEn.logout, 'Logout');
 
       expect(l10nEn.profileTitle, 'My Profile');
       expect(l10nEn.preferredLanguage, 'Preferred Language');
@@ -44,11 +43,10 @@ void main() {
       expect(l10nTa.markAllRead, 'அனைத்தும் படித்ததாக குறி');
       expect(l10nTa.markReadShort, 'படித்தவை');
 
-      expect(l10nTa.records, 'மருத்துவ ஆவணங்கள்');
+      expect(l10nTa.records, 'மருந்துச் சீட்டுகள்');
       expect(l10nTa.prescriptionsTab, 'மருந்துச் சீட்டுகள்');
-      expect(l10nTa.reportsTab, 'ஆய்வு அறிக்கைகள்');
-      expect(l10nTa.deleteMinsLeft(3), 'நீக்கலாம் (3 நிமி)');
-      expect(l10nTa.lockedDoctorOnly, 'பூட்டப்பட்டது (மருத்துவர் மட்டும்)');
+      expect(l10nTa.shareAsPdf, 'PDF ஆக பகிரவும்');
+      expect(l10nTa.logout, 'வெளியேறு');
 
       expect(l10nTa.profileTitle, 'என் சுயவிவரம்');
       expect(l10nTa.preferredLanguage, 'விருப்பமான மொழி');

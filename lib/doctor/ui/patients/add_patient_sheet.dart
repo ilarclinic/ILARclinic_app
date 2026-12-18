@@ -1,14 +1,9 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:file_picker/file_picker.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../../core/models/record_model.dart';
-import '../../../core/providers/records_provider.dart';
-import '../../../core/services/firestore_collections.dart';
+import '../../../shared/widgets/center_loading_overlay.dart';
 import '../../../receptionist/data/models/patient_rx.dart';
 import '../../../receptionist/providers/receptionist_providers.dart';
 import '../../../receptionist/ui/shared/rx_ui.dart';
@@ -18,17 +13,15 @@ import '../../providers/doctor_session_provider.dart';
 class AddPatientResult {
   final PatientRx patient;
   final String? initialComplaint;
-  final List<MedicalReport> reports;
 
   const AddPatientResult({
     required this.patient,
     this.initialComplaint,
-    this.reports = const [],
   });
 }
 
 /// Slide-up bottom sheet allowing doctors to register new patients directly
-/// and optionally attach initial reports and consultation complaints.
+/// and optionally attach consultation complaints.
 class AddPatientSheet extends ConsumerStatefulWidget {
   const AddPatientSheet({super.key});
 
@@ -63,8 +56,6 @@ class _AddPatientSheetState extends ConsumerState<AddPatientSheet> {
   String? _phoneError;
   String? _nameError;
   String? _ageError;
-
-  final List<MedicalReport> _reports = [];
 
   @override
   void dispose() {
@@ -117,53 +108,6 @@ class _AddPatientSheetState extends ConsumerState<AddPatientSheet> {
         _phoneError = 'Patient with this number already exists';
       }
     });
-  }
-
-  Future<void> _pickReports() async {
-    try {
-      final result = await FilePicker.platform.pickFiles(
-        type: FileType.custom,
-        allowedExtensions: ['pdf', 'png', 'jpg', 'jpeg', 'heic'],
-        allowMultiple: true,
-        withData: true,
-      );
-
-      if (result == null || result.files.isEmpty) return;
-
-      for (final file in result.files) {
-        if (file.size > 10 * 1024 * 1024) {
-          if (mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('${file.name} exceeds 10 MB limit')),
-            );
-          }
-          continue;
-        }
-
-        final ext = file.extension ?? 'pdf';
-        final initialName = file.name.replaceAll('.$ext', '');
-
-        final report = MedicalReport(
-          id: 'REP-${DateTime.now().millisecondsSinceEpoch}-${_reports.length}',
-          name: '$initialName.$ext',
-          extension: ext.toLowerCase(),
-          uploadedAt: DateTime.now(),
-          fileSizeBytes: file.size,
-          localPath: kIsWeb ? '' : (file.path ?? ''),
-          status: UploadStatus.success,
-        );
-
-        setState(() {
-          _reports.add(report);
-        });
-      }
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error picking files: $e')),
-        );
-      }
-    }
   }
 
   Future<void> _submit() async {
@@ -224,27 +168,11 @@ class _AddPatientSheetState extends ConsumerState<AddPatientSheet> {
 
       // 1. Save patient to repository (Firestore + memory)
       final repo = ref.read(patientsRepositoryProvider);
-      await repo.upsert(patient);
-
-      // 2. Associate and save any picked medical reports
-      final savedReports = <MedicalReport>[];
-      for (final r in _reports) {
-        final linkedReport = r.copyWith(
-          patientId: patient.id,
-          doctorId: r.doctorId ?? doctor.id,
-          doctorName: r.doctorName ?? 'Dr. ${doctor.name}',
-        );
-        savedReports.add(linkedReport);
-        ref.read(reportsProvider.notifier).addReport(linkedReport);
-
-        // Firestore sync if connected
-        try {
-          await FirebaseFirestore.instance
-              .collection(FirestoreCollections.medicalReports)
-              .doc(linkedReport.id)
-              .set(linkedReport.toJson(), SetOptions(merge: true));
-        } catch (_) {}
-      }
+      await CenterLoadingOverlay.run(
+        context,
+        () => repo.upsert(patient),
+        message: 'Creating patient...',
+      );
 
       if (!mounted) return;
 
@@ -254,7 +182,6 @@ class _AddPatientSheetState extends ConsumerState<AddPatientSheet> {
           initialComplaint: _complaintCtrl.text.trim().isNotEmpty
               ? _complaintCtrl.text.trim()
               : null,
-          reports: savedReports,
         ),
       );
     } catch (e) {
@@ -688,91 +615,6 @@ class _AddPatientSheetState extends ConsumerState<AddPatientSheet> {
                     ),
                   ),
 
-                  const SizedBox(height: 16),
-
-                  // 6. Medical Reports / Attachments (Optional)
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      _buildFieldLabel('Attach Medical Reports (Optional)'),
-                      OutlinedButton.icon(
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: RxTokens.primaryBlue,
-                          side: const BorderSide(
-                              color: Color(0xFFCBD5E1), width: 1),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 12, vertical: 6),
-                        ),
-                        onPressed: _pickReports,
-                        icon: const Icon(Icons.attach_file_rounded, size: 16),
-                        label: Text(
-                          'Upload Files',
-                          style: GoogleFonts.inter(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  if (_reports.isNotEmpty) ...[
-                    const SizedBox(height: 8),
-                    ..._reports.asMap().entries.map((entry) {
-                      final index = entry.key;
-                      final report = entry.value;
-                      return Container(
-                        margin: const EdgeInsets.only(bottom: 6),
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 12, vertical: 8),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFF8FAFC),
-                          borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: const Color(0xFFE2E8F0)),
-                        ),
-                        child: Row(
-                          children: [
-                            const Icon(Icons.description_rounded,
-                                size: 18, color: RxTokens.primaryBlue),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                report.name,
-                                style: GoogleFonts.inter(
-                                  fontSize: 12.5,
-                                  fontWeight: FontWeight.w600,
-                                  color: RxTokens.textDark,
-                                ),
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                            Text(
-                              report.formattedSize,
-                              style: GoogleFonts.inter(
-                                fontSize: 11,
-                                color: RxTokens.textMuted,
-                              ),
-                            ),
-                            const SizedBox(width: 6),
-                            InkWell(
-                              onTap: () {
-                                setState(() {
-                                  _reports.removeAt(index);
-                                });
-                              },
-                              child: const Icon(
-                                Icons.close_rounded,
-                                size: 16,
-                                color: Color(0xFFDC2626),
-                              ),
-                            ),
-                          ],
-                        ),
-                      );
-                    }),
-                  ],
                 ],
               ),
             ),

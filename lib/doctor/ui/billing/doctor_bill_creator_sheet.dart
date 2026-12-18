@@ -2,14 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../core/utils/bill_category_detector.dart';
+import '../../../core/utils/bill_line_item_deduplicator.dart';
+import '../../../shared/widgets/center_loading_overlay.dart';
 import '../../../receptionist/data/models/bill_rx.dart';
 import '../../../receptionist/data/models/patient_rx.dart';
 import '../../../receptionist/ui/breakpoints.dart';
 import '../../../receptionist/ui/shared/rx_formatters.dart';
 import '../../../receptionist/ui/shared/rx_ui.dart';
 import '../../providers/doctor_session_provider.dart';
-import '../../providers/patient_bills_provider.dart';
 import '../../services/doctor_billing_service.dart';
+import 'minimal_bill_item_row.dart';
 
 class DoctorBillCreatorSheet extends ConsumerStatefulWidget {
   final PatientRx patient;
@@ -25,12 +28,16 @@ class DoctorBillCreatorSheet extends ConsumerStatefulWidget {
       await showModalBottomSheet(
         context: context,
         isScrollControlled: true,
+        enableDrag: false,
         useSafeArea: true,
         backgroundColor: Colors.white,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
         ),
-        builder: (_) => DoctorBillCreatorSheet(patient: patient),
+        builder: (ctx) => SizedBox(
+          height: MediaQuery.sizeOf(ctx).height * 0.92,
+          child: DoctorBillCreatorSheet(patient: patient),
+        ),
       );
     } else {
       await showDialog(
@@ -120,29 +127,49 @@ class _DoctorBillCreatorSheetState extends ConsumerState<DoctorBillCreatorSheet>
       }
     }
 
+    final duplicate = BillLineItemDeduplicator.findFirstDuplicate(
+      _items.map((it) => it.nameCtrl.text),
+    );
+    if (duplicate != null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Duplicate item "$duplicate" is not allowed. Please remove or rename it.',
+          ),
+          backgroundColor: const Color(0xFFDC2626),
+        ),
+      );
+      return;
+    }
+
     setState(() => _isSaving = true);
     final doctor = ref.read(doctorSessionProvider);
 
     final lineItems = _items.map((it) {
+      final itemName = it.nameCtrl.text.trim();
       return BillLineItem(
         id: 'ITEM_${DateTime.now().microsecondsSinceEpoch}',
-        category: it.category,
-        name: it.nameCtrl.text.trim(),
+        category: BillCategoryDetector.detect(itemName),
+        name: itemName,
         amount: double.tryParse(it.amountCtrl.text.trim()) ?? 0.0,
       );
     }).toList();
 
     try {
-      await ref.read(doctorBillingServiceProvider).createManualDoctorBill(
-            patientId: widget.patient.id,
-            patientName: widget.patient.name,
-            patientPhone: widget.patient.phone,
-            doctorName: doctor.name,
-            doctorSpecialty: doctor.specialty,
-            items: lineItems,
-            paymentStatus: _status,
-            paymentMethod: _status == PaymentStatus.paid ? _method : null,
-          );
+      await CenterLoadingOverlay.run(
+        context,
+        () => ref.read(doctorBillingServiceProvider).createManualDoctorBill(
+              patientId: widget.patient.id,
+              patientName: widget.patient.name,
+              patientPhone: widget.patient.phone,
+              doctorName: doctor.name,
+              doctorSpecialty: doctor.specialty,
+              items: lineItems,
+              paymentStatus: _status,
+              paymentMethod: _status == PaymentStatus.paid ? _method : null,
+            ),
+        message: 'Saving bill...',
+      );
 
       if (mounted) {
         Navigator.of(context).pop();
@@ -197,7 +224,14 @@ class _DoctorBillCreatorSheetState extends ConsumerState<DoctorBillCreatorSheet>
         ],
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.all(isPhone ? 16 : 24),
+        physics: const AlwaysScrollableScrollPhysics(),
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        padding: EdgeInsets.fromLTRB(
+          isPhone ? 16 : 24,
+          isPhone ? 16 : 24,
+          isPhone ? 16 : 24,
+          40 + MediaQuery.viewInsetsOf(context).bottom,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -252,163 +286,6 @@ class _DoctorBillCreatorSheetState extends ConsumerState<DoctorBillCreatorSheet>
             ),
             const SizedBox(height: 20),
 
-            // ── Section 1: Existing Rx Consultation Bill Reference ───────
-            () {
-              final patientBills =
-                  ref.watch(patientBillsProvider(widget.patient.id));
-              final rxBills = patientBills
-                  .where((b) =>
-                      b.billSource == 'rx_generated' || b.prescriptionId != null)
-                  .toList();
-              if (rxBills.isEmpty) return const SizedBox.shrink();
-
-              final latestRxBill = rxBills.first;
-
-              return Container(
-                margin: const EdgeInsets.only(bottom: 20),
-                padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFF0FDF4),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0xFFBBF7D0)),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Row(
-                          children: [
-                            const Icon(Icons.receipt_long_rounded,
-                                size: 16, color: Color(0xFF16A34A)),
-                            const SizedBox(width: 6),
-                            Text(
-                              'Rx Consultation Bill (${latestRxBill.id})',
-                              style: GoogleFonts.inter(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w700,
-                                color: const Color(0xFF15803D),
-                              ),
-                            ),
-                          ],
-                        ),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 2),
-                          decoration: BoxDecoration(
-                            color: latestRxBill.isPaid
-                                ? const Color(0xFFDCFCE7)
-                                : const Color(0xFFFEF3C7),
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: Text(
-                            latestRxBill.isPaid ? 'PAID' : 'PENDING',
-                            style: GoogleFonts.inter(
-                              fontSize: 10,
-                              fontWeight: FontWeight.bold,
-                              color: latestRxBill.isPaid
-                                  ? const Color(0xFF166534)
-                                  : const Color(0xFF92400E),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                    ...latestRxBill.items.map(
-                      (item) => Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 2),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              '• ${item.name}',
-                              style: GoogleFonts.inter(
-                                fontSize: 12,
-                                color: const Color(0xFF334155),
-                              ),
-                            ),
-                            Text(
-                              RxFormatters.formatCurrency(item.amount),
-                              style: GoogleFonts.inter(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                                color: const Color(0xFF0F172A),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    const Divider(height: 14, color: Color(0xFFDCFCE7)),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'Prescription Total',
-                          style: GoogleFonts.inter(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: const Color(0xFF15803D),
-                          ),
-                        ),
-                        Text(
-                          RxFormatters.formatCurrency(latestRxBill.totalAmount),
-                          style: GoogleFonts.inter(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                            color: const Color(0xFF15803D),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: TextButton.icon(
-                        onPressed: () {
-                          setState(() {
-                            for (final rxItem in latestRxBill.items) {
-                              _items.add(_BillItemDraft(
-                                category: rxItem.category,
-                                nameCtrl: TextEditingController(text: rxItem.name),
-                                amountCtrl: TextEditingController(
-                                  text: rxItem.amount % 1 == 0
-                                      ? rxItem.amount.toInt().toString()
-                                      : rxItem.amount.toString(),
-                                ),
-                              ));
-                            }
-                          });
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Imported items from Rx Consultation Bill'),
-                              duration: Duration(seconds: 2),
-                            ),
-                          );
-                        },
-                        icon: const Icon(Icons.copy_rounded, size: 14, color: Color(0xFF16A34A)),
-                        label: Text(
-                          'Import Items into Bill',
-                          style: GoogleFonts.inter(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: const Color(0xFF16A34A),
-                          ),
-                        ),
-                        style: TextButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                          backgroundColor: const Color(0xFFDCFCE7),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              );
-            }(),
-
             // Line items header
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -428,83 +305,42 @@ class _DoctorBillCreatorSheetState extends ConsumerState<DoctorBillCreatorSheet>
                 ),
               ],
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 6),
+            QuickBillPresetChips(
+              onPresetTap: (name, amount) {
+                if (BillLineItemDeduplicator.containsName(
+                  _items.map((it) => it.nameCtrl.text),
+                  name,
+                )) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('"$name" is already added to this bill'),
+                      duration: const Duration(seconds: 2),
+                    ),
+                  );
+                  return;
+                }
+                setState(() {
+                  _items.add(
+                    _BillItemDraft(
+                      category: BillCategoryDetector.detect(name),
+                      nameCtrl: TextEditingController(text: name),
+                      amountCtrl: TextEditingController(text: amount),
+                    ),
+                  );
+                });
+              },
+            ),
+            const SizedBox(height: 10),
 
             ...List.generate(_items.length, (idx) {
               final draft = _items[idx];
-              return Container(
-                margin: const EdgeInsets.only(bottom: 12),
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
-                ),
-                child: Column(
-                  children: [
-                    Row(
-                      children: [
-                        // Category Dropdown
-                        Expanded(
-                          flex: isPhone ? 5 : 4,
-                          child: DropdownButtonFormField<BillCategory>(
-                            initialValue: draft.category,
-                            decoration: InputDecoration(
-                              labelText: 'Category',
-                              contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-                            ),
-                            items: BillCategory.values.map((cat) {
-                              return DropdownMenuItem(
-                                value: cat,
-                                child: Text(
-                                  cat.name[0].toUpperCase() + cat.name.substring(1),
-                                  style: GoogleFonts.inter(fontSize: 13),
-                                ),
-                              );
-                            }).toList(),
-                            onChanged: (val) {
-                              if (val != null) setState(() => draft.category = val);
-                            },
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        // Amount input
-                        Expanded(
-                          flex: 3,
-                          child: TextFormField(
-                            controller: draft.amountCtrl,
-                            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                            decoration: InputDecoration(
-                              labelText: 'Amount (₹)',
-                              contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-                            ),
-                            onChanged: (_) => setState(() {}),
-                          ),
-                        ),
-                        if (_items.length > 1) ...[
-                          const SizedBox(width: 4),
-                          IconButton(
-                            icon: const Icon(Icons.delete_outline_rounded, color: Colors.redAccent, size: 20),
-                            onPressed: () => _removeItem(idx),
-                          ),
-                        ],
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    // Item Name
-                    TextFormField(
-                      controller: draft.nameCtrl,
-                      decoration: InputDecoration(
-                        labelText: 'Description / Item Name',
-                        hintText: 'e.g. Consultation, Blood Test, Dressing...',
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                        border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-                      ),
-                    ),
-                  ],
-                ),
+              return MinimalBillItemRow(
+                nameCtrl: draft.nameCtrl,
+                amountCtrl: draft.amountCtrl,
+                canDelete: _items.length > 1,
+                onDelete: () => _removeItem(idx),
+                onChanged: () => setState(() {}),
               );
             }),
             const SizedBox(height: 16),

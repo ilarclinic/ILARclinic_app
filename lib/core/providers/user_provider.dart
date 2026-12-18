@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../services/session_persistence_service.dart';
 
 /// User profile information stored in memory.
 class UserProfile {
@@ -90,10 +92,12 @@ class UserProfile {
 }
 
 class UserNotifier extends StateNotifier<UserProfile> {
-  UserNotifier() : super(UserProfile.empty);
+  UserNotifier([UserProfile? initialProfile])
+      : super(initialProfile ?? UserProfile.empty);
 
   void updateProfile(UserProfile profile) {
     state = profile;
+    unawaited(SessionPersistenceService.saveUserProfile(state));
   }
 
   void updateFromAuth({
@@ -114,9 +118,19 @@ class UserNotifier extends StateNotifier<UserProfile> {
       guardianName: guardianName,
       relationship: relationship,
     );
+    unawaited(SessionPersistenceService.saveUserProfile(state));
+  }
+
+  void reset() {
+    state = UserProfile.empty;
   }
 }
 
+final initialUserProfileProvider = Provider<UserProfile>((ref) {
+  return UserProfile.empty;
+});
+
 final userProvider = StateNotifierProvider<UserNotifier, UserProfile>((ref) {
-  return UserNotifier();
+  final initial = ref.watch(initialUserProfileProvider);
+  return UserNotifier(initial);
 });

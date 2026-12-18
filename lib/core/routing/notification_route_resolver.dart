@@ -20,6 +20,7 @@ class NotificationRouteResolver {
     '/doctor/notifications',
     '/doctor/patients',
     '/doctor/insights',
+    '/doctor/billing',
     '/doctor/pharmacy',
     '/doctor/promotions',
     '/doctor/profile',
@@ -128,9 +129,10 @@ class NotificationRouteResolver {
         final aptId = data?['appointmentId'];
         return aptId != null ? '/appointments/$aptId' : '/appointments';
       }
-      if (notifType == 'rx_issued' ||
-          notifType == 'report_uploaded' ||
-          notifType.startsWith('bill')) {
+      if (notifType.startsWith('bill')) {
+        return '/records?tab=1';
+      }
+      if (notifType == 'rx_issued' || notifType == 'report_uploaded') {
         return '/records';
       }
       return '/home';

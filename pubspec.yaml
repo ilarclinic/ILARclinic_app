@@ -1,7 +1,8 @@
 name: ilarclinic
 description: "ILAR Clinic - Patient Portal App"
 publish_to: 'none'
-version: 0.1.0+1
+version: 1.0.0+7
+
 
 environment:
   sdk: ^3.13.7
@@ -31,6 +32,8 @@ dependencies:
   flutter_local_notifications: ^18.0.1
   timezone: ^0.10.1
   http: ^1.6.0
+  shared_preferences: ^2.5.6
+  audioplayers: ^6.1.0
 
 dev_dependencies:
   flutter_test:
@@ -41,16 +44,18 @@ dev_dependencies:
 flutter_launcher_icons:
   android: "launcher_icon"
   ios: true
-  image_path: "assets/logo/ilar_clinic_logo_png_192x192.png"
+  image_path: "assets/logo/ilar_app_icon_source.jpg"
+  adaptive_icon_background: "#000000"
+  adaptive_icon_foreground: "assets/logo/ilar_app_icon_source.jpg"
   min_sdk_android: 21
   web:
     generate: true
-    image_path: "assets/logo/ilar_clinic_logo_png_192x192.png"
-    background_color: "#034DA2"
+    image_path: "assets/logo/ilar_app_icon_source.jpg"
+    background_color: "#000000"
     theme_color: "#034DA2"
   windows:
     generate: true
-    image_path: "assets/logo/ilar_clinic_logo_png_192x192.png"
+    image_path: "assets/logo/ilar_app_icon_source.jpg"
     icon_size: 48
 
 flutter:
@@ -60,4 +65,5 @@ flutter:
     - assets/lottie/
     - assets/docphoto/
     - assets/data/
+    - assets/dragon-studio-doorbell-chime-sfx-free-482878.mp3
     - assets/dragon-studio-doorbell-chime-sfx-free-482878.mp3

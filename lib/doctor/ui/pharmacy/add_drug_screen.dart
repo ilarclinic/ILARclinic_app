@@ -11,7 +11,14 @@ import '../../providers/doctor_providers.dart';
 import '../../providers/doctor_session_provider.dart';
 
 class AddDrugScreen extends ConsumerStatefulWidget {
-  const AddDrugScreen({super.key});
+  final String? defaultSpecialty;
+  final String returnRoute;
+
+  const AddDrugScreen({
+    super.key,
+    this.defaultSpecialty,
+    this.returnRoute = '/doctor/pharmacy',
+  });
 
   @override
   ConsumerState<AddDrugScreen> createState() => _AddDrugScreenState();
@@ -28,6 +35,7 @@ class _AddDrugScreenState extends ConsumerState<AddDrugScreen> {
   TextEditingController? _unitPriceCtrlField;
   TextEditingController? _stripPriceCtrlField;
   TextEditingController? _instructionsCtrlField;
+  TextEditingController? _brandAutocompleteCtrl;
   TextEditingController? _genericAutocompleteCtrl;
 
   TextEditingController get _brandNameCtrl =>
@@ -58,6 +66,9 @@ class _AddDrugScreenState extends ConsumerState<AddDrugScreen> {
     'Injection',
     'Ointment',
     'Drops',
+    'Pessary',
+    'Spray',
+    'Sachet',
   ];
 
   String _selectedSpecialty = 'general';
@@ -120,7 +131,7 @@ class _AddDrugScreenState extends ConsumerState<AddDrugScreen> {
     _instructionsCtrlField = TextEditingController();
 
     final doctor = ref.read(doctorSessionProvider);
-    _selectedSpecialty = doctor.specialtyGroup;
+    _selectedSpecialty = widget.defaultSpecialty ?? doctor.specialtyGroup;
     _selectedExpiryDate = DateTime.now().add(const Duration(days: 365));
   }
 
@@ -232,7 +243,11 @@ class _AddDrugScreenState extends ConsumerState<AddDrugScreen> {
           backgroundColor: const Color(0xFF10B981),
         ),
       );
-      context.pop();
+      if (context.canPop()) {
+        context.pop();
+      } else {
+        context.go(widget.returnRoute);
+      }
     }
   }
 
@@ -240,8 +255,13 @@ class _AddDrugScreenState extends ConsumerState<AddDrugScreen> {
   Widget build(BuildContext context) {
     final isPhone = RxBreakpoints.isPhone(context);
     final allMeds = ref.watch(allMedicinesWithCatalogueProvider);
-    final existingBrands = allMeds.map((m) => m.brandName).toSet().toList();
-    final existingGenerics = allMeds.map((m) => m.genericName).toSet().toList();
+    final genericMap = ref.watch(genericToBrandsMapProvider);
+    final existingBrands = ref.watch(allMedicineBrandNamesProvider);
+    final existingGenerics = ref.watch(allMedicineGenericNamesProvider);
+    final currentGenericKey = _genericNameCtrl.text.trim().toLowerCase();
+    final matchingBrandsForGeneric = currentGenericKey.isNotEmpty
+        ? (genericMap[currentGenericKey] ?? const <MedicineRx>[]).take(8).toList()
+        : const <MedicineRx>[];
 
     return Scaffold(
       backgroundColor: RxTokens.canvasColor,
@@ -304,21 +324,26 @@ class _AddDrugScreenState extends ConsumerState<AddDrugScreen> {
                               if (query.isEmpty) {
                                 return const Iterable<String>.empty();
                               }
-                              final startsWith = existingBrands
-                                  .where(
-                                    (brand) =>
-                                        brand.toLowerCase().startsWith(query),
-                                  )
-                                  .toList();
-                              final contains = existingBrands
-                                  .where(
-                                    (brand) =>
-                                        !brand.toLowerCase().startsWith(
-                                          query,
-                                        ) &&
-                                        brand.toLowerCase().contains(query),
-                                  )
-                                  .toList();
+                              final startsWith = <String>[];
+                              final contains = <String>[];
+                              for (final brand in existingBrands) {
+                                final lower = brand.toLowerCase();
+                                if (medicineTextMatches(
+                                  lower,
+                                  query,
+                                  prefixOnly: true,
+                                )) {
+                                  startsWith.add(brand);
+                                  if (startsWith.length >= 30) break;
+                                } else if (contains.length < 30 &&
+                                    medicineTextMatches(
+                                      lower,
+                                      query,
+                                      prefixOnly: false,
+                                    )) {
+                                  contains.add(brand);
+                                }
+                              }
                               return [...startsWith, ...contains].take(30);
                             },
                             onSelected: (val) {
@@ -336,7 +361,9 @@ class _AddDrugScreenState extends ConsumerState<AddDrugScreen> {
                                     match.genericName;
                                 _strengthCtrl.text = match.strength;
                                 setState(() {
-                                  _selectedForm = match.form;
+                                  if (_forms.contains(match.form)) {
+                                    _selectedForm = match.form;
+                                  }
                                   _selectedSpecialty = match.specialty;
                                   if (match.pricePerUnit > 0) {
                                     _unitPriceCtrl.text = match.pricePerUnit
@@ -364,6 +391,7 @@ class _AddDrugScreenState extends ConsumerState<AddDrugScreen> {
                                   focusNode,
                                   onFieldSubmitted,
                                 ) {
+                                  _brandAutocompleteCtrl = controller;
                                   return RxInputContainer(
                                     child: TextFormField(
                                       controller: controller,
@@ -406,19 +434,26 @@ class _AddDrugScreenState extends ConsumerState<AddDrugScreen> {
                               if (query.isEmpty) {
                                 return const Iterable<String>.empty();
                               }
-                              final startsWith = existingGenerics
-                                  .where(
-                                    (gen) =>
-                                        gen.toLowerCase().startsWith(query),
-                                  )
-                                  .toList();
-                              final contains = existingGenerics
-                                  .where(
-                                    (gen) =>
-                                        !gen.toLowerCase().startsWith(query) &&
-                                        gen.toLowerCase().contains(query),
-                                  )
-                                  .toList();
+                              final startsWith = <String>[];
+                              final contains = <String>[];
+                              for (final gen in existingGenerics) {
+                                final lower = gen.toLowerCase();
+                                if (medicineTextMatches(
+                                  lower,
+                                  query,
+                                  prefixOnly: true,
+                                )) {
+                                  startsWith.add(gen);
+                                  if (startsWith.length >= 30) break;
+                                } else if (contains.length < 30 &&
+                                    medicineTextMatches(
+                                      lower,
+                                      query,
+                                      prefixOnly: false,
+                                    )) {
+                                  contains.add(gen);
+                                }
+                              }
                               return [...startsWith, ...contains].take(30);
                             },
                             onSelected: (val) {
@@ -442,7 +477,7 @@ class _AddDrugScreenState extends ConsumerState<AddDrugScreen> {
                                         setState(() {});
                                       },
                                       decoration: const InputDecoration(
-                                        hintText: 'e.g. Aceclofenac 100mg + Paracetamol 325mg',
+                                        hintText: 'e.g. Aceclofenac + Paracetamol',
                                         border: InputBorder.none,
                                         isDense: true,
                                       ),
@@ -460,6 +495,63 @@ class _AddDrugScreenState extends ConsumerState<AddDrugScreen> {
                                   );
                                 },
                           ),
+                          if (matchingBrandsForGeneric.isNotEmpty) ...[
+                            const SizedBox(height: 10),
+                            Text(
+                              'Suggested Brands for "${_genericNameCtrl.text.trim()}" (tap to auto-fill):',
+                              style: GoogleFonts.inter(
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w600,
+                                color: const Color(0xFF034DA2),
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Wrap(
+                              spacing: 6,
+                              runSpacing: 6,
+                              children: matchingBrandsForGeneric.map((med) {
+                                return ActionChip(
+                                  label: Text(
+                                    '${med.brandName} (${med.strength})',
+                                    style: GoogleFonts.inter(
+                                      fontSize: 11.5,
+                                      fontWeight: FontWeight.w600,
+                                      color: const Color(0xFF0F172A),
+                                    ),
+                                  ),
+                                  backgroundColor: const Color(0xFFEFF6FF),
+                                  side: const BorderSide(
+                                    color: Color(0xFFBFDBFE),
+                                  ),
+                                  onPressed: () {
+                                    _brandNameCtrl.text = med.brandName;
+                                    _brandAutocompleteCtrl?.text =
+                                        med.brandName;
+                                    _strengthCtrl.text = med.strength;
+                                    setState(() {
+                                      if (_forms.contains(med.form)) {
+                                        _selectedForm = med.form;
+                                      }
+                                      _selectedSpecialty = med.specialty;
+                                      if (med.pricePerUnit > 0) {
+                                        _unitPriceCtrl.text = med.pricePerUnit
+                                            .toStringAsFixed(2);
+                                      }
+                                      if (med.stripPrice != null &&
+                                          med.stripPrice! > 0) {
+                                        _stripPriceCtrl.text = med.stripPrice!
+                                            .toStringAsFixed(2);
+                                      }
+                                      if (med.tabletsPerStrip > 0) {
+                                        _tabletsPerStripCtrl.text =
+                                            med.tabletsPerStrip.toString();
+                                      }
+                                    });
+                                  },
+                                );
+                              }).toList(),
+                            ),
+                          ],
                           const SizedBox(height: 16),
                           Row(
                             children: [
@@ -553,33 +645,43 @@ class _AddDrugScreenState extends ConsumerState<AddDrugScreen> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(
-                                '2. Stock & Pricing',
-                                style: GoogleFonts.inter(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w700,
-                                  color: RxTokens.textDark,
+                              Expanded(
+                                child: Text(
+                                  '2. Stock & Pricing',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: GoogleFonts.inter(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w700,
+                                    color: RxTokens.textDark,
+                                  ),
                                 ),
                               ),
-                              if (_showStripFields)
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 8,
-                                    vertical: 3,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFFEFF6FF),
-                                    borderRadius: BorderRadius.circular(6),
-                                  ),
-                                  child: Text(
-                                    'Auto-calculating',
-                                    style: GoogleFonts.inter(
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.w600,
-                                      color: RxTokens.primary,
+                              if (_showStripFields) ...[
+                                const SizedBox(width: 8),
+                                Flexible(
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 3,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xFFEFF6FF),
+                                      borderRadius: BorderRadius.circular(6),
+                                    ),
+                                    child: Text(
+                                      'Auto-calculating',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: GoogleFonts.inter(
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w600,
+                                        color: RxTokens.primary,
+                                      ),
                                     ),
                                   ),
                                 ),
+                              ],
                             ],
                           ),
                           const SizedBox(height: 16),
@@ -808,11 +910,20 @@ class _AddDrugScreenState extends ConsumerState<AddDrugScreen> {
                     const SizedBox(height: 24),
 
                     // Actions
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
+                    Wrap(
+                      alignment: WrapAlignment.end,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: 12,
+                      runSpacing: 10,
                       children: [
                         TextButton(
-                          onPressed: () => context.pop(),
+                          onPressed: () {
+                            if (context.canPop()) {
+                              context.pop();
+                            } else {
+                              context.go(widget.returnRoute);
+                            }
+                          },
                           child: Text(
                             'Cancel',
                             style: GoogleFonts.inter(
@@ -822,7 +933,6 @@ class _AddDrugScreenState extends ConsumerState<AddDrugScreen> {
                             ),
                           ),
                         ),
-                        const SizedBox(width: 12),
                         RxPrimaryButton(
                           label: 'Save Drug to Inventory',
                           icon: Icons.check,

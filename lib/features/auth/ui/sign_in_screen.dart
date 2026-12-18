@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
 import '../../../core/providers/session_provider.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
@@ -100,10 +102,21 @@ class _SignInScreenState extends State<SignInScreen>
       _phoneError = null;
     });
 
-    await _controller.requestOtp(phone: _phoneController.text);
+    final sendResult = await _controller.requestOtp(
+      phone: _phoneController.text,
+    );
 
     if (!mounted) return;
     setState(() => _isLoading = false);
+
+    if (!sendResult.success) {
+      setState(() {
+        _phoneError =
+            sendResult.errorMessage ?? 'Unable to send OTP. Please try again.';
+      });
+      _shakeCtrl.forward(from: 0.0);
+      return;
+    }
 
     // Fade + slide-up transition to OTP screen.
     Navigator.of(context).push(
@@ -114,17 +127,15 @@ class _SignInScreenState extends State<SignInScreen>
         reverseTransitionDuration: const Duration(milliseconds: 300),
         transitionsBuilder: (context, animation, secondary, child) {
           return FadeTransition(
-            opacity: CurvedAnimation(
-              parent: animation,
-              curve: Curves.easeOut,
-            ),
+            opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut),
             child: SlideTransition(
-              position: Tween<Offset>(
-                begin: const Offset(0, 0.06),
-                end: Offset.zero,
-              ).animate(
-                CurvedAnimation(parent: animation, curve: Curves.easeOut),
-              ),
+              position:
+                  Tween<Offset>(
+                    begin: const Offset(0, 0.06),
+                    end: Offset.zero,
+                  ).animate(
+                    CurvedAnimation(parent: animation, curve: Curves.easeOut),
+                  ),
               child: child,
             ),
           );
@@ -134,7 +145,8 @@ class _SignInScreenState extends State<SignInScreen>
   }
 
   bool _isDesktop(BuildContext context) {
-    final isDesktopPlatform = defaultTargetPlatform == TargetPlatform.windows ||
+    final isDesktopPlatform =
+        defaultTargetPlatform == TargetPlatform.windows ||
         defaultTargetPlatform == TargetPlatform.macOS ||
         defaultTargetPlatform == TargetPlatform.linux;
     return isDesktopPlatform || MediaQuery.sizeOf(context).width >= 800;
@@ -153,9 +165,7 @@ class _SignInScreenState extends State<SignInScreen>
             return SingleChildScrollView(
               keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  minHeight: constraints.maxHeight,
-                ),
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
                 child: IntrinsicHeight(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -226,7 +236,8 @@ class _SignInScreenState extends State<SignInScreen>
                                       });
                                     },
                                     onRemindersChanged: (v) => setState(
-                                        () => _consentReminders = v ?? false),
+                                      () => _consentReminders = v ?? false,
+                                    ),
                                   ),
                                 ],
                               ),
@@ -288,19 +299,23 @@ class _ConsentSection extends StatelessWidget {
           value: consentAge,
           onChanged: onAgeChanged,
           required: true,
-          plainText:
-              "I'm 18+ (or a guardian) and accept the Terms and Privacy Policy.",
+          plainText: "I'm 18+ (or a guardian) and accept the Terms and Privacy Policy.",
           links: [
-            ConsentLink(label: 'Terms', onTap: () {}),
-            ConsentLink(label: 'Privacy Policy', onTap: () {}),
+            ConsentLink(
+              label: 'Terms',
+              onTap: () => context.push('/legal/terms'),
+            ),
+            ConsentLink(
+              label: 'Privacy Policy',
+              onTap: () => context.push('/legal/privacy'),
+            ),
           ],
         ),
         ConsentCheckbox(
           value: consentHealth,
           onChanged: onHealthChanged,
           required: true,
-          plainText:
-              'I consent to my health data being used for my treatment.',
+          plainText: 'I consent to my health data being used for my treatment.',
         ),
         ConsentCheckbox(
           value: consentReminders,

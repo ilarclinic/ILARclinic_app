@@ -1,27 +1,26 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../core/data/doctors_data.dart';
+import 'package:url_launcher/url_launcher.dart';
+
 import '../../../core/models/doctor_model.dart';
+import '../../../core/providers/doctors_schedule_provider.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
-import '../../../shared/widgets/info_row.dart';
 import '../../../shared/widgets/primary_button.dart';
 import '../../../shared/widgets/section_header.dart';
 
 /// Doctor detail screen showing biography, consultation hours across locations,
 /// and hero photo header.
-class DoctorDetailScreen extends StatelessWidget {
+class DoctorDetailScreen extends ConsumerWidget {
   final String doctorId;
 
-  const DoctorDetailScreen({
-    super.key,
-    required this.doctorId,
-  });
+  const DoctorDetailScreen({super.key, required this.doctorId});
 
   @override
-  Widget build(BuildContext context) {
-    final doctor = DoctorsData.findById(doctorId) ?? DoctorsData.ramprasath;
+  Widget build(BuildContext context, WidgetRef ref) {
+    final doctor = ref.watch(liveDoctorByIdProvider(doctorId));
     final screenWidth = MediaQuery.of(context).size.width;
     // Slightly longer hero display height (~0.95 ratio, around 360-380px on typical phones)
     final imageHeight = (screenWidth * 0.95).clamp(340.0, 440.0);
@@ -95,6 +94,30 @@ class DoctorDetailScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
                       children: [
+                        if (doctor.roleTag.trim().isNotEmpty) ...[
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 9,
+                              vertical: 3,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: 0.2),
+                              borderRadius: BorderRadius.circular(999),
+                              border: Border.all(
+                                color: Colors.white.withValues(alpha: 0.45),
+                              ),
+                            ),
+                            child: Text(
+                              doctor.roleTag.trim(),
+                              style: GoogleFonts.inter(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                        ],
                         Text(
                           doctor.name,
                           style: GoogleFonts.inter(
@@ -186,15 +209,45 @@ class DoctorDetailScreen extends StatelessWidget {
                   const SectionHeader(title: 'Consultation Hours & Locations'),
                   const SizedBox(height: 8),
 
-                  ...doctor.schedule.map((session) {
-                    return _SessionCard(session: session);
-                  }),
+                  if (doctor.schedule.isEmpty)
+                    Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: AppColors.cardBorder),
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.schedule_rounded,
+                            size: 20,
+                            color: AppColors.textMuted,
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              'Consultation clinics and timings have not been configured yet.',
+                              style: AppTextStyles.body.copyWith(
+                                color: AppColors.textMuted,
+                                fontSize: 13,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                  else
+                    ...doctor.schedule.map((session) {
+                      return _SessionCard(session: session);
+                    }),
 
                   const SizedBox(height: 24),
 
                   // Book Button
                   PrimaryButton(
-                    label: 'Book Consultation with ${doctor.name.split(' ').first}',
+                    label:
+                        'Book Consultation with ${doctor.name.split(' ').first}',
                     onPressed: () {
                       context.push('/book?doctorId=${doctor.id}');
                     },
@@ -273,19 +326,24 @@ class _SessionCard extends StatelessWidget {
                             : AppColors.textDark,
                       ),
                     ),
-                    const SizedBox(height: 2),
-                    Text(
-                      session.address,
-                      style: AppTextStyles.caption.copyWith(
-                        fontSize: 12,
+                    if (session.address.isNotEmpty &&
+                        session.address != session.locationName &&
+                        !session.address.startsWith('http')) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        session.address,
+                        style: AppTextStyles.caption.copyWith(fontSize: 12),
                       ),
-                    ),
+                    ],
                   ],
                 ),
               ),
               if (isUnavailable)
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColors.tagUnavailableBg,
                     borderRadius: BorderRadius.circular(8),
@@ -302,29 +360,171 @@ class _SessionCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          Divider(
-            height: 1,
-            color: AppColors.divider.withValues(alpha: 0.6),
+          Divider(height: 1, color: AppColors.divider.withValues(alpha: 0.6)),
+          const SizedBox(height: 12),
+          // Days Pill
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: isUnavailable
+                  ? Colors.grey.withValues(alpha: 0.1)
+                  : AppColors.primary.withValues(alpha: 0.08),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.calendar_today_rounded,
+                  size: 14,
+                  color: isUnavailable ? Colors.grey : AppColors.primary,
+                ),
+                const SizedBox(width: 6),
+                Flexible(
+                  child: Text(
+                    session.daysLabel,
+                    style: GoogleFonts.inter(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700,
+                      color: isUnavailable ? Colors.grey : AppColors.primary,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 10),
-          InfoRow(
-            icon: Icons.calendar_today_rounded,
-            text: session.daysLabel,
-            iconColor: isUnavailable ? Colors.grey : AppColors.primary,
-            textStyle: AppTextStyles.body.copyWith(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-              color: isUnavailable ? Colors.grey : AppColors.textDark,
-            ),
+          // Visual Time Slot Chips
+          Builder(
+            builder: (context) {
+              final rawSlots = session.timeLabel
+                  .split(RegExp(r'\s*[|,\n•]+\s*'))
+                  .map((s) => s.trim())
+                  .where((s) => s.isNotEmpty)
+                  .toList();
+              final slots = rawSlots.isEmpty ? [session.timeLabel] : rawSlots;
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: slots.asMap().entries.map((entry) {
+                  final idx = entry.key;
+                  final slot = entry.value;
+                  final lower = slot.toLowerCase();
+                  final isEvening =
+                      lower.contains('evening') ||
+                      (lower.contains('pm') && !lower.contains('am'));
+                  return Padding(
+                    padding: EdgeInsets.only(
+                      bottom: idx == slots.length - 1 ? 0 : 8,
+                    ),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 8,
+                      ),
+                      decoration: BoxDecoration(
+                        color: isUnavailable
+                            ? Colors.grey.withValues(alpha: 0.08)
+                            : (isEvening
+                                  ? const Color(0xFFF5F3FF)
+                                  : const Color(0xFFF0FDF4)),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                          color: isUnavailable
+                              ? Colors.grey.withValues(alpha: 0.2)
+                              : (isEvening
+                                    ? const Color(0xFFDDD6FE)
+                                    : const Color(0xFFBBF7D0)),
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            isEvening
+                                ? Icons.nights_stay_outlined
+                                : Icons.wb_sunny_outlined,
+                            size: 15,
+                            color: isUnavailable
+                                ? Colors.grey
+                                : (isEvening
+                                      ? const Color(0xFF6D28D9)
+                                      : const Color(0xFF15803D)),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              slot,
+                              style: GoogleFonts.inter(
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w600,
+                                color: isUnavailable
+                                    ? Colors.grey
+                                    : const Color(0xFF0F172A),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                }).toList(),
+              );
+            },
           ),
-          InfoRow(
-            icon: Icons.access_time_rounded,
-            text: session.timeLabel,
-            iconColor: isUnavailable ? Colors.grey : AppColors.secondary,
-            textStyle: AppTextStyles.body.copyWith(
-              fontSize: 13,
-              color: isUnavailable ? Colors.grey : AppColors.textDark,
-            ),
+          Builder(
+            builder: (context) {
+              final locText = '${session.locationName} ${session.address}'
+                  .toLowerCase();
+              final resolvedMapUrl = session.mapUrl.trim().isNotEmpty
+                  ? session.mapUrl.trim()
+                  : ((locText.contains('bb road') ||
+                            locText.contains('bb rd') ||
+                            locText.contains('105/1'))
+                        ? 'https://maps.app.goo.gl/rGD4Yh23aTX3q3eF7'
+                        : '');
+              if (resolvedMapUrl.isEmpty || isUnavailable) {
+                return const SizedBox.shrink();
+              }
+              return Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: OutlinedButton.icon(
+                    onPressed: () async {
+                      final uri = Uri.tryParse(resolvedMapUrl);
+                      if (uri != null && await canLaunchUrl(uri)) {
+                        await launchUrl(
+                          uri,
+                          mode: LaunchMode.externalApplication,
+                        );
+                      }
+                    },
+                    icon: const Icon(
+                      Icons.directions_rounded,
+                      size: 16,
+                      color: AppColors.primary,
+                    ),
+                    label: Text(
+                      'Get Directions',
+                      style: GoogleFonts.inter(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.primary,
+                      ),
+                    ),
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
+                      side: const BorderSide(color: AppColors.primary),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            },
           ),
         ],
       ),

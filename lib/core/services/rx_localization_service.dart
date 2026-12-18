@@ -7,6 +7,7 @@
 /// - Hindi (हिन्दी - 'hi')
 /// - Malayalam (മലയാളം - 'ml')
 /// - Telugu (తెలుగు - 'te')
+/// - Kannada (ಕನ್ನಡ - 'kn')
 /// - English ('en')
 /// 
 /// Strictly preserves:
@@ -19,6 +20,7 @@ class RxLocalizationService {
   static bool isHindi(String code) => code.toLowerCase() == 'hi';
   static bool isMalayalam(String code) => code.toLowerCase() == 'ml';
   static bool isTelugu(String code) => code.toLowerCase() == 'te';
+  static bool isKannada(String code) => code.toLowerCase() == 'kn';
 
   // ── 1. Top Timing Banner ──────────────────────────────────────────────────
   static String translateTimingBanner(String languageCode) {
@@ -31,6 +33,8 @@ class RxLocalizationService {
         return 'സമയം : തിങ്കൾ - ശനി : രാവിലെ: 10.00 am - 1.00 pm  |  വൈകുന്നേരം: 6.30 pm - 8.30 pm';
       case 'te':
         return 'సమయం : సోమవారం - శనివారం : ఉదయం: 10.00 am - 1.00 pm  |  సాయంత్రం: 6.30 pm - 8.30 pm';
+      case 'kn':
+        return 'ಸಮಯ : ಸೋಮವಾರ - ಶನಿವಾರ : ಬೆಳಿಗ್ಗೆ: 10.00 am - 1.00 pm  |  ಸಂಜೆ: 6.30 pm - 8.30 pm';
       default:
         return 'Timing : Monday - Saturday : Morning: 10.00 am - 1.00 pm  |  Evening: 6.30 pm - 8.30 pm';
     }
@@ -47,6 +51,8 @@ class RxLocalizationService {
         return 'സ്ത്രീകളുടെയും അസ്ഥിരോഗങ്ങളുടെയും സമഗ്ര ഔട്ട്പേഷ്യന്റ് പരിചരണം';
       case 'te':
         return 'సమగ్ర మహిళా మరియు ఎముకల ఔట్ పేషెంట్ సంరక్షణ';
+      case 'kn':
+        return 'ಸಮಗ್ರ ಮಹಿಳಾ ಮತ್ತು ಮೂಳೆ ಹೊರರೋಗಿ ಆರೈಕೆ';
       default:
         return 'A Holistic Women And Ortho Outpatient Care';
     }
@@ -62,6 +68,8 @@ class RxLocalizationService {
         return 'മുൻകൂട്ടി ബുക്ക് ചെയ്ത് :';
       case 'te':
         return 'అపాయింట్‌మెంట్ ద్వారా :';
+      case 'kn':
+        return 'ನೇಮಕಾತಿಯ ಮೂಲಕ :';
       default:
         return 'By Appointment :';
     }
@@ -87,6 +95,10 @@ class RxLocalizationService {
         if (g == 'male') return 'పురుషుడు';
         if (g == 'female') return 'స్త్రీ';
         return 'ఇతర';
+      case 'kn':
+        if (g == 'male') return 'ಪುರುಷ';
+        if (g == 'female') return 'ಮಹಿಳೆ';
+        return 'ಇತರೆ';
       default:
         return gender;
     }
@@ -106,6 +118,8 @@ class RxLocalizationService {
         return '$digits വയസ്സ്';
       case 'te':
         return '$digits సం.';
+      case 'kn':
+        return '$digits ವರ್ಷ';
       default:
         return '$digits yrs';
     }
@@ -121,6 +135,8 @@ class RxLocalizationService {
         return isAdult ? 'മുതിർന്നയാൾ' : 'കുട്ടി';
       case 'te':
         return isAdult ? 'వయోజనుడు' : 'పిల్లవాడు';
+      case 'kn':
+        return isAdult ? 'ವಯಸ್ಕ' : 'ಮಗು';
       default:
         return isAdult ? 'Adult' : 'Child';
     }
@@ -190,6 +206,21 @@ class RxLocalizationService {
           default:
             return key;
         }
+      case 'kn':
+        switch (k) {
+          case 'BP':
+            return 'ರಕ್ತದೊತ್ತಡ (BP)';
+          case 'PULSE':
+            return 'ನಾಡಿ ಮಿಡಿತ (Pulse)';
+          case 'SPO2':
+            return 'ಆಮ್ಲಜನಕ (SpO2)';
+          case 'TEMP':
+            return 'ತಾಪಮಾನ (Temp)';
+          case 'WT':
+            return 'ತೂಕ (Wt)';
+          default:
+            return key;
+        }
       default:
         return key;
     }
@@ -225,6 +256,13 @@ class RxLocalizationService {
         if (title.contains('Investigations')) return 'పరిశోధనల సలహా (Labs / Scans)';
         if (title.contains('Procedure Advised')) return 'సిఫార్సు చేయబడిన విధానం:';
         if (title.contains('Advice')) return 'వైద్యుల సలహా / ఆహారం:';
+        return title;
+      case 'kn':
+        if (title.contains('Examination')) return 'ವೈದ್ಯಕೀಯ ಪರೀಕ್ಷೆ ಮತ್ತು ವಿವರಗಳು';
+        if (title.contains('Medications')) return '℞ ಸೂಚಿಸಲಾದ ಔಷಧಿಗಳು';
+        if (title.contains('Investigations')) return 'ತಪಾಸಣಾ ಸಲಹೆ (Labs / Scans)';
+        if (title.contains('Procedure Advised')) return 'ಸೂಚಿಸಲಾದ ಚಿಕಿತ್ಸಾ ವಿಧಾನ:';
+        if (title.contains('Advice')) return 'ವೈದ್ಯರ ಸಲಹೆ / ಆಹಾರ ಪದ್ಧತಿ:';
         return title;
       default:
         return title;
@@ -357,6 +395,37 @@ class RxLocalizationService {
           default:
             return label;
         }
+      case 'kn':
+        switch (label) {
+          case 'Complaints:':
+            return 'ಲಕ್ಷಣಗಳು / ದೂರುಗಳು:';
+          case 'Diagnosis:':
+            return 'ರೋಗನಿರ್ಣಯ (Diagnosis):';
+          case 'Findings:':
+            return 'ಪರೀಕ್ಷಾ ಫಲಿತಾಂಶಗಳು:';
+          case 'Joint:':
+            return 'ಕೀಲು ಪರೀಕ್ಷೆ:';
+          case 'ROM:':
+            return 'ಚಲನಶೀಲತೆ (ROM):';
+          case 'Tenderness: Present':
+            return 'ನೋವು / ಸ್ಪರ್ಶವೇದನೆ: ಇದೆ';
+          case 'Swelling: Present':
+            return 'ಊತ: ಇದೆ';
+          case 'Obstetrics:':
+            return 'ಪ್ರಸೂತಿ ವಿವರಗಳು:';
+          case 'Medical History:':
+            return 'ಹಿಂದಿನ ವೈದ್ಯಕೀಯ ಇತಿಹಾಸ:';
+          case 'Surgical History:':
+            return 'ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ಇತಿಹಾಸ:';
+          case 'Family History:':
+            return 'ಕುಟುಂಬದ ಆರೋಗ್ಯ ಇತಿಹಾಸ:';
+          case 'Menstrual History:':
+            return 'ಮುಟ್ಟಿನ ಇತಿಹಾಸ:';
+          case 'Obstetric History:':
+            return 'ಪ್ರಸೂತಿ ಇತಿಹಾಸ:';
+          default:
+            return label;
+        }
       default:
         return label;
     }
@@ -417,6 +486,19 @@ class RxLocalizationService {
           default:
             return header;
         }
+      case 'kn':
+        switch (header) {
+          case 'Medicine':
+            return 'ಔಷಧಿಯ ಹೆಸರು';
+          case 'Dose':
+            return 'ಪ್ರಮಾಣ / ಬಾರಿ';
+          case 'Timing':
+            return 'ಸೇವಿಸುವ ಸಮಯ';
+          case 'Days':
+            return 'ದಿನಗಳು';
+          default:
+            return header;
+        }
       default:
         return header;
     }
@@ -469,6 +551,17 @@ class RxLocalizationService {
         if (clean == 'drops') return 'చుక్కలు (Drops)';
         if (clean == 'spray') return 'స్ప్రే (Spray)';
         if (clean == 'cream') return 'క్రీమ్ (Cream)';
+        return form;
+      case 'kn':
+        if (clean == 'tab' || clean == 'tablet') return 'ಮಾತ್ರೆ (Tab.)';
+        if (clean == 'cap' || clean == 'capsule') return 'ಕ್ಯಾಪ್ಸೂಲ್ (Cap.)';
+        if (clean == 'syp' || clean == 'syrup') return 'ಸಿರಪ್ (Syp.)';
+        if (clean == 'inj' || clean == 'injection') return 'ಇಂಜೆಕ್ಷನ್ (Inj.)';
+        if (clean == 'oint' || clean == 'ointment') return 'ಮುಲಾಮು (Oint.)';
+        if (clean == 'gel') return 'ಜೆಲ್ (Gel)';
+        if (clean == 'drops') return 'ಹನಿಗಳು (Drops)';
+        if (clean == 'spray') return 'ಸ್ಪ್ರೇ (Spray)';
+        if (clean == 'cream') return 'ಕ್ರೀಮ್ (Cream)';
         return form;
       default:
         return form;
@@ -567,6 +660,26 @@ class RxLocalizationService {
           return 'పడుకునే ముందు (Bedtime)';
         }
         return trimmed;
+      case 'kn':
+        if (lower.contains('once daily') || lower == 'od' || lower == 'once a day') {
+          return 'ದಿನಕ್ಕೆ ಒಂದು ಬಾರಿ (Once daily)';
+        }
+        if (lower.contains('twice daily') || lower == 'bd' || lower == 'twice a day') {
+          return 'ದಿನಕ್ಕೆ ಎರಡು ಬಾರಿ (Twice daily)';
+        }
+        if (lower.contains('thrice daily') || lower == 'tds' || lower == 'tid' || lower == 'thrice a day') {
+          return 'ದಿನಕ್ಕೆ ಮೂರು ಬಾರಿ (Thrice daily)';
+        }
+        if (lower.contains('four times') || lower == 'qid') {
+          return 'ದಿನಕ್ಕೆ ನಾಲ್ಕು ಬಾರಿ (Four times a day)';
+        }
+        if (lower.contains('sos') || lower.contains('as needed') || lower.contains('when required')) {
+          return 'ಅಗತ್ಯವಿದ್ದಾಗ ಮಾತ್ರ (SOS)';
+        }
+        if (lower.contains('bedtime') || lower == 'hs' || lower.contains('night only')) {
+          return 'ಮಲಗುವ ಮುನ್ನ (Bedtime)';
+        }
+        return trimmed;
       default:
         return trimmed;
     }
@@ -644,6 +757,23 @@ class RxLocalizationService {
           return 'పడుకునే ముందు (At bedtime)';
         }
         return timing;
+      case 'kn':
+        if (lower.contains('after food') || lower.contains('after meals') || lower == 'pc') {
+          return 'ಊಟದ ನಂತರ (After food)';
+        }
+        if (lower.contains('before food') || lower.contains('before meals') || lower == 'ac') {
+          return 'ಊಟಕ್ಕೆ ಮುಂಚೆ (Before food)';
+        }
+        if (lower.contains('empty stomach')) {
+          return 'ಖಾಲಿ ಹೊಟ್ಟೆಯಲ್ಲಿ (Empty stomach)';
+        }
+        if (lower.contains('with food') || lower.contains('with meals')) {
+          return 'ಊಟದ ಜೊತೆ (With food)';
+        }
+        if (lower.contains('bedtime') || lower == 'hs' || lower.contains('at night')) {
+          return 'ಮಲಗುವ ಮುನ್ನ (At bedtime)';
+        }
+        return timing;
       default:
         return timing;
     }
@@ -707,6 +837,18 @@ class RxLocalizationService {
         if (lower.contains('mri')) return 'ఎం.ఆర్.ఐ స్కాన్ ($inv)';
         if (lower.contains('ct scan')) return 'సి.టి స్కాన్ ($inv)';
         if (lower.contains('usg') || lower.contains('ultrasound')) return 'అల్ట్రాసౌండ్ ($inv)';
+        return inv;
+      case 'kn':
+        if (lower.contains('cbc') || lower.contains('complete blood')) {
+          return 'ಸಂಪೂರ್ಣ ರಕ್ತ ಪರೀಕ್ಷೆ (CBC)';
+        }
+        if (lower.contains('sugar') || lower.contains('fbs') || lower.contains('ppbs') || lower.contains('hba1c')) {
+          return 'ರಕ್ತದ ಸಕ್ಕರೆ ಪ್ರಮಾಣ ($inv)';
+        }
+        if (lower.contains('x-ray') || lower.contains('xray')) return 'ಎಕ್ಸ್-ರೇ ($inv)';
+        if (lower.contains('mri')) return 'ಎಂ.ಆರ್.ಐ ಸ್ಕ್ಯಾನ್ ($inv)';
+        if (lower.contains('ct scan')) return 'ಸಿ.ಟಿ ಸ್ಕ್ಯಾನ್ ($inv)';
+        if (lower.contains('usg') || lower.contains('ultrasound')) return 'ಅಲ್ಟ್ರಾಸೌಂಡ್ ($inv)';
         return inv;
       default:
         return inv;
@@ -785,6 +927,26 @@ class RxLocalizationService {
           return 'వేడి నీటి కాపడం పెట్టండి (Hot water fermentation)';
         }
         return advice;
+      case 'kn':
+        if (lower.contains('avoid climbing stairs')) {
+          return 'ಮೆಟ್ಟಿಲುಗಳನ್ನು ಹತ್ತುವುದನ್ನು ತಪ್ಪಿಸಿ (Avoid climbing stairs)';
+        }
+        if (lower.contains('avoid sitting cross-legged')) {
+          return 'ಚಕ್ಕಲಮಕ್ಕಲ ಹಾಕಿ ಕುಳಿತುಕೊಳ್ಳುವುದನ್ನು ತಪ್ಪಿಸಿ (Avoid sitting cross-legged)';
+        }
+        if (lower.contains('avoid squatting')) {
+          return 'ನೆಲದ ಮೇಲೆ ಕುಳಿತುಕೊಳ್ಳುವುದನ್ನು ತಪ್ಪಿಸಿ (Avoid squatting)';
+        }
+        if (lower.contains('drink plenty of water')) {
+          return 'ಹೆಚ್ಚು ನೀರು ಕುಡಿಯಿರಿ (Drink plenty of water)';
+        }
+        if (lower.contains('hot water') || lower.contains('fermentation')) {
+          return 'ಬಿಸಿ ನೀರಿನ ಶಾಖ ಕೊಡಿ (Hot water fermentation)';
+        }
+        if (lower.contains('ice pack')) {
+          return 'ಐಸ್ ಪ್ಯಾಕ್ ಇಡಿ (Ice pack)';
+        }
+        return advice;
       default:
         return advice;
     }
@@ -822,6 +984,13 @@ class RxLocalizationService {
           return 'తదుపరి సమీక్ష: $days రోజుల తర్వాత';
         }
         return 'తదుపరి సమీక్ష తేదీ: $followUpText';
+      case 'kn':
+        if (lower.contains('review after')) {
+          final daysMatch = RegExp(r'\d+').firstMatch(followUpText);
+          final days = daysMatch != null ? daysMatch.group(0) : '';
+          return 'ಮುಂದಿನ ತಪಾಸಣೆ: $days ದಿನಗಳ ನಂತರ';
+        }
+        return 'ಮುಂದಿನ ತಪಾಸಣೆ ದಿನಾಂಕ: $followUpText';
       default:
         if (lower.contains('review after')) {
           return followUpText;
@@ -841,6 +1010,8 @@ class RxLocalizationService {
         return 'ഡിജിറ്റലായി ഒപ്പിട്ടത് (Digitally Signed)';
       case 'te':
         return 'డిజిటల్ సంతకం చేయబడింది (Digitally Signed)';
+      case 'kn':
+        return 'ಡಿಜಿಟಲ್ ಸಹಿ ಮಾಡಲಾಗಿದೆ (Digitally Signed)';
       default:
         return 'Digitally Signed';
     }
@@ -856,6 +1027,8 @@ class RxLocalizationService {
         return 'സാധ്യതാ തീയതി :';
       case 'te':
         return 'తాత్కాలిక తేదీ :';
+      case 'kn':
+        return 'ತಾತ್ಕಾಲಿಕ ದಿನಾಂಕ :';
       default:
         return 'Tentative Date :';
     }

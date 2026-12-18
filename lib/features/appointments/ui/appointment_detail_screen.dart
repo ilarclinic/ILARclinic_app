@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/models/appointment_model.dart';
 import '../../../core/providers/appointments_provider.dart';
+import '../../../core/providers/doctors_schedule_provider.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../shared/widgets/info_row.dart';
@@ -59,9 +60,46 @@ class _AppointmentDetailScreenState
     }
   }
 
-  Future<void> _openMaps(String address) async {
-    final query = Uri.encodeComponent('$address, Chennai');
-    final uri = Uri.parse('https://www.google.com/maps/search/?api=1&query=$query');
+  Future<void> _openMaps(Appointment appointment) async {
+    var link = appointment.mapUrl.trim();
+
+    // Also check doctor's live clinic config in case link was updated or booked earlier
+    if (link.isEmpty) {
+      final liveDoc = ref.read(liveDoctorByIdProvider(appointment.doctor.id));
+      final matchedClinic = liveDoc.schedule
+          .where((s) =>
+              s.locationName.toLowerCase() ==
+              appointment.locationName.toLowerCase())
+          .firstOrNull;
+      if (matchedClinic != null && matchedClinic.mapUrl.trim().isNotEmpty) {
+        link = matchedClinic.mapUrl.trim();
+      }
+    }
+
+    if (link.isEmpty &&
+        (appointment.locationAddress.startsWith('http://') ||
+            appointment.locationAddress.startsWith('https://'))) {
+      link = appointment.locationAddress.trim();
+    }
+
+    if (link.isEmpty) {
+      final loc = '${appointment.locationName} ${appointment.locationAddress}'.toLowerCase();
+      if (loc.contains('bb road') || loc.contains('bb rd') || loc.contains('105/1')) {
+        link = 'https://maps.app.goo.gl/rGD4Yh23aTX3q3eF7';
+      }
+    }
+
+    final Uri uri;
+    if (link.startsWith('http://') || link.startsWith('https://')) {
+      uri = Uri.parse(link);
+    } else {
+      final fallback = appointment.locationAddress.isNotEmpty
+          ? appointment.locationAddress
+          : appointment.locationName;
+      final query = Uri.encodeComponent('$fallback, Chennai');
+      uri = Uri.parse('https://www.google.com/maps/search/?api=1&query=$query');
+    }
+
     if (await canLaunchUrl(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     } else {
@@ -133,13 +171,8 @@ class _AppointmentDetailScreenState
     );
 
     final now = DateTime.now();
-    final isPast = appointment.dateTime.isBefore(now) ||
-        appointment.status == AppointmentStatus.completed ||
-        appointment.status == AppointmentStatus.cancelled ||
-        appointment.status == AppointmentStatus.noShow;
-    final isUpcoming = !isPast &&
-        (appointment.status == AppointmentStatus.confirmed ||
-            appointment.status == AppointmentStatus.pending);
+    final isPast = appointment.isEffectivelyPast(now: now);
+    final isUpcoming = appointment.isEffectivelyUpcoming(now: now);
     final dateStr = DateFormat('EEEE, d MMMM yyyy').format(appointment.dateTime);
     final timeStr = DateFormat('h:mm a').format(appointment.dateTime);
 
@@ -303,16 +336,19 @@ class _AppointmentDetailScreenState
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 24, top: 2),
-                    child: Text(
-                      appointment.locationAddress,
-                      style: AppTextStyles.caption.copyWith(
-                        fontSize: 12,
-                        color: AppColors.textMuted,
+                  if (appointment.locationAddress.isNotEmpty &&
+                      appointment.locationAddress != appointment.locationName &&
+                      !appointment.locationAddress.startsWith('http'))
+                    Padding(
+                      padding: const EdgeInsets.only(left: 24, top: 2),
+                      child: Text(
+                        appointment.locationAddress,
+                        style: AppTextStyles.caption.copyWith(
+                          fontSize: 12,
+                          color: AppColors.textMuted,
+                        ),
                       ),
                     ),
-                  ),
                   if (appointment.reasonForVisit != null &&
                       appointment.reasonForVisit!.isNotEmpty) ...[
                     const SizedBox(height: 10),
@@ -356,7 +392,7 @@ class _AppointmentDetailScreenState
                 children: [
                   Expanded(
                     child: OutlinedButton.icon(
-                      onPressed: () => _openMaps(appointment.locationAddress),
+                      onPressed: () => _openMaps(appointment),
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         side: const BorderSide(color: AppColors.primary),

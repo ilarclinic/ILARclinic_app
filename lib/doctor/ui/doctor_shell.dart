@@ -44,12 +44,17 @@ class DoctorShell extends ConsumerWidget {
     ref.listen<AsyncValue<List<NotificationItemRx>>>(
       liveNotificationsStreamProvider,
       (previous, next) {
-        final prevItems = previous?.value ?? [];
-        final nextItems = next.value ?? [];
-        if (prevItems.isEmpty && nextItems.isNotEmpty) {
+        if (previous == null || previous.isLoading) {
           return; // Initial stream attach
         }
+        final prevItems = previous.value ?? [];
+        final nextItems = next.value ?? [];
         for (final item in nextItems) {
+          if (item.recipientRole != 'doctor' &&
+              item.recipientRole != 'all_staff' &&
+              item.recipientRole != 'all') {
+            continue;
+          }
           final isNew = !prevItems.any((p) => p.id == item.id);
           if (isNew && !item.isRead && DateTime.now().difference(item.createdAt).inMinutes < 10) {
             NotificationService().showLocalNotification(
@@ -156,146 +161,114 @@ class DoctorShell extends ConsumerWidget {
                 ),
               ],
             ),
-            PopupMenuButton<String>(
-              tooltip: 'Doctor Menu',
-              icon: CircleAvatar(
-                radius: 17,
-                backgroundColor: const Color(0xFF034DA2),
-                child: Text(
-                  docInitial,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 13,
-                    fontWeight: FontWeight.bold,
+            Padding(
+              padding: const EdgeInsets.only(right: 14),
+              child: GestureDetector(
+                onTap: () => _onItemTapped(context, 7),
+                child: CircleAvatar(
+                  radius: 17,
+                  backgroundColor: const Color(0xFF034DA2),
+                  child: Text(
+                    docInitial,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 13,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
               ),
-              onSelected: (val) {
-                if (val == 'profile') {
-                  _onItemTapped(context, 6);
-                } else if (val == 'promo') {
-                  _onItemTapped(context, 5);
-                } else if (val == 'logout') {
-                  _confirmLogout(context, ref);
-                }
-              },
-              itemBuilder: (ctx) => [
-                const PopupMenuItem(
-                  value: 'profile',
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.person_outline_rounded,
-                        size: 20,
-                        color: Color(0xFF475569),
-                      ),
-                      SizedBox(width: 10),
-                      Text('Doctor Profile'),
-                    ],
-                  ),
-                ),
-                const PopupMenuItem(
-                  value: 'promo',
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.campaign_outlined,
-                        size: 20,
-                        color: Color(0xFF475569),
-                      ),
-                      SizedBox(width: 10),
-                      Text('Promotions'),
-                    ],
-                  ),
-                ),
-                const PopupMenuDivider(),
-                const PopupMenuItem(
-                  value: 'logout',
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.logout_rounded,
-                        size: 20,
-                        color: Color(0xFFDC2626),
-                      ),
-                      SizedBox(width: 10),
-                      Text(
-                        'Log Out',
-                        style: TextStyle(
-                          color: Color(0xFFDC2626),
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
             ),
           ],
         ),
-        body: navigationShell,
-        bottomNavigationBar: NavigationBar(
-          height: 62,
-          labelBehavior: NavigationDestinationLabelBehavior.onlyShowSelected,
-          selectedIndex: () {
-            final idx = navigationShell.currentIndex;
-            if (idx == 0) return 0;
-            if (idx == 2) return 1;
-            if (idx == 3) return 2;
-            if (idx == 4) return 3;
-            return 0;
-          }(),
-          onDestinationSelected: (idx) {
-            if (idx == 0) _onItemTapped(context, 0);
-            if (idx == 1) _onItemTapped(context, 2);
-            if (idx == 2) _onItemTapped(context, 3);
-            if (idx == 3) _onItemTapped(context, 4);
-          },
-          backgroundColor: Colors.white,
-          elevation: 3,
-          indicatorColor: const Color(0xFFEBF3FC),
-          destinations: [
-            const NavigationDestination(
-              icon: Icon(Icons.calendar_month_outlined),
-              selectedIcon: Icon(
-                Icons.calendar_month_rounded,
-                color: Color(0xFF034DA2),
-              ),
-              label: 'Appts',
-            ),
-            NavigationDestination(
-              icon: Badge(
-                isLabelVisible: pendingBillCount > 0,
-                label: Text('$pendingBillCount'),
-                child: const Icon(Icons.people_outline_rounded),
-              ),
-              selectedIcon: Badge(
-                isLabelVisible: pendingBillCount > 0,
-                label: Text('$pendingBillCount'),
-                child: const Icon(
-                  Icons.people_rounded,
-                  color: Color(0xFF034DA2),
+        body: Builder(
+          builder: (context) {
+            final isKeyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 100;
+            final navIdx = navigationShell.currentIndex;
+            final selectedTab = switch (navIdx) {
+              0 => 0,
+              2 => 1,
+              4 => 2,
+              5 => 3,
+              7 => 4,
+              _ => 0,
+            };
+
+            return Stack(
+              children: [
+                Positioned.fill(
+                  child: Padding(
+                    padding: EdgeInsets.only(bottom: isKeyboardOpen ? 0 : 82),
+                    child: navigationShell,
+                  ),
                 ),
-              ),
-              label: 'Patients',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.insights_rounded),
-              selectedIcon: Icon(
-                Icons.insights_rounded,
-                color: Color(0xFF034DA2),
-              ),
-              label: 'Insights',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.local_pharmacy_outlined),
-              selectedIcon: Icon(
-                Icons.local_pharmacy_rounded,
-                color: Color(0xFF034DA2),
-              ),
-              label: 'Pharmacy',
-            ),
-          ],
+                if (!isKeyboardOpen)
+                  Align(
+                    alignment: Alignment.bottomCenter,
+                    child: SafeArea(
+                      top: false,
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 7,
+                          ),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF0F172A),
+                            borderRadius: BorderRadius.circular(36),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withValues(alpha: 0.25),
+                                blurRadius: 18,
+                                offset: const Offset(0, 8),
+                              ),
+                            ],
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              _DoctorPillNavItem(
+                                icon: Icons.calendar_month_rounded,
+                                label: 'Appts',
+                                isSelected: selectedTab == 0,
+                                onTap: () => _onItemTapped(context, 0),
+                              ),
+                              _DoctorPillNavItem(
+                                icon: Icons.people_rounded,
+                                label: 'Patients',
+                                isSelected: selectedTab == 1,
+                                badgeCount: pendingBillCount,
+                                onTap: () => _onItemTapped(context, 2),
+                              ),
+                              _DoctorPillNavItem(
+                                icon: Icons.receipt_long_rounded,
+                                label: 'Billing',
+                                isSelected: selectedTab == 2,
+                                badgeCount: pendingBillCount,
+                                onTap: () => _onItemTapped(context, 4),
+                              ),
+                              _DoctorPillNavItem(
+                                icon: Icons.local_pharmacy_rounded,
+                                label: 'Pharmacy',
+                                isSelected: selectedTab == 3,
+                                onTap: () => _onItemTapped(context, 5),
+                              ),
+                              _DoctorPillNavItem(
+                                icon: Icons.person_rounded,
+                                label: 'Profile',
+                                isSelected: selectedTab == 4,
+                                onTap: () => _onItemTapped(context, 7),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            );
+          },
         ),
       );
     }
@@ -376,9 +349,9 @@ class DoctorShell extends ConsumerWidget {
               ),
               onSelected: (val) {
                 if (val == 'promo') {
-                  _onItemTapped(context, 5);
-                } else if (val == 'profile') {
                   _onItemTapped(context, 6);
+                } else if (val == 'profile') {
+                  _onItemTapped(context, 7);
                 } else if (val == 'logout') {
                   _confirmLogout(context, ref);
                 }
@@ -425,6 +398,7 @@ class DoctorShell extends ConsumerWidget {
                 if (idx == 2) return 2;
                 if (idx == 3) return 3;
                 if (idx == 4) return 4;
+                if (idx == 5) return 5;
                 return 0;
               }(),
               onDestinationSelected: (idx) => _onItemTapped(context, idx),
@@ -489,6 +463,22 @@ class DoctorShell extends ConsumerWidget {
                     color: Color(0xFF034DA2),
                   ),
                   label: Text('Insights'),
+                ),
+                NavigationRailDestination(
+                  icon: Badge(
+                    isLabelVisible: pendingBillCount > 0,
+                    label: Text('$pendingBillCount'),
+                    child: const Icon(Icons.receipt_long_outlined),
+                  ),
+                  selectedIcon: Badge(
+                    isLabelVisible: pendingBillCount > 0,
+                    label: Text('$pendingBillCount'),
+                    child: const Icon(
+                      Icons.receipt_long_rounded,
+                      color: Color(0xFF034DA2),
+                    ),
+                  ),
+                  label: const Text('Billing'),
                 ),
                 NavigationRailDestination(
                   icon: Icon(Icons.local_pharmacy_outlined),
@@ -618,22 +608,29 @@ class DoctorShell extends ConsumerWidget {
                         onTap: () => _onItemTapped(context, 3),
                       ),
                       _SidebarNavItem(
-                        icon: Icons.local_pharmacy_outlined,
-                        label: 'Pharmacy',
+                        icon: Icons.receipt_long_outlined,
+                        label: 'Billing',
+                        badgeCount: pendingBillCount,
                         isSelected: navigationShell.currentIndex == 4,
                         onTap: () => _onItemTapped(context, 4),
                       ),
                       _SidebarNavItem(
-                        icon: Icons.campaign_outlined,
-                        label: 'Promotions',
+                        icon: Icons.local_pharmacy_outlined,
+                        label: 'Pharmacy',
                         isSelected: navigationShell.currentIndex == 5,
                         onTap: () => _onItemTapped(context, 5),
                       ),
                       _SidebarNavItem(
-                        icon: Icons.person_outline_rounded,
-                        label: 'Profile',
+                        icon: Icons.campaign_outlined,
+                        label: 'Promotions',
                         isSelected: navigationShell.currentIndex == 6,
                         onTap: () => _onItemTapped(context, 6),
+                      ),
+                      _SidebarNavItem(
+                        icon: Icons.person_outline_rounded,
+                        label: 'Profile',
+                        isSelected: navigationShell.currentIndex == 7,
+                        onTap: () => _onItemTapped(context, 7),
                       ),
                     ],
                   ),
@@ -646,7 +643,7 @@ class DoctorShell extends ConsumerWidget {
                   padding: const EdgeInsets.all(16),
                   child: InkWell(
                     borderRadius: BorderRadius.circular(12),
-                    onTap: () => _onItemTapped(context, 5),
+                    onTap: () => _onItemTapped(context, 7),
                     child: Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
@@ -800,13 +797,86 @@ class DoctorShell extends ConsumerWidget {
                 fontSize: 13,
               ),
             ),
-            onPressed: () {
+            onPressed: () async {
               Navigator.of(ctx).pop();
-              ref.read(sessionProvider.notifier).signOut();
+              await ref.read(sessionProvider.notifier).signOut();
+              if (!context.mounted) return;
               context.go('/');
             },
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _DoctorPillNavItem extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final bool isSelected;
+  final int badgeCount;
+  final VoidCallback onTap;
+
+  const _DoctorPillNavItem({
+    required this.icon,
+    required this.label,
+    required this.isSelected,
+    this.badgeCount = 0,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final iconWidget = Icon(
+      icon,
+      size: 20,
+      color: isSelected ? Colors.white : Colors.white.withValues(alpha: 0.55),
+    );
+
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 220),
+        curve: Curves.easeOutCubic,
+        padding: EdgeInsets.symmetric(
+          horizontal: isSelected ? 12 : 10,
+          vertical: 9,
+        ),
+        decoration: BoxDecoration(
+          color: isSelected
+              ? Colors.white.withValues(alpha: 0.16)
+              : Colors.transparent,
+          borderRadius: BorderRadius.circular(28),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (badgeCount > 0)
+              Badge(
+                label: Text(
+                  '$badgeCount',
+                  style: const TextStyle(fontSize: 9.5),
+                ),
+                child: iconWidget,
+              )
+            else
+              iconWidget,
+            if (isSelected) ...[
+              const SizedBox(width: 6),
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: GoogleFonts.inter(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 12,
+                ),
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }

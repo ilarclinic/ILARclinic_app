@@ -6,10 +6,10 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../../core/providers/appointments_provider.dart';
-import '../../../core/services/brevo_email_service.dart';
+import '../../../core/services/booking_decision_helper.dart';
 import '../../../core/services/clinic_notification_service.dart';
 import '../../../core/services/sound_service.dart';
+import '../../../shared/widgets/center_loading_overlay.dart';
 import '../../../receptionist/data/models/patient_rx.dart';
 import '../../../receptionist/data/models/visit_rx.dart';
 import '../../../receptionist/providers/receptionist_providers.dart';
@@ -51,14 +51,6 @@ class _DoctorAppointmentsScreenState
     await ref
         .read(bellCallsRepositoryProvider)
         .ringBell(doctor.id, doctor.name);
-
-    // Dispatch critical priority notification for Call Bell with vibration & heads-up
-    try {
-      await ClinicNotificationService.onBellCall(
-        doctorId: doctor.id,
-        doctorName: doctor.name,
-      );
-    } catch (_) {}
 
     setState(() => _isBellDebounced = true);
     _bellDebounceTimer?.cancel();
@@ -108,25 +100,21 @@ class _DoctorAppointmentsScreenState
   }
 
   Future<void> _confirmAppointment(VisitRx visit) async {
-    final visitsRepo = ref.read(visitsRepositoryProvider);
-    await visitsRepo.setStatus(visit.id, VisitStatus.waiting);
-
-    final aptId =
-        (visit.appointmentId != null && visit.appointmentId!.isNotEmpty)
-        ? visit.appointmentId!
-        : (visit.id.startsWith('visit_')
-              ? visit.id.replaceFirst('visit_', '')
-              : visit.id);
-    final aptDate = visit.slotStart;
-    await ref
-        .read(appointmentsProvider.notifier)
-        .confirmAppointment(
-          aptId,
-          patientPhone: visit.phone,
-          patientName: visit.patientName,
-          doctorId: visit.doctorId,
-          appointmentDateTime: aptDate,
-        );
+    await CenterLoadingOverlay.run(
+      context,
+      () => BookingDecisionHelper.acceptBooking(
+        ref,
+        visitId: visit.id,
+        appointmentId: visit.appointmentId,
+        patientPhone: visit.phone,
+        patientName: visit.patientName,
+        doctorId: visit.doctorId,
+        slotStart: visit.slotStart,
+        setVisitWaiting: () =>
+            ref.read(visitsRepositoryProvider).setStatus(visit.id, VisitStatus.waiting),
+      ),
+      message: 'Confirming appointment...',
+    );
 
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -905,9 +893,6 @@ class _DoctorAppointmentsScreenState
                       onOldRx: () => context.push(
                         '/doctor/patients/${selected.patientId}?tab=0',
                       ),
-                      onReports: () => context.push(
-                        '/doctor/patients/${selected.patientId}?tab=1',
-                      ),
                       onConfirm: () => _confirmAppointment(selected),
                       onCall: () => _callPatient(selected.phone),
                       onCancel: () => _openCancelAppointmentSheet(selected),
@@ -980,10 +965,6 @@ class _DoctorAppointmentsScreenState
                 Navigator.of(ctx).pop();
                 context.push('/doctor/patients/${v.patientId}?tab=0');
               },
-              onReports: () {
-                Navigator.of(ctx).pop();
-                context.push('/doctor/patients/${v.patientId}?tab=1');
-              },
               onConfirm: () {
                 Navigator.of(ctx).pop();
                 _confirmAppointment(v);
@@ -1050,22 +1031,24 @@ class _DoctorAppointmentCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
         color: cardBg,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(18),
         border: Border.all(
           color: isSelected
               ? RxTokens.primaryBlue
-              : (visit.isUrgent ? const Color(0xFFEF4444) : Colors.transparent),
-          width: isSelected ? 1.5 : (visit.isUrgent ? 1.2 : 0),
+              : (visit.isUrgent
+                    ? const Color(0xFFEF4444)
+                    : const Color(0xFFE2E8F0)),
+          width: isSelected || visit.isUrgent ? 1.5 : 1,
         ),
         boxShadow: RxTokens.cardShadow,
       ),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(18),
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(14),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -1222,17 +1205,14 @@ class _DoctorAppointmentCard extends StatelessWidget {
 
                 const SizedBox(height: 14),
 
-                // Action Buttons Row
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                // Action Buttons Wrap (overflow-free on all mobile widths)
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     if (visit.status == VisitStatus.booked) ...[
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 6,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [
-                          ElevatedButton.icon(
+                      ElevatedButton.icon(
                             style: ElevatedButton.styleFrom(
                               backgroundColor: const Color(0xFF16A34A),
                               foregroundColor: Colors.white,
@@ -1296,7 +1276,7 @@ class _DoctorAppointmentCard extends StatelessWidget {
                             ),
                             icon: const Icon(Icons.close_rounded, size: 14),
                             label: Text(
-                              'Cancel/SMS',
+                              'Cancel',
                               style: GoogleFonts.inter(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w600,
@@ -1304,8 +1284,6 @@ class _DoctorAppointmentCard extends StatelessWidget {
                             ),
                             onPressed: onCancel,
                           ),
-                        ],
-                      ),
                     ] else if (visit.status == VisitStatus.waiting) ...[
                       Row(
                         children: [
@@ -1328,11 +1306,11 @@ class _DoctorAppointmentCard extends StatelessWidget {
                           ),
                           IconButton(
                             icon: const Icon(
-                              Icons.sms_failed_outlined,
+                              Icons.cancel_outlined,
                               size: 18,
                             ),
                             color: const Color(0xFFDC2626),
-                            tooltip: 'Cancel & SMS',
+                            tooltip: 'Cancel Appointment',
                             onPressed: onCancel,
                           ),
                         ],
@@ -1483,7 +1461,6 @@ class _PatientPreviewPanel extends StatelessWidget {
   final PatientRx? patient;
   final VoidCallback onNewRx;
   final VoidCallback onOldRx;
-  final VoidCallback onReports;
   final VoidCallback? onConfirm;
   final VoidCallback? onCall;
   final VoidCallback? onCancel;
@@ -1493,7 +1470,6 @@ class _PatientPreviewPanel extends StatelessWidget {
     this.patient,
     required this.onNewRx,
     required this.onOldRx,
-    required this.onReports,
     this.onConfirm,
     this.onCall,
     this.onCancel,
@@ -1697,9 +1673,9 @@ class _PatientPreviewPanel extends StatelessWidget {
                 ],
                 if (onCancel != null) ...[
                   IconButton(
-                    icon: const Icon(Icons.sms_failed_outlined, size: 20),
+                    icon: const Icon(Icons.cancel_outlined, size: 20),
                     color: const Color(0xFFDC2626),
-                    tooltip: 'Cancel & SMS',
+                    tooltip: 'Cancel Appointment',
                     onPressed: onCancel,
                   ),
                 ],
@@ -1709,7 +1685,7 @@ class _PatientPreviewPanel extends StatelessWidget {
           const SizedBox(height: 14),
         ],
 
-        // Quick Action Buttons (New Rx, Old Rx, Reports)
+        // Quick Action Buttons (New Rx, Old Rx)
         Row(
           children: [
             Expanded(
@@ -1747,33 +1723,6 @@ class _PatientPreviewPanel extends StatelessWidget {
                   ),
                 ),
                 onPressed: onOldRx,
-              ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: RxTokens.inputFill,
-                  elevation: 0,
-                  padding: const EdgeInsets.symmetric(vertical: 10),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                ),
-                icon: const Icon(
-                  Icons.folder_open_rounded,
-                  size: 16,
-                  color: RxTokens.textDark,
-                ),
-                label: Text(
-                  'Reports',
-                  style: GoogleFonts.inter(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: RxTokens.textDark,
-                  ),
-                ),
-                onPressed: onReports,
               ),
             ),
           ],
@@ -1860,7 +1809,7 @@ class _DoctorUnavailableSheetState
   final Set<String> _selectedDates = {};
   bool _closeOnlineBooking = true;
   bool _cancelAppointments = false;
-  late TextEditingController _smsController;
+  late TextEditingController _noticeController;
 
   @override
   void initState() {
@@ -1869,7 +1818,7 @@ class _DoctorUnavailableSheetState
     _selectedDates.add(todayYMD);
 
     final doctor = ref.read(doctorSessionProvider);
-    _smsController = TextEditingController(
+    _noticeController = TextEditingController(
       text:
           'ILAR Clinic: Dr. ${doctor.name} is not available on {dates}. Please reschedule your appointment. Call +91 95660 24185.',
     );
@@ -1877,7 +1826,7 @@ class _DoctorUnavailableSheetState
 
   @override
   void dispose() {
-    _smsController.dispose();
+    _noticeController.dispose();
     super.dispose();
   }
 
@@ -1900,95 +1849,174 @@ class _DoctorUnavailableSheetState
           _selectedDates.contains(v.date);
     }).toList();
 
-    return Padding(
-      padding: EdgeInsets.only(
-        top: 24,
-        left: 24,
-        right: 24,
-        bottom: MediaQuery.of(context).viewInsets.bottom + 24,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return SafeArea(
+      top: false,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.sizeOf(context).height * 0.86,
+        ),
+        child: SingleChildScrollView(
+          padding: EdgeInsets.only(
+            top: 12,
+            left: 20,
+            right: 20,
+            bottom: MediaQuery.of(context).viewInsets.bottom + 20,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                'Schedule Doctor Unavailability',
-                style: GoogleFonts.inter(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
-                  color: RxTokens.textDark,
+              Center(
+                child: Container(
+                  width: 38,
+                  height: 4,
+                  margin: const EdgeInsets.only(bottom: 12),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFCBD5E1),
+                    borderRadius: BorderRadius.circular(2),
+                  ),
                 ),
               ),
-              IconButton(
-                icon: const Icon(
-                  Icons.close_rounded,
-                  color: RxTokens.textMuted,
-                ),
-                onPressed: () => Navigator.of(context).pop(),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-
-          // 1. Multi-Date Picker Button
-          Text(
-            'Selected Dates:',
-            style: GoogleFonts.inter(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-              color: RxTokens.textLabel,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Wrap(
-            spacing: 8,
-            runSpacing: 6,
-            children: [
-              ..._selectedDates.map((d) {
-                return Chip(
-                  label: Text(
-                    d,
-                    style: GoogleFonts.inter(
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w600,
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFEF3C7),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: const Icon(
+                      Icons.event_busy_rounded,
+                      size: 18,
+                      color: Color(0xFFD97706),
                     ),
                   ),
-                  deleteIcon: const Icon(Icons.close_rounded, size: 16),
-                  onDeleted: _selectedDates.length > 1
-                      ? () => setState(() => _selectedDates.remove(d))
-                      : null,
-                );
-              }),
-              ActionChip(
-                avatar: const Icon(
-                  Icons.add_rounded,
-                  size: 16,
-                  color: RxTokens.primaryBlue,
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      'Schedule Doctor Unavailability',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: GoogleFonts.inter(
+                        fontSize: 16.5,
+                        fontWeight: FontWeight.w800,
+                        color: RxTokens.textDark,
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    icon: const Icon(
+                      Icons.close_rounded,
+                      color: RxTokens.textMuted,
+                    ),
+                    onPressed: () => Navigator.of(context).pop(),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+
+              // 1. Multi-Date Picker Card
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Selected Dates (${_selectedDates.length})',
+                    style: GoogleFonts.inter(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700,
+                      color: RxTokens.textLabel,
+                    ),
+                  ),
+                  TextButton.icon(
+                    style: TextButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      minimumSize: Size.zero,
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    ),
+                    icon: const Icon(Icons.add_circle_outline_rounded, size: 16),
+                    label: Text(
+                      'Add Date',
+                      style: GoogleFonts.inter(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    onPressed: () async {
+                      final now = DateTime.now();
+                      final picked = await showDatePicker(
+                        context: context,
+                        initialDate: now,
+                        firstDate: now,
+                        lastDate: now.add(const Duration(days: 90)),
+                      );
+                      if (picked != null) {
+                        final formatted = picked.toIso8601String().split('T')[0];
+                        if (!_selectedDates.contains(formatted)) {
+                          setState(() => _selectedDates.add(formatted));
+                        }
+                      }
+                    },
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF8FAFC),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: const Color(0xFFE2E8F0)),
                 ),
-                label: const Text('Add Date'),
-                onPressed: () async {
-                  final now = DateTime.now();
-                  final picked = await showDatePicker(
-                    context: context,
-                    initialDate: now,
-                    firstDate: now,
-                    lastDate: now.add(const Duration(days: 90)),
-                  );
-                  if (picked != null) {
-                    setState(
-                      () => _selectedDates.add(
-                        picked.toIso8601String().split('T')[0],
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: _selectedDates.map((d) {
+                    return Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(color: const Color(0xFFBFDBFE)),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.calendar_today_rounded,
+                            size: 13,
+                            color: RxTokens.primaryBlue,
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            d,
+                            style: GoogleFonts.inter(
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w600,
+                              color: RxTokens.textDark,
+                            ),
+                          ),
+                          if (_selectedDates.length > 1) ...[
+                            const SizedBox(width: 4),
+                            GestureDetector(
+                              onTap: () => setState(() => _selectedDates.remove(d)),
+                              child: const Icon(
+                                Icons.close_rounded,
+                                size: 15,
+                                color: RxTokens.textMuted,
+                              ),
+                            ),
+                          ],
+                        ],
                       ),
                     );
-                  }
-                },
+                  }).toList(),
+                ),
               ),
-            ],
-          ),
-          const SizedBox(height: 16),
+              const SizedBox(height: 14),
 
           // 2. Affected Patients Counter
           Container(
@@ -2022,7 +2050,7 @@ class _DoctorUnavailableSheetState
 
           // 3. Message Preview
           Text(
-            'SMS Notice Preview:',
+            'Patient Notice Preview:',
             style: GoogleFonts.inter(
               fontSize: 13,
               fontWeight: FontWeight.w600,
@@ -2033,7 +2061,7 @@ class _DoctorUnavailableSheetState
           RxInputContainer(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
             child: TextField(
-              controller: _smsController,
+              controller: _noticeController,
               maxLines: 3,
               style: GoogleFonts.inter(
                 fontSize: 13.5,
@@ -2115,7 +2143,9 @@ class _DoctorUnavailableSheetState
               },
             ),
           ),
-        ],
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -2179,16 +2209,6 @@ class _CancelAppointmentSheetState
     });
   }
 
-  Future<void> _sendSms() async {
-    final cleanPhone = widget.visit.phone.replaceAll(RegExp(r'[^0-9+]'), '');
-    final uri = Uri.parse(
-      'sms:$cleanPhone?body=${Uri.encodeComponent(_messageController.text)}',
-    );
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri);
-    }
-  }
-
   Future<void> _sendWhatsApp() async {
     var digits = widget.visit.phone.replaceAll(RegExp(r'[^0-9]'), '');
     if (digits.length == 10) digits = '91$digits';
@@ -2202,44 +2222,25 @@ class _CancelAppointmentSheetState
     final reason = _selectedReason == 'Custom reason'
         ? _messageController.text
         : _selectedReason;
+    final doc = ref.read(doctorSessionProvider);
 
-    // 1. Cancel in visits collection
-    await ref.read(visitsRepositoryProvider).cancel(widget.visit.id, reason);
-
-    // 2. Cancel in appointments collection
-    if (widget.visit.appointmentId != null &&
-        widget.visit.appointmentId!.isNotEmpty) {
-      await ref
-          .read(appointmentsProvider.notifier)
-          .cancelAppointment(widget.visit.appointmentId!, reason: reason);
-    }
-
-    // 3. Dispatch in-app cancellation notification to Patient
-    try {
-      final doc = ref.read(doctorSessionProvider);
-      final aptDate = DateTime.tryParse(widget.visit.date) ?? DateTime.now();
-      await ClinicNotificationService.onAppointmentCancelledByDoctor(
-        appointmentId: widget.visit.appointmentId ?? widget.visit.id,
-        bookingRef: widget.visit.appointmentId ?? widget.visit.id,
+    await CenterLoadingOverlay.run(
+      context,
+      () => BookingDecisionHelper.rejectBooking(
+        ref,
+        visitId: widget.visit.id,
+        appointmentId: widget.visit.appointmentId,
         patientPhone: widget.visit.phone,
+        patientName: widget.visit.patientName,
         doctorId: doc.id,
-        appointmentDateTime: aptDate,
+        visitDate: widget.visit.date,
+        slotStart: widget.visit.slotStart,
         reason: reason,
-      );
-
-      // Email alert to clinic
-      final allApts = ref.read(appointmentsProvider);
-      final apt = allApts
-          .where((a) => a.id == widget.visit.appointmentId)
-          .firstOrNull;
-      if (apt != null) {
-        BrevoEmailService.sendCancellationAlert(
-          appointment: apt,
-          reason: reason,
-          cancelledBy: 'Dr. ${doc.name}',
-        );
-      }
-    } catch (_) {}
+        cancelVisit: () =>
+            ref.read(visitsRepositoryProvider).cancel(widget.visit.id, reason),
+      ),
+      message: 'Cancelling appointment...',
+    );
 
     if (mounted) {
       Navigator.of(context).pop();
@@ -2341,7 +2342,7 @@ class _CancelAppointmentSheetState
           ),
           const SizedBox(height: 14),
           Text(
-            'SMS / WhatsApp Message Preview:',
+            'WhatsApp Message Preview:',
             style: GoogleFonts.inter(
               fontSize: 13,
               fontWeight: FontWeight.w600,
@@ -2361,25 +2362,6 @@ class _CancelAppointmentSheetState
           const SizedBox(height: 16),
           Row(
             children: [
-              Expanded(
-                child: OutlinedButton.icon(
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: const Color(0xFF2563EB),
-                    side: const BorderSide(color: Color(0xFFBFDBFE)),
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
-                  icon: const Icon(Icons.sms_rounded, size: 18),
-                  label: const Text(
-                    'Send SMS',
-                    style: TextStyle(fontWeight: FontWeight.w700),
-                  ),
-                  onPressed: _sendSms,
-                ),
-              ),
-              const SizedBox(width: 10),
               Expanded(
                 child: OutlinedButton.icon(
                   style: OutlinedButton.styleFrom(

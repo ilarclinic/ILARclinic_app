@@ -8,6 +8,7 @@ import '../services/appointment_reminder_service.dart';
 import '../services/brevo_email_service.dart';
 import '../services/clinic_notification_service.dart';
 import '../services/firestore_collections.dart';
+import '../services/notification_service.dart';
 
 class AppointmentsNotifier extends StateNotifier<List<Appointment>> {
   int _nextRefSeq = 1001;
@@ -41,24 +42,13 @@ class AppointmentsNotifier extends StateNotifier<List<Appointment>> {
 
   List<Appointment> get currentAppointments {
     final now = DateTime.now();
-    return state.where((a) {
-      final isUpcoming = a.dateTime.isAfter(now.subtract(const Duration(hours: 2)));
-      final isActiveStatus = a.status == AppointmentStatus.confirmed ||
-          a.status == AppointmentStatus.pending;
-      return isUpcoming && isActiveStatus;
-    }).toList()
+    return state.where((a) => a.isEffectivelyUpcoming(now: now)).toList()
       ..sort((a, b) => a.dateTime.compareTo(b.dateTime));
   }
 
   List<Appointment> get pastAppointments {
     final now = DateTime.now();
-    return state.where((a) {
-      final isPast = a.dateTime.isBefore(now.subtract(const Duration(hours: 2)));
-      final isClosedStatus = a.status == AppointmentStatus.completed ||
-          a.status == AppointmentStatus.cancelled ||
-          a.status == AppointmentStatus.noShow;
-      return isPast || isClosedStatus;
-    }).toList()
+    return state.where((a) => a.isEffectivelyPast(now: now)).toList()
       ..sort((a, b) => b.dateTime.compareTo(a.dateTime));
   }
 
@@ -109,18 +99,8 @@ class AppointmentsNotifier extends StateNotifier<List<Appointment>> {
       state = firestoreApts;
       debugPrint('Loaded ${firestoreApts.length} live appointments from Firestore for $e164');
 
-      // Schedule reminders for future active appointments
-      final now = DateTime.now();
-      for (final apt in firestoreApts) {
-        if (apt.dateTime.isAfter(now) &&
-            (apt.status == AppointmentStatus.confirmed ||
-                apt.status == AppointmentStatus.pending)) {
-          AppointmentReminderService.scheduleAllReminders(
-            appointment: apt,
-            remindersEnabled: true,
-          );
-        }
-      }
+      // Schedule reminders for future accepted (confirmed) appointments
+      _syncRemindersForPatientList(firestoreApts);
     } catch (e) {
       debugPrint('loadForPatient error: $e');
     }
@@ -144,6 +124,7 @@ class AppointmentsNotifier extends StateNotifier<List<Appointment>> {
         }
         updatedList.sort((a, b) => b.dateTime.compareTo(a.dateTime));
         state = updatedList;
+        _syncRemindersForPatientList(updatedList);
       }, onError: (e) {
         debugPrint('Appointments snapshot error: $e');
       });
@@ -168,11 +149,26 @@ class AppointmentsNotifier extends StateNotifier<List<Appointment>> {
       appointmentDateTime: appointment.dateTime,
     );
 
-    // Schedule 4-stage reminder sequence (24h, 12h, 3h, 30m)
+    // Sync reminder schedule (active once confirmed: 24h, 12h, 6h, 1h, 30m)
     AppointmentReminderService.scheduleAllReminders(
       appointment: appointment,
       remindersEnabled: true,
     );
+  }
+
+  void _syncRemindersForPatientList(List<Appointment> appointments) {
+    final now = DateTime.now();
+    for (final apt in appointments) {
+      if (apt.dateTime.isAfter(now) &&
+          apt.status == AppointmentStatus.confirmed) {
+        AppointmentReminderService.scheduleAllReminders(
+          appointment: apt,
+          remindersEnabled: true,
+        );
+      } else {
+        AppointmentReminderService.cancelAllReminders(apt.id);
+      }
+    }
   }
 
   Future<void> _persistAppointmentToFirestore(Appointment a) async {
@@ -197,6 +193,7 @@ class AppointmentsNotifier extends StateNotifier<List<Appointment>> {
         'dateTime': a.dateTime.toIso8601String(),
         'locationName': a.locationName,
         'locationAddress': a.locationAddress,
+        'mapUrl': a.mapUrl,
         'reasonForVisit': a.reasonForVisit,
         'status': a.status.name,
         'cancelReason': a.cancelReason,
@@ -266,6 +263,46 @@ class AppointmentsNotifier extends StateNotifier<List<Appointment>> {
     }
   }
 
+  Future<String> _resolvePatientPhone({
+    required String appointmentId,
+    Appointment? targetApt,
+    String? fallbackPhone,
+  }) async {
+    final fromApt = targetApt?.patientPhone.trim() ?? '';
+    if (fromApt.isNotEmpty) return fromApt;
+
+    final fromArg = fallbackPhone?.trim() ?? '';
+    if (fromArg.isNotEmpty) return fromArg;
+
+    // Fallback: look up mirrored visit doc, then patient doc if needed
+    try {
+      for (final visitDocId in ['visit_$appointmentId', appointmentId]) {
+        final vSnap = await FirebaseFirestore.instance
+            .collection(FirestoreCollections.visits)
+            .doc(visitDocId)
+            .get();
+        if (vSnap.exists && vSnap.data() != null) {
+          final vData = vSnap.data()!;
+          final vPhone = (vData['phone'] as String? ?? '').trim();
+          if (vPhone.isNotEmpty) return vPhone;
+
+          final patientId = (vData['patientId'] as String? ?? '').trim();
+          if (patientId.isNotEmpty) {
+            final pSnap = await FirebaseFirestore.instance
+                .collection(FirestoreCollections.patients)
+                .doc(patientId)
+                .get();
+            final pPhone = (pSnap.data()?['phone'] as String? ?? '').trim();
+            if (pPhone.isNotEmpty) return pPhone;
+          }
+        }
+      }
+    } catch (e) {
+      debugPrint('Patient phone fallback lookup notice: $e');
+    }
+    return '';
+  }
+
   Future<void> confirmAppointment(
     String id, {
     Appointment? existingAppointment,
@@ -303,10 +340,18 @@ class AppointmentsNotifier extends StateNotifier<List<Appointment>> {
     }
 
     // 3. Immediately dispatch Patient in-app notification in dedicated try-catch
-    final effPhone = targetApt?.patientPhone ?? patientPhone ?? '';
-    final effDocId = targetApt?.doctor.id ?? doctorId ?? 'ramprasath';
+    final effPhone = await _resolvePatientPhone(
+      appointmentId: id,
+      targetApt: targetApt,
+      fallbackPhone: patientPhone,
+    );
+    final effDocId = (targetApt?.doctor.id ?? '').isNotEmpty
+        ? targetApt!.doctor.id
+        : ((doctorId ?? '').isNotEmpty ? doctorId! : 'ramprasath');
     final effDateTime = targetApt?.dateTime ?? appointmentDateTime ?? DateTime.now();
-    final effBookingRef = targetApt?.bookingRef ?? bookingRef ?? id;
+    final effBookingRef = (targetApt?.bookingRef ?? '').isNotEmpty
+        ? targetApt!.bookingRef
+        : ((bookingRef ?? '').isNotEmpty ? bookingRef! : id);
 
     if (effPhone.isNotEmpty) {
       try {
@@ -321,10 +366,24 @@ class AppointmentsNotifier extends StateNotifier<List<Appointment>> {
       } catch (e) {
         debugPrint('ClinicNotificationService confirmation notice: $e');
       }
+    } else {
+      debugPrint('WARNING: Could not resolve patient phone for appointment confirmation $id');
     }
 
-    // Schedule 4-stage reminder sequence if target appointment is fully resolved
     if (targetApt != null) {
+      try {
+        await BrevoEmailService.sendBookingStatusAlert(
+          appointment: targetApt,
+          statusLabel: 'Confirmed',
+        );
+      } catch (e) {
+        debugPrint('Brevo confirmation email error: $e');
+      }
+    }
+
+    // Only schedule local patient reminders when running in a patient session
+    // so staff devices confirming appointments never receive patient reminders.
+    if (targetApt != null && NotificationService().activeRole == 'patient') {
       try {
         AppointmentReminderService.scheduleAllReminders(
           appointment: targetApt,
@@ -402,7 +461,7 @@ class AppointmentsNotifier extends StateNotifier<List<Appointment>> {
     if (targetApt != null) {
       try {
         // Send Brevo email notification to ilarclinic@gmail.com
-        BrevoEmailService.sendCancellationAlert(
+        await BrevoEmailService.sendCancellationAlert(
           appointment: targetApt,
           reason: effectiveReason,
           cancelledBy: 'Patient',
@@ -474,6 +533,120 @@ class AppointmentsNotifier extends StateNotifier<List<Appointment>> {
     } catch (e) {
       debugPrint('Cancel reminders error: $e');
     }
+  }
+
+  /// Doctor-initiated booking rejection / cancellation.
+  /// Marks both /appointments and /visits as cancelled and notifies only the patient.
+  Future<void> rejectAppointmentByDoctor(
+    String id, {
+    required String reason,
+    String? patientPhone,
+    String? doctorId,
+    DateTime? appointmentDateTime,
+    String? bookingRef,
+  }) async {
+    final effectiveReason =
+        reason.trim().isNotEmpty ? reason.trim() : 'Doctor unavailable';
+
+    // 1. Update in-memory state if present
+    state = [
+      for (final a in state)
+        if (a.id == id)
+          a.copyWith(
+            status: AppointmentStatus.cancelled,
+            cancelReason: effectiveReason,
+          )
+        else
+          a,
+    ];
+
+    // 2. Resolve target appointment metadata
+    var targetApt = state.where((a) => a.id == id).firstOrNull;
+    if (targetApt == null) {
+      try {
+        final doc = await FirebaseFirestore.instance
+            .collection(FirestoreCollections.appointments)
+            .doc(id)
+            .get();
+        if (doc.exists && doc.data() != null) {
+          targetApt = Appointment.fromJson(doc.data()!);
+        }
+      } catch (_) {}
+    }
+
+    final effPhone = await _resolvePatientPhone(
+      appointmentId: id,
+      targetApt: targetApt,
+      fallbackPhone: patientPhone,
+    );
+    final effDocId = (targetApt?.doctor.id ?? '').isNotEmpty
+        ? targetApt!.doctor.id
+        : ((doctorId ?? '').isNotEmpty ? doctorId! : 'ramprasath');
+    final effDateTime =
+        targetApt?.dateTime ?? appointmentDateTime ?? DateTime.now();
+    final effRef = (targetApt?.bookingRef ?? '').isNotEmpty
+        ? targetApt!.bookingRef
+        : ((bookingRef ?? '').isNotEmpty ? bookingRef! : id);
+
+    // 3. Notify Patient + Receptionist + send email to ilarclinic@gmail.com
+    if (effPhone.isNotEmpty) {
+      try {
+        await ClinicNotificationService.onAppointmentCancelledByDoctor(
+          appointmentId: id,
+          bookingRef: effRef,
+          patientPhone: effPhone,
+          doctorId: effDocId,
+          appointmentDateTime: effDateTime,
+          reason: effectiveReason,
+          patientName: targetApt?.patientName,
+        );
+      } catch (e) {
+        debugPrint('rejectAppointmentByDoctor notification error: $e');
+      }
+    } else {
+      debugPrint('WARNING: Could not resolve patient phone for appointment rejection $id');
+    }
+
+    if (targetApt != null) {
+      try {
+        await BrevoEmailService.sendCancellationAlert(
+          appointment: targetApt,
+          reason: effectiveReason,
+          cancelledBy: 'Doctor',
+        );
+      } catch (e) {
+        debugPrint('rejectAppointmentByDoctor email error: $e');
+      }
+    }
+
+    // 4. Update Firestore /appointments and /visits
+    try {
+      await FirebaseFirestore.instance
+          .collection(FirestoreCollections.appointments)
+          .doc(id)
+          .set({
+        'status': AppointmentStatus.cancelled.name,
+        'cancelReason': effectiveReason,
+        'updatedAt': FieldValue.serverTimestamp(),
+      }, SetOptions(merge: true));
+
+      final visitId = 'visit_$id';
+      await FirebaseFirestore.instance
+          .collection(FirestoreCollections.visits)
+          .doc(visitId)
+          .set({
+        'status': 'cancelled',
+        'cancelReason': effectiveReason,
+        'updatedAt': FieldValue.serverTimestamp(),
+      }, SetOptions(merge: true));
+    } catch (e) {
+      debugPrint('rejectAppointmentByDoctor Firestore notice: $e');
+    }
+
+    // 5. Cancel local reminders
+    try {
+      await AppointmentReminderService.cancelAllReminders(id);
+    } catch (_) {}
   }
 
   Future<void> rescheduleAppointment({

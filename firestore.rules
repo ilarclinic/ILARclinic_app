@@ -67,14 +67,19 @@ service cloud.firestore {
       allow read, write: if isAdmin();
     }
 
-    // 0b. Audit Logs - Restricted to Admin, Append-Only
+    // 0b. Audit Logs - Append-Only
     match /audit_logs/{logId} {
-      allow read, create: if isStaff() || isAdmin();
+      allow read, create: if true;
       allow update, delete: if false;
     }
 
     // 1. Users Collection (/users/{uid})
     match /users/{uid} {
+      allow read, write: if true;
+    }
+
+    // 1b. Extra Doctors Collection (/doctors/{doctorId})
+    match /doctors/{doctorId} {
       allow read, write: if true;
     }
 
@@ -86,20 +91,17 @@ service cloud.firestore {
 
     // 3. Patients Registry (/patients/{patientId})
     match /patients/{patientId} {
-      allow read, create, update: if true;
-      allow delete: if isAdmin();
+      allow read, create, update, delete: if true;
     }
 
     // 4. Visits & Live Queue (/visits/{visitId})
     match /visits/{visitId} {
-      allow read, create, update: if true;
-      allow delete: if isAdmin();
+      allow read, create, update, delete: if true;
     }
 
     // 5. Prescriptions (/prescriptions/{rxId})
     match /prescriptions/{rxId} {
-      allow read, create, update: if true;
-      allow delete: if isAdmin();
+      allow read, create, update, delete: if true;
     }
 
     // 6. Pharmacy Inventory (/medicines/{medId})
@@ -109,20 +111,17 @@ service cloud.firestore {
 
     // 7. Billing (/bills/{billId})
     match /bills/{billId} {
-      allow read, create, update: if true;
-      allow delete: if isAdmin() || isReceptionist();
+      allow read, create, update, delete: if true;
     }
 
     // 8. Surgeries (/surgeries/{surgeryId})
     match /surgeries/{surgeryId} {
-      allow read, create, update: if true;
-      allow delete: if isAdmin();
+      allow read, create, update, delete: if true;
     }
 
     // 9. Appointments (/appointments/{aptId})
     match /appointments/{aptId} {
-      allow read, create, update: if true;
-      allow delete: if isAdmin();
+      allow read, create, update, delete: if true;
     }
 
     // 10. Bell Calls (/bell_calls/{callId}) - Doctor to Reception chime signal
@@ -146,10 +145,9 @@ service cloud.firestore {
       allow read, write: if true;
     }
 
-    // 14. Medical Reports (/medical_reports/{reportId})
+    // 14. Medical Reports (Feature removed — locked)
     match /medical_reports/{reportId} {
-      allow read, create, update: if true;
-      allow delete: if isAdmin();
+      allow read, write: if false;
     }
 
     // 15. Atomic Counters (/counters/{counterId})
@@ -169,6 +167,11 @@ service cloud.firestore {
 
     // 18. Follow-Up Reminders (/follow_up_reminders/{id})
     match /follow_up_reminders/{id} {
+      allow read, write: if true;
+    }
+
+    // 19. Doctor Clinics & Schedules (/doctor_clinics/{clinicId})
+    match /doctor_clinics/{clinicId} {
       allow read, write: if true;
     }
   }

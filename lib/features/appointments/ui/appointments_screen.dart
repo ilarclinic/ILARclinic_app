@@ -41,25 +41,16 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> {
     final appointments = ref.watch(appointmentsProvider);
     final now = DateTime.now();
 
-    final currentList = appointments.where((a) {
-      final isUpcoming = a.dateTime.isAfter(now.subtract(const Duration(hours: 2)));
-      final isActiveStatus = a.status == AppointmentStatus.confirmed ||
-          a.status == AppointmentStatus.pending;
-      return isUpcoming && isActiveStatus;
-    }).toList()
-      ..sort((a, b) => a.dateTime.compareTo(b.dateTime));
+    final currentList =
+        appointments.where((a) => a.isEffectivelyUpcoming(now: now)).toList()
+          ..sort((a, b) => a.dateTime.compareTo(b.dateTime));
 
-    final pastList = appointments.where((a) {
-      final isPast = a.dateTime.isBefore(now.subtract(const Duration(hours: 2)));
-      final isClosedStatus = a.status == AppointmentStatus.completed ||
-          a.status == AppointmentStatus.cancelled ||
-          a.status == AppointmentStatus.noShow;
-      return isPast || isClosedStatus;
-    }).toList()
-      ..sort((a, b) => b.dateTime.compareTo(a.dateTime));
+    final pastList =
+        appointments.where((a) => a.isEffectivelyPast(now: now)).toList()
+          ..sort((a, b) => b.dateTime.compareTo(a.dateTime));
 
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: context.isDarkMode ? context.canvasBg : AppColors.surface,
       body: SafeArea(
         bottom: false,
         child: Padding(
@@ -74,37 +65,44 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Appointments',
-                        style: GoogleFonts.inter(
-                          fontSize: 26,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.textDark,
-                          letterSpacing: -0.3,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Appointments',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: GoogleFonts.inter(
+                            fontSize: 26,
+                            fontWeight: FontWeight.w800,
+                            color: context.textPrimary,
+                            letterSpacing: -0.3,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        'Manage your clinic visits',
-                        style: AppTextStyles.caption.copyWith(
-                          fontSize: 13,
-                          color: AppColors.textMuted,
+                        const SizedBox(height: 2),
+                        Text(
+                          'Manage your clinic visits',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTextStyles.caption.copyWith(
+                            fontSize: 13,
+                            color: context.textMuted,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
+                  const SizedBox(width: 8),
                   GestureDetector(
                     onTap: () => context.push('/book'),
                     child: Container(
                       width: 44,
                       height: 44,
-                      decoration: const BoxDecoration(
-                        color: AppColors.primary,
+                      decoration: BoxDecoration(
+                        color: context.primaryButtonBg,
                         shape: BoxShape.circle,
-                        boxShadow: [
+                        boxShadow: const [
                           BoxShadow(
                             color: Color(0x33034DA2),
                             blurRadius: 10,
@@ -127,9 +125,9 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> {
               Container(
                 padding: const EdgeInsets.all(4),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: context.cardBg,
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: AppColors.cardBorder),
+                  border: Border.all(color: context.borderColor),
                 ),
                 child: Row(
                   children: [
@@ -193,7 +191,7 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> {
                 style: GoogleFonts.inter(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.textDark,
+                  color: context.textPrimary,
                 ),
               ),
               const SizedBox(height: 4),
@@ -202,14 +200,14 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> {
                 textAlign: TextAlign.center,
                 style: AppTextStyles.caption.copyWith(
                   fontSize: 13,
-                  color: AppColors.textMuted,
+                  color: context.textMuted,
                 ),
               ),
               const SizedBox(height: 20),
               ElevatedButton.icon(
                 onPressed: () => context.push('/book'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.buttonDark,
+                  backgroundColor: context.primaryButtonBg,
                   elevation: 0,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(20),
@@ -274,7 +272,7 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> {
                 style: GoogleFonts.inter(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.textDark,
+                  color: context.textPrimary,
                 ),
               ),
               const SizedBox(height: 4),
@@ -329,7 +327,7 @@ class _PillTabItem extends StatelessWidget {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(vertical: 10),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primary : Colors.transparent,
+          color: isSelected ? context.primaryButtonBg : Colors.transparent,
           borderRadius: BorderRadius.circular(10),
         ),
         alignment: Alignment.center,
@@ -338,7 +336,7 @@ class _PillTabItem extends StatelessWidget {
           style: GoogleFonts.inter(
             fontSize: 13.5,
             fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-            color: isSelected ? Colors.white : AppColors.textMuted,
+            color: isSelected ? Colors.white : context.textMuted,
           ),
         ),
       ),
@@ -364,15 +362,20 @@ class _AppointmentCard extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.cardBg,
         borderRadius: BorderRadius.circular(18),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 10,
-            offset: const Offset(0, 3),
-          ),
-        ],
+        border: context.isDarkMode
+            ? Border.all(color: context.borderColor)
+            : null,
+        boxShadow: context.isDarkMode
+            ? null
+            : [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.03),
+                  blurRadius: 10,
+                  offset: const Offset(0, 3),
+                ),
+              ],
       ),
       child: Material(
         color: Colors.transparent,
@@ -452,7 +455,7 @@ class _AppointmentCard extends StatelessWidget {
                 const SizedBox(height: 12),
                 Divider(
                   height: 1,
-                  color: AppColors.divider.withValues(alpha: 0.6),
+                  color: context.dividerColor,
                 ),
                 const SizedBox(height: 10),
 
@@ -463,23 +466,27 @@ class _AppointmentCard extends StatelessWidget {
                     vertical: 7,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.primary.withValues(alpha: 0.06),
+                    color: context.primaryAccent.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Row(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.calendar_today_rounded,
                         size: 14,
-                        color: AppColors.primary,
+                        color: context.primaryAccent,
                       ),
                       const SizedBox(width: 8),
-                      Text(
-                        '$dateStr · $timeStr',
-                        style: GoogleFonts.inter(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.primary,
+                      Flexible(
+                        child: Text(
+                          '$dateStr · $timeStr',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: GoogleFonts.inter(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                            color: context.primaryAccent,
+                          ),
                         ),
                       ),
                     ],
@@ -493,10 +500,10 @@ class _AppointmentCard extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 4),
                   child: Row(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.location_on_rounded,
                         size: 14,
-                        color: AppColors.secondary,
+                        color: context.secondaryAccent,
                       ),
                       const SizedBox(width: 6),
                       Expanded(
@@ -504,7 +511,7 @@ class _AppointmentCard extends StatelessWidget {
                           appointment.locationName,
                           style: AppTextStyles.body.copyWith(
                             fontSize: 12,
-                            color: AppColors.textDark.withValues(alpha: 0.75),
+                            color: context.textPrimary.withValues(alpha: 0.78),
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,

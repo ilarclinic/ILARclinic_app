@@ -46,10 +46,11 @@ class SecretHasher {
     '8888888888': 'salt_ilar_anu_3_c71f28e3',
     '9999999999': 'salt_ilar_ram_4_d60a19f4',
     '9360769576': 'salt_ilar_adm_5_e51b32a5',
+    '7777777777': 'salt_ilar_pharm_6_a42c81f6',
   };
 
   /// Returns precomputed valid hashes for default clinical credentials.
-  static final Map<String, String> defaultHashes = {
+  static Map<String, String> get defaultHashes => {
     '9090909090': hashSecret(
       phone: '9090909090',
       code: '909090',
@@ -74,6 +75,11 @@ class SecretHasher {
       phone: '9360769576',
       code: '230505',
       salt: defaultSalts['9360769576']!,
+    ),
+    '7777777777': hashSecret(
+      phone: '7777777777',
+      code: '777777',
+      salt: defaultSalts['7777777777']!,
     ),
   };
 

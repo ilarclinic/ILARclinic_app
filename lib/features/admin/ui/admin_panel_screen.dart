@@ -9,6 +9,12 @@ import '../../../core/theme/app_text_styles.dart';
 import '../../../core/utils/secret_hasher.dart';
 import '../../../shared/widgets/primary_button.dart';
 import '../../backend/auth_service.dart';
+import 'widgets/admin_appointments_tab.dart';
+import 'widgets/admin_clinic_support_tab.dart';
+import 'widgets/admin_doctor_locations_tab.dart';
+import 'widgets/admin_doctors_tab.dart';
+import 'widgets/admin_legal_editor_tab.dart';
+import 'widgets/admin_patients_tab.dart';
 
 class AdminPanelScreen extends ConsumerStatefulWidget {
   const AdminPanelScreen({super.key});
@@ -259,35 +265,84 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen> {
     }
   }
 
-  void _onSignOut() {
-    ref.read(sessionProvider.notifier).signOut();
-    AuthService().signOut();
+  Future<void> _onSignOut() async {
+    await ref.read(sessionProvider.notifier).signOut();
+    await AuthService().signOut();
+    if (!mounted) return;
     context.go('/');
+  }
+
+  void _addAudit(String action, String target) {
+    setState(() {
+      _auditHistory.insert(0, {
+        'action': action,
+        'target': target,
+        'time': 'Just now',
+      });
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        backgroundColor: AppColors.primary,
-        elevation: 0,
-        title: Text(
-          'ILAR Clinic · Admin Console',
-          style: AppTextStyles.headline.copyWith(color: Colors.white, fontSize: 18),
-        ),
-        actions: [
-          IconButton(
-            tooltip: 'Sign Out',
-            icon: const Icon(Icons.logout_rounded, color: Colors.white),
-            onPressed: _onSignOut,
+    return DefaultTabController(
+      length: 7,
+      child: Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: AppBar(
+          backgroundColor: AppColors.primary,
+          elevation: 0,
+          title: Text(
+            'ILAR Clinic · Admin Console',
+            style: AppTextStyles.headline.copyWith(
+              color: Colors.white,
+              fontSize: 18,
+            ),
           ),
-        ],
+          actions: [
+            IconButton(
+              tooltip: 'Sign Out',
+              icon: const Icon(Icons.logout_rounded, color: Colors.white),
+              onPressed: _onSignOut,
+            ),
+          ],
+          bottom: const TabBar(
+            isScrollable: true,
+            tabAlignment: TabAlignment.start,
+            indicatorColor: Colors.white,
+            labelColor: Colors.white,
+            unselectedLabelColor: Colors.white70,
+            tabs: [
+              Tab(icon: Icon(Icons.badge_outlined, size: 18), text: 'Staff'),
+              Tab(icon: Icon(Icons.medical_services_outlined, size: 18), text: 'Doctors'),
+              Tab(icon: Icon(Icons.support_agent_rounded, size: 18), text: 'Support'),
+              Tab(icon: Icon(Icons.gavel_rounded, size: 18), text: 'Legal'),
+              Tab(icon: Icon(Icons.location_on_outlined, size: 18), text: 'Clinics'),
+              Tab(icon: Icon(Icons.people_outline_rounded, size: 18), text: 'Patients'),
+              Tab(icon: Icon(Icons.calendar_month_outlined, size: 18), text: 'Appointments'),
+            ],
+          ),
+        ),
+        body: SafeArea(
+          child: TabBarView(
+            children: [
+              _buildStaffTab(),
+              AdminDoctorsTab(onAudit: _addAudit),
+              AdminClinicSupportTab(onAudit: _addAudit),
+              AdminLegalEditorTab(onAudit: _addAudit),
+              AdminDoctorLocationsTab(onAudit: _addAudit),
+              AdminPatientsTab(onAudit: _addAudit),
+              AdminAppointmentsTab(onAudit: _addAudit),
+            ],
+          ),
+        ),
       ),
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-          children: [
+    );
+  }
+
+  Widget _buildStaffTab() {
+    return ListView(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+      children: [
             // Admin Identity Banner
             Container(
               padding: const EdgeInsets.all(16),
@@ -426,9 +481,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen> {
             ),
             const SizedBox(height: 40),
           ],
-        ),
-      ),
-    );
+        );
   }
 }
 
@@ -486,12 +539,16 @@ class _StaffCard extends StatelessWidget {
                   children: [
                     const Icon(Icons.phone_outlined, size: 13, color: AppColors.secondary),
                     const SizedBox(width: 4),
-                    Text(
-                      '+91 $currentPhone',
-                      style: AppTextStyles.body.copyWith(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.secondary,
+                    Expanded(
+                      child: Text(
+                        '+91 $currentPhone',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.body.copyWith(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.secondary,
+                        ),
                       ),
                     ),
                   ],

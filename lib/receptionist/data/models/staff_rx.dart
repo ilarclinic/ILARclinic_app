@@ -10,7 +10,6 @@ class StaffSettings {
   final bool includeLogo;
   final bool notifySound;
   final String defaultQueueView; // 'all', 'waiting', 'booked'
-  final List<String> customSmsTemplates;
 
   const StaffSettings({
     this.defaultDoctorId,
@@ -18,7 +17,6 @@ class StaffSettings {
     this.includeLogo = true,
     this.notifySound = true,
     this.defaultQueueView = 'all',
-    this.customSmsTemplates = const [],
   });
 
   StaffSettings copyWith({
@@ -27,7 +25,6 @@ class StaffSettings {
     bool? includeLogo,
     bool? notifySound,
     String? defaultQueueView,
-    List<String>? customSmsTemplates,
   }) {
     return StaffSettings(
       defaultDoctorId: defaultDoctorId ?? this.defaultDoctorId,
@@ -35,7 +32,6 @@ class StaffSettings {
       includeLogo: includeLogo ?? this.includeLogo,
       notifySound: notifySound ?? this.notifySound,
       defaultQueueView: defaultQueueView ?? this.defaultQueueView,
-      customSmsTemplates: customSmsTemplates ?? this.customSmsTemplates,
     );
   }
 }

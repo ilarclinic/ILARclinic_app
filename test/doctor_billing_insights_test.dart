@@ -1,5 +1,10 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ilarclinic/doctor/ui/billing/doctor_billing_screen.dart';
 import 'package:ilarclinic/receptionist/data/models/bill_rx.dart';
+import 'package:ilarclinic/receptionist/data/models/patient_rx.dart';
+import 'package:ilarclinic/receptionist/providers/receptionist_providers.dart';
 
 void main() {
   group('Doctor Billing & Finance Insights Tests', () {
@@ -189,6 +194,68 @@ void main() {
       expect(anuradhaBills.length, equals(1));
       expect(anuradhaBills.first.id, equals('B2'));
       expect(bills.length, equals(2));
+    });
+
+    testWidgets('Minimal Finance & Billing tab renders without overflow or bloat',
+        (tester) async {
+      final now = DateTime.now();
+      final sampleBills = [
+        BillRx(
+          id: 'BILL-001',
+          patientId: 'P1',
+          patientName: 'Adil Khan',
+          patientPhone: '9876543210',
+          doctorName: 'Dr. D. R. Ramprasath',
+          doctorSpecialty: 'Orthopaedics',
+          date: '2026-12-04',
+          items: const [
+            BillLineItem(
+              id: 'item_1',
+              name: 'Consultation',
+              category: BillCategory.consultation,
+              amount: 500,
+            ),
+            BillLineItem(
+              id: 'item_2',
+              name: 'Paracetamol',
+              category: BillCategory.medicine,
+              amount: 150,
+            ),
+          ],
+          totalAmount: 650,
+          paymentStatus: PaymentStatus.paid,
+          paymentMethod: PaymentMethod.upi,
+          paidAt: now,
+          createdAt: now,
+        ),
+      ];
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            patientsStreamProvider.overrideWith(
+              (ref) => Stream.value(<PatientRx>[]),
+            ),
+            billsStreamProvider.overrideWith((ref) => Stream.value(sampleBills)),
+          ],
+          child: const MaterialApp(
+            home: DoctorBillingScreen(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Minimal 3 stats & sections present in DoctorBillingScreen
+      expect(find.text('Collected'), findsOneWidget);
+      expect(find.text('Pending'), findsWidgets);
+      expect(find.text('Total Billed'), findsOneWidget);
+      expect(find.text('Revenue By Category'), findsOneWidget);
+      expect(find.textContaining('Adil Khan'), findsWidgets);
+
+      // Verify bloated legacy sections are gone
+      expect(find.text('7-Category Revenue Distribution'), findsNothing);
+      expect(find.text('Payment Methods & Health'), findsNothing);
+      expect(find.text('Avg. Invoice Value'), findsNothing);
     });
   });
 }

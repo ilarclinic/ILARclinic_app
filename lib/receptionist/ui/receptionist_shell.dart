@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../core/models/notification_item_rx.dart';
+import '../../../core/providers/doctors_schedule_provider.dart';
 import '../../../core/providers/live_notifications_provider.dart';
 import '../../../core/providers/session_provider.dart';
 import '../../../core/routing/notification_route_resolver.dart';
@@ -13,6 +14,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../shared/widgets/app_logo.dart';
 import 'breakpoints.dart';
+import '../providers/receptionist_doctor_scope_provider.dart';
 import '../providers/receptionist_providers.dart';
 import '../../doctor/data/models/bell_call_rx.dart';
 import '../../doctor/providers/doctor_providers.dart';
@@ -35,7 +37,12 @@ class ReceptionistShell extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final staff = ref.watch(staffStreamProvider).value;
-    final staffName = staff?.name ?? 'Priya';
+    final rawName = staff?.name.trim() ?? '';
+    final staffName =
+        (rawName.isEmpty || rawName.toLowerCase() == 'priya')
+            ? 'Receptionist'
+            : rawName;
+    final activeScope = ref.watch(receptionistDoctorScopeProvider);
     final unseenBills = ref.watch(unseenPendingBillsCountProvider);
     final surgeriesNeedingDate = ref.watch(surgeriesNeedingDateCountProvider);
     final activeBell = ref.watch(activeBellCallStreamProvider).valueOrNull;
@@ -57,12 +64,17 @@ class ReceptionistShell extends ConsumerWidget {
     ref.listen<AsyncValue<List<NotificationItemRx>>>(
       liveNotificationsStreamProvider,
       (previous, next) {
-        final prevItems = previous?.value ?? [];
-        final nextItems = next.value ?? [];
-        if (prevItems.isEmpty && nextItems.isNotEmpty) {
+        if (previous == null || previous.isLoading) {
           return;
         }
+        final prevItems = previous.value ?? [];
+        final nextItems = next.value ?? [];
         for (final item in nextItems) {
+          if (item.recipientRole != 'receptionist' &&
+              item.recipientRole != 'all_staff' &&
+              item.recipientRole != 'all') {
+            continue;
+          }
           final isNew = !prevItems.any((p) => p.id == item.id);
           if (isNew && !item.isRead && DateTime.now().difference(item.createdAt).inMinutes < 10) {
             NotificationService().showLocalNotification(
@@ -119,11 +131,31 @@ class ReceptionistShell extends ConsumerWidget {
                       color: AppColors.primary,
                     ),
                   ),
-                  Text(
-                    'Reception · $staffName',
-                    style: AppTextStyles.caption.copyWith(
-                      fontSize: 11,
-                      color: AppColors.textMuted,
+                  GestureDetector(
+                    onTap: () => _showDoctorSwitcherSheet(context, ref),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Flexible(
+                          child: Text(
+                            activeScope.hasChosenOnLogin
+                                ? activeScope.displayLabel
+                                : '$staffName · All Doctors',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTextStyles.caption.copyWith(
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.primary,
+                            ),
+                          ),
+                        ),
+                        const Icon(
+                          Icons.keyboard_arrow_down_rounded,
+                          size: 14,
+                          color: AppColors.primary,
+                        ),
+                      ],
                     ),
                   ),
                 ],
@@ -187,57 +219,85 @@ class ReceptionistShell extends ConsumerWidget {
             ),
           ],
         ),
-        body: Column(
+        body: Stack(
           children: [
-            if (activeBell != null && activeBell.isRinging) _buildBellBanner(activeBell, ref),
-            Expanded(child: navigationShell),
-          ],
-        ),
-        bottomNavigationBar: NavigationBar(
-          height: 62,
-          labelBehavior: NavigationDestinationLabelBehavior.onlyShowSelected,
-          selectedIndex: navigationShell.currentIndex.clamp(0, 3),
-          onDestinationSelected: (idx) => _onItemTapped(context, idx),
-          backgroundColor: Colors.white,
-          elevation: 3,
-          indicatorColor: AppColors.surface,
-          destinations: [
-            const NavigationDestination(
-              icon: Icon(Icons.person_add_outlined),
-              selectedIcon: Icon(Icons.person_add_rounded, color: AppColors.primary),
-              label: 'New Patient',
+            Column(
+              children: [
+                if (activeBell != null && activeBell.isRinging)
+                  _buildBellBanner(activeBell, ref),
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.only(
+                      bottom: MediaQuery.viewInsetsOf(context).bottom > 100
+                          ? 0
+                          : 78,
+                    ),
+                    child: navigationShell,
+                  ),
+                ),
+              ],
             ),
-            const NavigationDestination(
-              icon: Icon(Icons.people_outline_rounded),
-              selectedIcon: Icon(Icons.people_rounded, color: AppColors.primary),
-              label: 'Queue',
-            ),
-            NavigationDestination(
-              icon: Badge(
-                isLabelVisible: unseenBills > 0,
-                label: Text('$unseenBills'),
-                child: const Icon(Icons.receipt_long_outlined),
+            if (MediaQuery.viewInsetsOf(context).bottom <= 100)
+              Align(
+                alignment: Alignment.bottomCenter,
+                child: SafeArea(
+                  child: Padding(
+                    padding: const EdgeInsets.only(
+                      bottom: 12,
+                      left: 16,
+                      right: 16,
+                    ),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 7,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.darkPillNav,
+                        borderRadius: BorderRadius.circular(36),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.25),
+                            blurRadius: 18,
+                            offset: const Offset(0, 6),
+                          ),
+                        ],
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          _RxMobileNavPillItem(
+                            icon: Icons.person_add_rounded,
+                            label: 'Walk-in',
+                            isSelected: navigationShell.currentIndex == 0,
+                            onTap: () => _onItemTapped(context, 0),
+                          ),
+                          _RxMobileNavPillItem(
+                            icon: Icons.people_rounded,
+                            label: 'Queue',
+                            isSelected: navigationShell.currentIndex == 1,
+                            onTap: () => _onItemTapped(context, 1),
+                          ),
+                          _RxMobileNavPillItem(
+                            icon: Icons.receipt_long_rounded,
+                            label: 'Billing',
+                            badgeCount: unseenBills,
+                            isSelected: navigationShell.currentIndex == 2,
+                            onTap: () => _onItemTapped(context, 2),
+                          ),
+                          _RxMobileNavPillItem(
+                            icon: Icons.medical_services_rounded,
+                            label: 'OT',
+                            badgeCount: surgeriesNeedingDate,
+                            isSelected: navigationShell.currentIndex == 3,
+                            onTap: () => _onItemTapped(context, 3),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
               ),
-              selectedIcon: Badge(
-                isLabelVisible: unseenBills > 0,
-                label: Text('$unseenBills'),
-                child: const Icon(Icons.receipt_long_rounded, color: AppColors.primary),
-              ),
-              label: 'Billing',
-            ),
-            NavigationDestination(
-              icon: Badge(
-                isLabelVisible: surgeriesNeedingDate > 0,
-                label: Text('$surgeriesNeedingDate'),
-                child: const Icon(Icons.medical_services_outlined),
-              ),
-              selectedIcon: Badge(
-                isLabelVisible: surgeriesNeedingDate > 0,
-                label: Text('$surgeriesNeedingDate'),
-                child: const Icon(Icons.medical_services_rounded, color: AppColors.primary),
-              ),
-              label: 'Surgeries',
-            ),
           ],
         ),
       );
@@ -468,6 +528,54 @@ class ReceptionistShell extends ConsumerWidget {
                     ],
                   ),
                 ),
+
+                // Quick Doctor Scope Switcher on Desktop
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(10),
+                    onTap: () => _showDoctorSwitcherSheet(context, ref),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 9,
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFEFF6FF),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: const Color(0xFFBFDBFE)),
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.medical_services_outlined,
+                            size: 15,
+                            color: Color(0xFF034DA2),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              activeScope.displayLabel,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: GoogleFonts.inter(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                                color: const Color(0xFF034DA2),
+                              ),
+                            ),
+                          ),
+                          const Icon(
+                            Icons.swap_horiz_rounded,
+                            size: 16,
+                            color: Color(0xFF034DA2),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+
                 const Divider(height: 1, color: Color(0xFFE2E8F0)),
                 const SizedBox(height: 12),
                 Expanded(
@@ -521,6 +629,54 @@ class ReceptionistShell extends ConsumerWidget {
                     ],
                   ),
                 ),
+
+                // Quick Doctor Scope Switcher on Desktop
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(10),
+                    onTap: () => _showDoctorSwitcherSheet(context, ref),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 9,
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFEFF6FF),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: const Color(0xFFBFDBFE)),
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.medical_services_outlined,
+                            size: 15,
+                            color: Color(0xFF034DA2),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              activeScope.displayLabel,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: GoogleFonts.inter(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                                color: const Color(0xFF034DA2),
+                              ),
+                            ),
+                          ),
+                          const Icon(
+                            Icons.swap_horiz_rounded,
+                            size: 16,
+                            color: Color(0xFF034DA2),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+
                 const Divider(height: 1, color: Color(0xFFE2E8F0)),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
@@ -685,13 +841,115 @@ class ReceptionistShell extends ConsumerWidget {
                 fontSize: 13,
               ),
             ),
-            onPressed: () {
+            onPressed: () async {
               Navigator.of(ctx).pop();
-              ref.read(sessionProvider.notifier).signOut();
+              await ref.read(sessionProvider.notifier).signOut();
+              if (!context.mounted) return;
               context.go('/');
             },
           ),
         ],
+      ),
+    );
+  }
+
+  void _showDoctorSwitcherSheet(BuildContext context, WidgetRef ref) {
+    final doctors = ref.read(liveDoctorsProvider);
+    final activeId = ref.read(receptionistDoctorScopeProvider).doctorId;
+
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 14, 20, 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Switch Active Doctor',
+                style: GoogleFonts.inter(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w800,
+                  color: const Color(0xFF0F172A),
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                'Filters Queue, Billing, Surgeries & New Patient to the selected doctor.',
+                style: GoogleFonts.inter(
+                  fontSize: 12.5,
+                  color: const Color(0xFF64748B),
+                ),
+              ),
+              const SizedBox(height: 14),
+              ListTile(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                leading: const CircleAvatar(
+                  backgroundColor: Color(0xFFEFF6FF),
+                  child: Icon(Icons.groups_rounded, color: AppColors.primary),
+                ),
+                title: Text(
+                  'All Doctors',
+                  style: GoogleFonts.inter(fontWeight: FontWeight.w700),
+                ),
+                trailing: activeId == null
+                    ? const Icon(Icons.check_circle_rounded,
+                        color: AppColors.primary)
+                    : null,
+                onTap: () {
+                  ref
+                      .read(receptionistDoctorScopeProvider.notifier)
+                      .selectDoctor(doctorId: null, doctorName: null);
+                  Navigator.of(ctx).pop();
+                },
+              ),
+              ...doctors.map(
+                (doc) => ListTile(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  leading: CircleAvatar(
+                    backgroundColor: const Color(0xFFEFF6FF),
+                    child: Text(
+                      doc.initials,
+                      style: GoogleFonts.inter(
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.primary,
+                      ),
+                    ),
+                  ),
+                  title: Text(
+                    doc.name,
+                    style: GoogleFonts.inter(fontWeight: FontWeight.w700),
+                  ),
+                  subtitle: Text(
+                    doc.specialty,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.inter(fontSize: 12),
+                  ),
+                  trailing: activeId == doc.id
+                      ? const Icon(Icons.check_circle_rounded,
+                          color: AppColors.primary)
+                      : null,
+                  onTap: () {
+                    ref
+                        .read(receptionistDoctorScopeProvider.notifier)
+                        .selectDoctor(doctorId: doc.id, doctorName: doc.name);
+                    Navigator.of(ctx).pop();
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -807,6 +1065,94 @@ class _SidebarNavItem extends StatelessWidget {
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _RxMobileNavPillItem extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final bool isSelected;
+  final int badgeCount;
+  final VoidCallback onTap;
+
+  const _RxMobileNavPillItem({
+    required this.icon,
+    required this.label,
+    required this.isSelected,
+    this.badgeCount = 0,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        padding: EdgeInsets.symmetric(
+          horizontal: isSelected ? 14 : 12,
+          vertical: 8,
+        ),
+        decoration: BoxDecoration(
+          color: isSelected
+              ? Colors.white.withValues(alpha: 0.14)
+              : Colors.transparent,
+          borderRadius: BorderRadius.circular(28),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Icon(
+                  icon,
+                  size: 20,
+                  color: isSelected
+                      ? Colors.white
+                      : Colors.white.withValues(alpha: 0.65),
+                ),
+                if (badgeCount > 0)
+                  Positioned(
+                    top: -5,
+                    right: -7,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 4,
+                        vertical: 1,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.error,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Text(
+                        badgeCount > 9 ? '9+' : '$badgeCount',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 9,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            if (isSelected) ...[
+              const SizedBox(width: 6),
+              Text(
+                label,
+                style: GoogleFonts.inter(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.white,
+                ),
+              ),
+            ],
+          ],
         ),
       ),
     );
